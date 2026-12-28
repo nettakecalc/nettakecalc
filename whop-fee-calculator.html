@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whop Fee Calculator (2027) — 0% Direct vs 3% Marketplace & Processing | NetTake</title>
+  <meta name="description" content="Calculate Whop seller fees and net profit for 2027. Models 0% Direct checkout vs 3% Whop Marketplace, 2.7% + $0.30 card processing, +1.5% international cards, tax add-on & affiliate splits.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="canonical" href="https://nettakecalc.com/whop-fee-calculator">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetTake">
+  <meta property="og:title" content="Whop Fee Calculator (2027) — 0% Direct vs 3% Marketplace & Processing | NetTake">
+  <meta property="og:description" content="Calculate Whop seller fees and net profit for 2027. Models 0% Direct checkout vs 3% Whop Marketplace, 2.7% + $0.30 card processing, +1.5% international cards, tax add-on & affiliate splits.">
+  <meta property="og:url" content="https://nettakecalc.com/whop-fee-calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Whop Fee Calculator (2027) — 0% Direct vs 3% Marketplace & Processing | NetTake">
+  <meta name="twitter:description" content="Calculate Whop seller fees and net profit for 2027. Models 0% Direct checkout vs 3% Whop Marketplace, 2.7% + $0.30 card processing, +1.5% international cards, tax add-on & affiliate splits.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Whop Fee & Net Profit Calculator (2027)",
+      "url": "https://nettakecalc.com/whop-fee-calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Calculate Whop seller fees and net profit for 2027. Models 0% Direct checkout vs 3% Whop Marketplace, 2.7% + $0.30 card processing, +1.5% international cards, tax add-on & affiliate splits."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Whop really charge 0% platform fee on direct sales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whop offers a 0% base platform fee on Direct checkout sales you bring yourself—you still pay payment processing (typically 2.7% + $0.30 domestic, plus 1.5% for international cards and optional tax/FX add-ons)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does Whop charge for Marketplace discovery sales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sales sourced through Whop's Marketplace or discovery channels carry a higher marketplace commission (modeled cleanly in our Direct vs. Marketplace toggle above)."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body data-default-platform="whop" data-default-country="US" data-page-title="Whop Fee & Net Profit Calculator (2027)" data-page-subtitle="Model your true Whop take-home across 0% Direct links vs. 3% Marketplace sales, card processing (2.7% + $0.30), international card surcharges, tax handling, and affiliate payouts.">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="NetTake Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
+          <rect x="14" y="18" width="9" height="28" rx="3" fill="#475569"/>
+          <rect x="27.5" y="26" width="9" height="20" rx="3" fill="#94A3B8"/>
+          <rect x="41" y="22" width="9" height="24" rx="3" fill="#10B981"/>
+          <circle cx="45.5" cy="15.5" r="3.5" fill="#34D399"/>
+        </svg>
+        <span>NetTake</span>
+        <span class="brand-badge" id="brand-badge">2027 Rates</span>
+      </a>
+      <div class="header-actions">
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+        </select>
+        <button type="button" id="share-btn" class="btn btn-outline"></button>
+        <a href="/contact?subject=fee-update" id="report-rate-btn" class="btn btn-dark"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="hero">
+      <div>
+        <h1 id="hero-title">Whop Fee & Net Profit Calculator (2027)</h1>
+        <p id="hero-subtitle">Model your true Whop take-home across 0% Direct links vs. 3% Marketplace sales, card processing (2.7% + $0.30), international card surcharges, tax handling, and affiliate payouts.</p>
+      </div>
+      <div class="verified-pill">
+        <span class="verified-dot" aria-hidden="true"></span>
+        <span id="verified-label"></span>
+      </div>
+    </section>
+
+    <nav class="platform-bar" id="platform-bar" aria-label="Platforms"></nav>
+
+    <section class="workspace">
+      <!-- Left Inputs Card -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="input-card-title"></h2>
+          <div class="mode-switch" role="group" aria-label="Calculator Mode">
+            <button type="button" class="mode-btn active" id="mode-simple-btn"></button>
+            <button type="button" class="mode-btn" id="mode-advanced-btn"></button>
+          </div>
+        </div>
+
+        <!-- Steam URL Importer (Visible only on Steam tab) -->
+        <div id="steam-importer" class="steam-import-box">
+          <div class="steam-import-title">
+            <span id="steam-import-heading"></span>
+            <span style="font-size:11.5px; color:var(--subtle); font-weight:500;" id="steam-import-badge"></span>
+          </div>
+          <div class="steam-input-row">
+            <input type="text" id="steam-url-input" placeholder="https://store.steampowered.com/app/2379780/ or 2379780" autocomplete="off">
+            <button type="button" id="steam-fetch-btn" class="btn btn-primary"></button>
+          </div>
+          <div class="demo-pills" id="steam-demo-pills"></div>
+          <div id="steam-fetch-msg"></div>
+          <div id="steam-game-card" class="steam-game-card"></div>
+        </div>
+
+        <!-- Dynamic Platform Inputs -->
+        <div id="inputs-container"></div>
+
+        <div class="advanced-toggle-bar">
+          <button type="button" id="toggle-adv-link" class="btn btn-outline btn-sm"></button>
+        </div>
+      </div>
+
+      <!-- Right Sticky Results Card -->
+      <aside class="card result-sticky" id="results-anchor" aria-live="polite">
+        <div class="card-head">
+          <h2 class="card-title" id="result-card-title"></h2>
+          <button type="button" id="reset-btn" class="btn btn-outline btn-sm"></button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box primary">
+            <div class="kpi-label" id="kpi-net-label"></div>
+            <div class="kpi-val num" id="kpi-net-val">$0</div>
+            <div class="kpi-sub num" id="kpi-net-sub"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="kpi-keep-label"></div>
+            <div class="kpi-val num" id="kpi-keep-val">0%</div>
+            <div class="kpi-sub" id="kpi-keep-sub"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="kpi-deduct-label"></div>
+            <div class="kpi-val num" id="kpi-deduct-val">$0</div>
+            <div class="kpi-sub num" id="kpi-deduct-sub"></div>
+          </div>
+        </div>
+
+        <div class="bar-section">
+          <div class="bar-track" id="prop-bar" role="img" aria-label="Revenue breakdown">
+            <div class="bar-seg seg-net" id="seg-net" style="width:50%"></div>
+            <div class="bar-seg seg-cost" id="seg-cost" style="width:0%"></div>
+            <div class="bar-seg seg-fee" id="seg-fee" style="width:30%"></div>
+            <div class="bar-seg seg-tax" id="seg-tax" style="width:20%"></div>
+          </div>
+          <div class="bar-legend" id="prop-legend"></div>
+        </div>
+
+        <table class="waterfall">
+          <tbody id="waterfall-body"></tbody>
+        </table>
+
+        <div id="result-callouts"></div>
+        <div id="partner-slot" class="partner-slot" aria-label="Partner recommendation"></div>
+      </aside>
+    </section>
+
+    <!-- Optional Non-Intrusive Display Ad Slot (Hidden until MONETIZATION_CONFIG.adsEnabled = true) -->
+    <section id="ad-slot-mid" class="ad-slot-wrap" aria-label="Advertisement"></section>
+
+
+    <section class="seo-deep-dive">
+      <h2>Understanding Whop's 2027 Fee Structure</h2>
+      <p>
+        Whop has become a popular alternative to Gumroad and Patreon for paid communities, SaaS access, and digital downloads because its Direct link base fee is significantly lower—provided you factor in international card and affiliate splits.
+      </p>
+      <div class="formula-box">
+        Whop Net = Gross - Platform Fee (0% Direct / 3% Marketplace) - Card Processing (2.7% + $0.30) - Intl/Tax Add-ons - Affiliate Commission%
+      </div>
+      <ul>
+        <li><strong>International Buyers:</strong> Cross-border cards add +1.5% processing; toggle international card and tax handling in Advanced mode to match your audience geography.</li>
+        <li><strong>Affiliate Programs:</strong> If you pay creators 20%–30% affiliate commissions to promote your Whop store, enter that rate above to verify your net margin before launching.</li>
+      </ul>
+    </section>
+
+    <!-- Dynamic 2027 Fee Reference Table -->
+    <section class="content-section">
+      <h2 id="ref-title"></h2>
+      <p id="ref-subtitle"></p>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th id="th-plat"></th>
+              <th id="th-base"></th>
+              <th id="th-pay"></th>
+              <th id="th-extra"></th>
+            </tr>
+          </thead>
+          <tbody id="ref-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Educational Guide -->
+    <section class="content-section">
+      <h2 id="guide-title"></h2>
+      <p id="guide-intro"></p>
+      <div class="guide-grid" id="guide-grid"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="content-section">
+      <h2 id="faq-title"></h2>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+    <!-- Dedicated Platform Calculators Directory -->
+    <section class="calc-directory" aria-label="Dedicated platform calculators">
+      <h2>Dedicated Platform &amp; Regional Calculators (2027)</h2>
+      <div class="calc-dir-grid">
+        
+        <a href="/steam-revenue-calculator" class="calc-dir-link">
+          Steam Revenue Calculator
+          <span class="calc-dir-sub">URL estimator, Boxleiter, VAT & W-8BEN</span>
+        </a>
+        <a href="/etsy-fee-calculator" class="calc-dir-link">
+          Etsy Fee Calculator (2027)
+          <span class="calc-dir-sub">Listing, 6.5% cut, Offsite Ads & FX</span>
+        </a>
+        <a href="/etsy-fee-calculator-uk" class="calc-dir-link">
+          Etsy Fee Calculator UK
+          <span class="calc-dir-sub">0.48% UK regulatory fee & 20% VAT</span>
+        </a>
+        <a href="/roblox-devex-calculator" class="calc-dir-link">
+          Roblox DevEx Calculator
+          <span class="calc-dir-sub">$0.0038 vs $0.0035 rate & team split</span>
+        </a>
+        <a href="/gumroad-fee-calculator" class="calc-dir-link">
+          Gumroad Fee Calculator
+          <span class="calc-dir-sub">10% Direct vs 30% Discover cut</span>
+        </a>
+        <a href="/whop-fee-calculator" class="calc-dir-link active-page">
+          Whop Fee Calculator
+          <span class="calc-dir-sub">0% Direct vs 3% Marketplace fees</span>
+        </a>
+        <a href="/patreon-fee-calculator" class="calc-dir-link">
+          Patreon Fee Calculator
+          <span class="calc-dir-sub">10% Standard & 30% Apple iOS fee</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div><strong>NetTake</strong> &mdash; <span id="footer-tagline"></span></div>
+        <div class="footer-links">
+          <a href="/about" id="foot-about"></a>
+          <a href="/contact" id="foot-contact"></a>
+          <a href="/contact?subject=fee-update" id="foot-report"></a>
+          <a href="/privacy" id="foot-privacy"></a>
+          <a href="/terms" id="foot-terms"></a>
+        </div>
+      </div>
+      <p class="footer-note" id="footer-disclaimer"></p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Result Bar -->
+  <div class="mobile-bar" id="mobile-bar">
+    <div>
+      <div class="mobile-bar-val num" id="mob-net">$0</div>
+      <div class="mobile-bar-sub num" id="mob-sub">0%</div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" id="mob-share-btn" class="btn btn-outline btn-sm"></button>
+      <button type="button" id="mob-jump-btn" class="btn btn-primary btn-sm"></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

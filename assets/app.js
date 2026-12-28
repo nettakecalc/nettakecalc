@@ -2827,6 +2827,7 @@
           en: {
             heading: "Dedicated Platform & Regional Calculators (2027)",
             items: {
+              "/": ["All-in-One Calculator", "Compare all 6 creator & seller platforms"],
               "/steam-revenue-calculator": ["Steam Revenue Calculator", "URL estimator, Boxleiter, VAT & W-8BEN"],
               "/etsy-fee-calculator": ["Etsy Fee Calculator (2027)", "Listing, 6.5% cut, Offsite Ads & FX"],
               "/etsy-fee-calculator-uk": ["Etsy Fee Calculator UK", "0.48% UK regulatory fee & 20% VAT"],
@@ -2839,6 +2840,7 @@
           zh: {
             heading: "各平台与地区专属计算器入口（2027）",
             items: {
+              "/": ["全平台综合计算器", "一站对比 6 大出海平台净收入"],
               "/steam-revenue-calculator": ["Steam 收入与净利计算器", "链接估算、Boxleiter 乘数、VAT 与 W-8BEN"],
               "/etsy-fee-calculator": ["Etsy 费率与利润计算器", "刊登费、6.5% 抽成、站外广告与汇损"],
               "/etsy-fee-calculator-uk": ["Etsy 英国卖家专用计算器", "0.48% 英国监管费、4% 支付费与 20% VAT"],
@@ -2851,6 +2853,7 @@
           ja: {
             heading: "プラットフォーム・地域別専用計算ツール（2027）",
             items: {
+              "/": ["全プラットフォーム総合計算", "6大プラットフォームの手取りを一括比較"],
               "/steam-revenue-calculator": ["Steam 収益・手取り計算ツール", "URL推定・Boxleiter・VAT・W-8BEN対応"],
               "/etsy-fee-calculator": ["Etsy 手数料・利益計算ツール", "出品料・6.5%手数料・オフサイト広告・為替"],
               "/etsy-fee-calculator-uk": ["Etsy 英国セラー専用計算ツール", "0.48%規制費・4%決済手数料・20% VAT"],
@@ -2863,6 +2866,7 @@
           de: {
             heading: "Plattform- & Länder-Rechner im Überblick (2027)",
             items: {
+              "/": ["All-in-One-Rechner", "Alle 6 Plattformen direkt vergleichen"],
               "/steam-revenue-calculator": ["Steam-Umsatz- & Netto-Rechner", "URL-Schätzer, Boxleiter, MwSt. & W-8BEN"],
               "/etsy-fee-calculator": ["Etsy-Gebührenrechner (2027)", "Einstellgebühr, 6,5 %, Offsite Ads & FX"],
               "/etsy-fee-calculator-uk": ["Etsy-Gebührenrechner UK", "0,48 % UK-Regulierungsgebühr & 20 % MwSt."],
@@ -2875,6 +2879,7 @@
           es: {
             heading: "Calculadoras por Plataforma y Región (2027)",
             items: {
+              "/": ["Calculadora Todo en Uno", "Compara las 6 plataformas en un lugar"],
               "/steam-revenue-calculator": ["Calculadora de Ingresos Steam", "URL, Boxleiter, IVA y retención W-8BEN"],
               "/etsy-fee-calculator": ["Calculadora de Comisiones Etsy", "Publicación, 6.5 %, Offsite Ads y FX"],
               "/etsy-fee-calculator-uk": ["Calculadora Etsy Reino Unido", "0.48 % tarifa regulatoria UK y 20 % IVA"],
@@ -2887,6 +2892,7 @@
           fr: {
             heading: "Calculateurs par Plateforme et Région (2027)",
             items: {
+              "/": ["Calculateur Tout-en-Un", "Comparez les 6 plateformes en un clic"],
               "/steam-revenue-calculator": ["Calculateur de Revenus Steam", "Lien URL, Boxleiter, TVA et W-8BEN"],
               "/etsy-fee-calculator": ["Calculateur de Frais Etsy (2027)", "Mise en ligne, 6,5 %, Offsite Ads et FX"],
               "/etsy-fee-calculator-uk": ["Calculateur de Frais Etsy UK", "0,48 % frais réglementaires UK et 20 % TVA"],

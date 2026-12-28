@@ -2455,6 +2455,9 @@
         if (!deepEl.dataset.origHtml) {
           deepEl.dataset.origHtml = deepEl.innerHTML;
         }
+        const matchesPlatform = !bodyDs.defaultPlatform || state.platform === bodyDs.defaultPlatform;
+        deepEl.style.display = matchesPlatform ? "" : "none";
+        if (matchesPlatform) {
         const slug = (window.location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
         const deepI18n = {
           "/steam-revenue-calculator": {
@@ -2817,6 +2820,7 @@
             <div class="formula-box">${escapeHtml(d.formula)}</div>
             <ul>${d.bullets.map(b => `<li><strong>${escapeHtml(b[0])}</strong> ${escapeHtml(b[1])}</li>`).join("")}</ul>
           `;
+        }
         }
       }
 

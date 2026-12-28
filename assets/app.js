@@ -2288,7 +2288,7 @@
         if (MONETIZATION_CONFIG.adsEnabled && /^ca-pub-\d+$/.test(client) && /^\d+$/.test(slotId)) {
           if (!adMidEl.classList.contains("active")) {
             adMidEl.innerHTML = `
-              <div class="ad-slot-label">Advertisement</div>
+              <div class="ad-slot-label">${escapeHtml(({ en: "Advertisement", zh: "广告", ja: "広告", de: "Anzeige", es: "Publicidad", fr: "Publicité" })[state.lang] || "Advertisement")}</div>
               <ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(client)}" data-ad-slot="${escapeHtml(slotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>
             `;
             adMidEl.classList.add("active");
@@ -2314,8 +2314,9 @@
       document.documentElement.lang = state.lang;
       document.getElementById("lang-select").value = state.lang;
       const bodyDs = (document.body && document.body.dataset) || {};
-      document.getElementById("hero-title").textContent = (state.lang === "en" && bodyDs.pageTitle) ? bodyDs.pageTitle : L.heroTitle;
-      document.getElementById("hero-subtitle").textContent = (state.lang === "en" && bodyDs.pageSubtitle) ? bodyDs.pageSubtitle : L.heroSubtitle;
+      const isDefaultPlat = !bodyDs.defaultPlatform || state.platform === bodyDs.defaultPlatform;
+      document.getElementById("hero-title").textContent = (state.lang === "en" && bodyDs.pageTitle && isDefaultPlat) ? bodyDs.pageTitle : L.heroTitle;
+      document.getElementById("hero-subtitle").textContent = (state.lang === "en" && bodyDs.pageSubtitle && isDefaultPlat) ? bodyDs.pageSubtitle : L.heroSubtitle;
       document.getElementById("verified-label").textContent = L.verifiedLabel;
       document.getElementById("share-btn").textContent = L.shareBtn;
       document.getElementById("mob-share-btn").textContent = L.shareBtn;
@@ -2446,6 +2447,378 @@
       document.getElementById("faq-list").innerHTML = L.faqs.map(f =>
         `<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`
       ).join("");
+
+
+      // Deep-Dive SEO Section Localization (for dedicated landing pages)
+      const deepEl = document.querySelector(".seo-deep-dive");
+      if (deepEl) {
+        if (!deepEl.dataset.origHtml) {
+          deepEl.dataset.origHtml = deepEl.innerHTML;
+        }
+        const slug = (window.location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+        const deepI18n = {
+          "/steam-revenue-calculator": {
+            zh: {
+              h2: "2027 年 Steam 游戏真实净收入是如何计算的？",
+              p: "很多初次上架 Steam 的开发者会按「美区标价 × 销量 × 70%」估算收入。但实际全球结算中，扣除低价区定价差、含税 VAT、退款、Valve 分成与预提税后，最终打入银行卡的金额通常只有美区标价总额的 40%～52%。",
+              formula: "实际银行到手 = [(标价总额 × (1 - 地区折扣) × (1 - 促销折扣)) - 含税 VAT - 退款] × (1 - Valve 阶梯分成) - (美区占比 × W-8BEN 税率) - 汇损",
+              bullets: [
+                ["全球低价区定价差：", "中国区、拉美、东南亚的 Steam 建议价通常比美区低 40%～55%，会明显拉低全球平均单价。"],
+                ["税前含税 VAT：", "欧盟、英国、日本、澳洲标价已包含 10%～22% 增值税，Valve 会先扣除 VAT 再进行七三分成。"],
+                ["Valve 阶梯分成：", "单款游戏调整后总收入 1,000 万美元以内抽 30%，1,000 万至 5,000 万抽 25%，超 5,000 万抽 20%。"],
+                ["W-8BEN 协定省税：", "如实提交 W-8BEN 与税号后，美国区预提税可从 30% 降至 0%～15%（中国大陆为 10%），且仅针对美国买家份额征收。"],
+              ],
+            },
+            ja: {
+              h2: "2027年 Steam 実質手取り収益の計算ロジック",
+              p: "Steam の収益は「米国定価 × 販売数 × 70%」で概算されがちですが、地域別価格差・内税VAT・返金・源泉徴収を差し引くと、実際の手取りは米国定価総額の40%〜52%程度になります。",
+              formula: "実質手取り = [(定価総額 × (1 - 地域差) × (1 - セール)) - VAT - 返金] × (1 - Valve手数料) - (米国分 × W-8BEN) - 為替コスト",
+              bullets: [
+                ["地域別価格差：", "中国・南米・東南アジアの推奨価格は米国より40%〜55%低く設定される傾向があります。"],
+                ["控除前 VAT：", "欧州・英国・日本などの内税VAT（10%〜22%）は Valve との分配前に差し引かれます。"],
+                ["段階的手数料：", "$10M未満は30%、$10M〜$50Mは25%、$50M超は20%が適用されます。"],
+                ["W-8BEN 条約適用：", "日米租税条約等の提出により、米国購入者分の源泉徴収を30%から0%に軽減できます。"],
+              ],
+            },
+            de: {
+              h2: "Wie Steam-Nettoauszahlungen 2027 wirklich berechnet werden",
+              p: "Viele Entwickler rechnen einfach mit US-Preis × Verkäufe × 70 %. Tatsächlich landen nach Regionalpreisen, enthaltener MwSt., Rückerstattungen und Steuern meist nur 40 %–52 % des US-Listenpreises auf dem Konto.",
+              formula: "Netto-Auszahlung = [(Brutto × (1 - Regionalrabatt) × (1 - Sale)) - MwSt. - Refunds] × (1 - Valve-Anteil) - (US-Anteil × W-8BEN) - FX",
+              bullets: [
+                ["Regionalpreise:", "Empfohlene Preise in China, Südamerika und Südostasien liegen oft 40 %–55 % unter dem US-Preis."],
+                ["Enthaltene MwSt.:", "In der EU, UK und Japan zieht Valve 10 %–22 % MwSt. vor dem 70/30-Split ab."],
+                ["Valve-Staffel:", "30 % bis 10 Mio. $, 25 % bis 50 Mio. $, danach 20 %."],
+                ["W-8BEN-Abkommen:", "Reduziert die US-Quellensteuer auf den US-Umsatzanteil von 30 % auf 0 %–15 %."],
+              ],
+            },
+            es: {
+              h2: "Cómo se calcula realmente el pago neto de Steam en 2027",
+              p: "En la práctica, los pagos globales de Steam suelen situarse entre el 40 % y el 52 % del precio de lista en EE. UU. tras descontar precios regionales, IVA incluido, reembolsos y retenciones.",
+              formula: "Pago Neto = [(Bruto × (1 - Desc. Regional) × (1 - Oferta)) - IVA - Reembolsos] × (1 - Corte Valve) - (Parte EE.UU. × W-8BEN) - FX",
+              bullets: [
+                ["Precios regionales:", "Los precios sugeridos en China, LATAM y el Sudeste Asiático suelen ser un 40 %–55 % menores."],
+                ["IVA incluido:", "En la UE, Reino Unido y Japón, Valve deduce el 10 %–22 % de IVA antes del reparto 70/30."],
+                ["Tramos de Valve:", "30 % hasta $10M, 25 % de $10M a $50M y 20 % por encima de $50M."],
+                ["Tratado W-8BEN:", "Reduce la retención de EE. UU. (solo sobre compradores de EE. UU.) del 30 % al 0 %–15 %."],
+              ],
+            },
+            fr: {
+              h2: "Comment sont réellement calculés les revenus nets Steam en 2027",
+              p: "En pratique, les versements Steam représentent souvent 40 % à 52 % du prix catalogue US une fois les prix régionaux, la TVA incluse, les remboursements et la retenue fiscale déduits.",
+              formula: "Versement Net = [(Brut × (1 - Remise Rég.) × (1 - Promo)) - TVA - Remb.] × (1 - Part Valve) - (Part US × W-8BEN) - FX",
+              bullets: [
+                ["Prix régionaux :", "Les prix conseillés en Chine, Amérique latine et Asie du Sud-Est sont souvent inférieurs de 40 %–55 %."],
+                ["TVA incluse :", "Dans l'UE, au Royaume-Uni et au Japon, Valve déduit 10 %–22 % de TVA avant le partage 70/30."],
+                ["Paliers Valve :", "30 % jusqu'à 10 M$, 25 % entre 10 M$ et 50 M$, puis 20 %."],
+                ["Convention W-8BEN :", "Réduit la retenue américaine (uniquement sur les ventes US) de 30 % à 0 %–15 %."],
+              ],
+            },
+          },
+          "/etsy-fee-calculator": {
+            zh: {
+              h2: "2027 年 Etsy 卖家完整扣费公式解析",
+              p: "Etsy 的各项费用计费基数不同：6.5% 交易费按「商品价 + 买家运费」计算，而 Etsy Payments 支付手续费按「含买家消费税/VAT 的整单总额」计算。",
+              formula: "Etsy 总费用 = ($0.20 × 件数) + 6.5% × (商品 + 运费) + 支付手续费%(整单含税) + 固定费 + 监管费 + 站外广告(12%/15%，$100封顶) + 2.5% 汇损",
+              bullets: [
+                ["包邮定价陷阱：", "把运费包进商品价时，如果漏算 6.5% 交易费 + 支付费 + 潜在 15% 站外广告费，利润率会迅速被吞噬。"],
+                ["年销超 $10,000 强制站外广告：", "超过阈值后无法关闭站外广告（费率 12%），建议点开上方「专业模式」倒推保本售价。"],
+                ["英国卖家专用入口：", "英国卖家需额外叠加 0.48% 监管费与 20% 费用 VAT，可直接点击底部卡片进入英国专用计算器。"],
+              ],
+            },
+            ja: {
+              h2: "2027年 Etsy セラー手数料の完全計算式",
+              p: "Etsy の6.5%取引手数料は商品価格＋送料にかかり、決済手数料は消費税・VAT込みの注文総額に対して計算されます。",
+              formula: "Etsy 総手数料 = ($0.20 × 点数) + 6.5% × (商品 + 送料) + 決済手数料%(税込総額) + 固定費 + 規制費 + オフサイト広告(上限$100) + 為替2.5%",
+              bullets: [
+                ["送料無料の落とし穴：", "送料を価格に含める際は、6.5%・決済手数料・オフサイト広告を見込んで価格設定する必要があります。"],
+                ["年商 $10,000 超の必須広告：", "オフサイト広告が12%で必須化されるため、詳細モードで損益分岐点を確認しましょう。"],
+                ["英国セラー向け：", "英国の0.48%規制運営費と手数料への20% VATは専用の英国計算ページで確認できます。"],
+              ],
+            },
+            de: {
+              h2: "Vollständige Etsy-Gebührenformel (Stand 2027)",
+              p: "Die 6,5 %-Transaktionsgebühr gilt für Artikel + Versand, während Etsy Payments auf den gesamten Bestellwert inklusive Käufersteuer berechnet wird.",
+              formula: "Etsy-Gebühren = (0,20 $ × Menge) + 6,5 % × (Artikel + Versand) + Zahlung%(Gesamt inkl. Steuer) + Fixgebühr + Regulierung + Offsite Ads + 2,5 % FX",
+              bullets: [
+                ["Kostenloser Versand:", "Kalkulieren Sie 6,5 % + Zahlungsgebühren + mögliche 15 % Offsite Ads direkt in den Artikelpreis ein."],
+                ["Pflicht-Offsite-Ads ab 10.000 $/Jahr:", "Nutzen Sie den Profi-Modus oben, um Ihren Mindestpreis mit 12 % Werbegebühr zu prüfen."],
+                ["Verkauf aus UK:", "Nutzen Sie unseren UK-Rechner mit 0,48 % Regulierungsgebühr und 20 % MwSt. auf Gebühren."],
+              ],
+            },
+            es: {
+              h2: "Fórmula completa de comisiones de Etsy (2027)",
+              p: "El 6.5 % de transacción se aplica sobre artículo + envío, mientras que Etsy Payments se cobra sobre el total del pedido incluyendo impuestos del comprador.",
+              formula: "Comisiones Etsy = ($0.20 × Cant.) + 6.5 % × (Artículo + Envío) + Pago%(Total c/impuestos) + Fijo + Regulatoria + Offsite Ads + 2.5 % FX",
+              bullets: [
+                ["Envío gratis mal calculado:", "Incluir el envío en el precio sin contemplar el 6.5 % y Offsite Ads reduce drásticamente el margen."],
+                ["Offsite Ads obligatorios (> $10,000/año):", "Usa el modo Avanzado para comprobar tu precio de equilibrio con la tasa del 12 %."],
+                ["¿Vendes desde Reino Unido?:", "Usa nuestra calculadora específica de Etsy UK con 0.48 % de tarifa regulatoria y 20 % de IVA."],
+              ],
+            },
+            fr: {
+              h2: "Formule complète des frais vendeur Etsy (2027)",
+              p: "Les 6,5 % de frais de transaction s'appliquent sur l'article + la livraison, tandis qu'Etsy Payments porte sur le total TTC payé par l'acheteur.",
+              formula: "Frais Etsy = (0,20 $ × Qté) + 6,5 % × (Article + Port) + Paiement%(Total TTC) + Fixe + Réglementaire + Offsite Ads + 2,5 % FX",
+              bullets: [
+                ["Piège de la livraison gratuite :", "Intégrez bien les 6,5 %, le paiement et les 15 % d'Offsite Ads dans votre prix de vente."],
+                ["Offsite Ads obligatoires (> 10 000 $/an) :", "Activez le mode Avancé pour calculer votre seuil de rentabilité à 12 %."],
+                ["Vendeurs au Royaume-Uni :", "Utilisez notre calculateur Etsy UK préconfiguré avec 0,48 % de frais réglementaires et 20 % de TVA."],
+              ],
+            },
+          },
+          "/etsy-fee-calculator-uk": {
+            zh: {
+              h2: "英国 Etsy 卖家扣费详解（为什么通用美国计算器会少算 3%～4.5%）",
+              p: "通用美国 Etsy 计算器默认按 3% + $0.25 支付费、0 监管费计算。但英国本土卖家实际每单都要多承担 3 项英国专属扣费：",
+              formula: "英国 Etsy 费用 = $0.20 刊登费 + 6.5% 交易费 + 4% (+固定费) 英国支付费 + 0.48% 英国监管运营费 + 卖家费用 20% VAT（+ 2.5% 汇损）",
+              bullets: [
+                ["更高的英国支付手续费：", "英国 Etsy Payments 为 4% + 固定费（高于美国区的 3%），按含税订单总额扣除。"],
+                ["0.48% 英国监管运营费：", "针对英国店铺自动加收，按商品价格 + 运费计算。"],
+                ["卖家费用加收 20% VAT：", "未注册英国 VAT 税号的卖家，Etsy 会对平台自身收取的各项费用再加收 20% VAT（如已注册 VAT 可在专业模式关闭此项）。"],
+              ],
+            },
+            ja: {
+              h2: "英国 Etsy セラー専用手数料の解説（米国基準との差 3%〜4.5%）",
+              p: "英国拠点の Etsy セラーには、米国向け計算ツールでは見落とされがちな3つの追加コストが発生します。",
+              formula: "英国 Etsy 手数料 = $0.20 出品 + 6.5% 取引 + 4%(+固定) 英国決済 + 0.48% 英国規制費 + 手数料への20% VAT (+ 為替2.5%)",
+              bullets: [
+                ["英国決済手数料：", "米国の3%ではなく4%＋固定費が注文総額にかかります。"],
+                ["0.48% 英国規制運営費：", "商品価格＋送料に対して自動課金されます。"],
+                ["手数料への20% VAT：", "VAT未登録の英国セラーは Etsy 手数料自体にも20%のVATが加算されます。"],
+              ],
+            },
+            de: {
+              h2: "Etsy-Gebühren für UK-Verkäufer erklärt (+3 % bis 4,5 % gegenüber US)",
+              p: "Standard-US-Rechner unterschätzen die Kosten britischer Shops deutlich, da in Großbritannien drei lokale Gebührenebenen hinzukommen:",
+              formula: "UK Etsy-Gebühren = 0,20 $ Listing + 6,5 % Transaktion + 4 % (+Fix) UK-Zahlung + 0,48 % UK-Regulierung + 20 % MwSt. auf Gebühren",
+              bullets: [
+                ["Höhere UK-Zahlungsgebühr:", "4 % + Fixbetrag statt 3 % in den USA."],
+                ["0,48 % UK-Regulierungsgebühr:", "Wird automatisch auf Artikelpreis + Versand erhoben."],
+                ["20 % MwSt. auf Verkäufergebühren:", "Gilt für nicht umsatzsteuerlich registrierte UK-Verkäufer."],
+              ],
+            },
+            es: {
+              h2: "Comisiones de Etsy en Reino Unido (por qué las calculadoras de EE. UU. se quedan cortas)",
+              p: "Los vendedores en Reino Unido pagan entre un 3 % y 4.5 % adicional en cada pedido debido a tres cargos locales:",
+              formula: "Comisiones Etsy UK = $0.20 + 6.5 % + 4 % (+fijo) Pagos UK + 0.48 % Tarifa Regulatoria UK + 20 % IVA sobre comisiones",
+              bullets: [
+                ["Pagos UK más altos:", "4 % + comisión fija frente al 3 % de EE. UU."],
+                ["0.48 % Tarifa Regulatoria UK:", "Aplicada automáticamente a precio del producto + envío."],
+                ["20 % IVA sobre tarifas de vendedor:", "Aplicado salvo que tengas registro de IVA británico (reverse charge)."],
+              ],
+            },
+            fr: {
+              h2: "Frais vendeur Etsy UK expliqués (+3 % à 4,5 % par rapport aux US)",
+              p: "Les vendeurs basés au Royaume-Uni supportent trois couches de frais locales absentes des calculateurs américains :",
+              formula: "Frais Etsy UK = 0,20 $ + 6,5 % + 4 % (+fixe) Paiements UK + 0,48 % Frais réglementaires UK + 20 % TVA sur frais vendeur",
+              bullets: [
+                ["Paiements UK à 4 % :", "4 % + frais fixes contre 3 % aux États-Unis."],
+                ["0,48 % de frais réglementaires UK :", "Appliqués sur le prix de l'article + les frais de port."],
+                ["20 % de TVA sur les frais vendeur :", "Facturés par défaut si vous n'êtes pas assujetti à la TVA britannique."],
+              ],
+            },
+          },
+          "/roblox-devex-calculator": {
+            zh: {
+              h2: "2027 年 Roblox DevEx 提现汇率与分成公式",
+              p: "并非账户里所有 Robux 都能提现，只有通过游戏通行证、开发者商品、互动收益或 UGC 销售赚取的「已赚取 Robux」满 30,000 才符合 DevEx 提现门槛。",
+              formula: "DevEx 实际到手 (USD) = 已赚取 Robux × DevEx 汇率 ($0.0038 标准 / $0.0035 旧版) × 个人分成比例% × (1 - Tipalti/汇损%)",
+              bullets: [
+                ["新旧汇率差额：", "同样 100 万已赚取 Robux，标准 $0.0038 汇率可提现 $3,800，比旧版 $0.0035（$3,500）多拿 $300。"],
+                ["团队多人分成：", "如果你和程序、建模、美术通过 Group Payouts 合作分成，在上方输入你的分成比例即可算出个人实际美元到手。"],
+              ],
+            },
+            ja: {
+              h2: "2027年 Roblox DevEx 換金レートと計算式",
+              p: "DevEx 対象となるのはゲームパスや UGC 販売等で獲得した「Earned Robux」のみで、最低 30,000 Robux から申請可能です。",
+              formula: "実質受取額 (USD) = 獲得 Robux × レート ($0.0038 標準 / $0.0035 旧) × 自分の配分% × (1 - Tipalti/為替%)",
+              bullets: [
+                ["新旧レート比較：", "100万 Robux で $3,800（旧レート $3,500 より $300 増）。"],
+                ["チーム分配シミュレーション：", "複数人開発でのグループ配分率を入力して個人手取りを確認できます。"],
+              ],
+            },
+            de: {
+              h2: "Roblox DevEx Kurs & Auszahlungsformel (2027)",
+              p: "Nur verdiente Robux (Earned Robux) ab dem Mindestbetrag von 30.000 Robux sind für Developer Exchange (DevEx) berechtigt.",
+              formula: "Netto-DevEx (USD) = Verdiente Robux × Kurs (0,0038 $ / 0,0035 $) × Team-Anteil % × (1 - Tipalti/FX %)",
+              bullets: [
+                ["Standard vs. Alt:", "Bei 1.000.000 Robux bringt 0,0038 $ insgesamt 3.800 $ statt 3.500 $ (+300 $)."],
+                ["Team-Aufteilung:", "Tragen Sie oben Ihren Gruppenanteil ein, um Ihre persönliche Auszahlung zu sehen."],
+              ],
+            },
+            es: {
+              h2: "Desglose de tasas y fórmula de Roblox DevEx (2027)",
+              p: "Solo los Robux ganados (Earned Robux) a partir del mínimo de 30,000 Robux califican para retirar mediante DevEx.",
+              formula: "Pago Neto DevEx (USD) = Robux Ganados × Tasa ($0.0038 / $0.0035) × % Equipo × (1 - Tipalti/FX %)",
+              bullets: [
+                ["Estándar vs. Anterior:", "Con 1,000,000 Robux obtienes $3,800 frente a $3,500 con la tasa anterior (+$300)."],
+                ["Reparto en equipo:", "Introduce tu porcentaje de grupo para calcular tu ingreso individual en USD."],
+              ],
+            },
+            fr: {
+              h2: "Barème Roblox DevEx et formule de paiement (2027)",
+              p: "Seuls les Robux gagnés (Earned Robux) à partir de 30 000 Robux sont éligibles au retrait via Developer Exchange (DevEx).",
+              formula: "Versement Net DevEx (USD) = Robux Gagnés × Taux (0,0038 $ / 0,0035 $) × Part Équipe % × (1 - Tipalti/FX %)",
+              bullets: [
+                ["Standard vs Ancien :", "Pour 1 000 000 Robux, le taux à 0,0038 $ rapporte 3 800 $ contre 3 500 $ (+300 $)."],
+                ["Partage d'équipe :", "Saisissez votre pourcentage de groupe pour voir votre part personnelle nette."],
+              ],
+            },
+          },
+          "/gumroad-fee-calculator": {
+            zh: {
+              h2: "Gumroad 直销与 Discover 发现页抽成对比（2027）",
+              p: "因为 Gumroad 每笔直销订单都会收固定费用 $0.50 + 支付通道固定费 $0.30（合计 $0.80），客单价较低的数字商品（$5～$10 模板、电子书）实际综合费率会明显偏高。",
+              formula: "直销净到手 = 总销售额 × (1 - 退款率) - (10% + $0.50) - (2.9% + $0.30) - 跨境汇损%",
+              bullets: [
+                ["低客单价放大扣费：", "卖 $5 的数字商品时，仅 $0.80 固定费就占掉 16%，叠加比例抽成后总扣费接近 29%。"],
+                ["Discover 发现页 30%：", "通过 Gumroad 站内发现页成交的订单统一抽成 30%，建议同时对比 Whop（直销基础费 0%）的留存率。"],
+              ],
+            },
+            ja: {
+              h2: "Gumroad 直販 vs Discover 手数料の比較（2027）",
+              p: "直販では1件ごとに $0.50 + $0.30（計 $0.80）の固定費がかかるため、低価格商品ほど実質手数料率が高くなります。",
+              formula: "直販手取り = 総売上 × (1 - 返金率) - (10% + $0.50) - (2.9% + $0.30) - 為替コスト",
+              bullets: [
+                ["少額商品の影響：", "$5 の商品では固定費 $0.80 だけで 16% を占め、合計手数料は約29%に達します。"],
+                ["Discover 30%：", "Gumroad Discover 経由の売上は一律 30% のプラットフォーム手数料がかかります。"],
+              ],
+            },
+            de: {
+              h2: "Gumroad Direktverkauf vs. Discover-Gebühren (2027)",
+              p: "Durch 0,50 $ + 0,30 $ (0,80 $ Fixkosten) pro Direktverkauf ist die effektive Gebühr bei günstigen Produkten (5–10 $) deutlich höher.",
+              formula: "Direkt-Netto = Brutto × (1 - Refund%) - (10 % + 0,50 $) - (2,9 % + 0,30 $) - FX%",
+              bullets: [
+                ["Kleinbetrags-Effekt:", "Bei einem 5-$-Produkt machen allein 0,80 $ Fixgebühren 16 % aus."],
+                ["Discover-Kanal:", "Verkäufe über Gumroad Discover kosten pauschal 30 % Provision."],
+              ],
+            },
+            es: {
+              h2: "Gumroad Directo vs. Discover: cómo funcionan las comisiones (2027)",
+              p: "Debido a los $0.80 fijos por venta directa ($0.50 + $0.30), los productos digitales baratos ($5–$10) sufren un porcentaje efectivo mucho más alto.",
+              formula: "Neto Directo = Bruto × (1 - Reemb.%) - (10 % + $0.50) - (2.9 % + $0.30) - FX%",
+              bullets: [
+                ["Impacto en tickets bajos:", "En una venta de $5, los $0.80 fijos ya suponen un 16 % antes de los porcentajes."],
+                ["Canal Discover:", "Las ventas procedentes de Gumroad Discover aplican una comisión fija del 30 %."],
+              ],
+            },
+            fr: {
+              h2: "Gumroad Direct vs Discover : calcul des frais (2027)",
+              p: "Avec 0,80 $ de frais fixes par vente directe (0,50 $ + 0,30 $), les petits produits numériques (5–10 $) subissent un taux effectif élevé.",
+              formula: "Net Direct = Brut × (1 - Remb.%) - (10 % + 0,50 $) - (2,9 % + 0,30 $) - FX%",
+              bullets: [
+                ["Impact sur les petits prix :", "Sur une vente à 5 $, 0,80 $ de frais fixes représentent déjà 16 %."],
+                ["Canal Discover :", "Les ventes issues de Gumroad Discover sont soumises à 30 % de commission."],
+              ],
+            },
+          },
+          "/whop-fee-calculator": {
+            zh: {
+              h2: "2027 年 Whop 平台费率结构拆解",
+              p: "Whop 凭借「自有流量直销 0% 平台基础费」成为 Gumroad 和 Patreon 的热门替代方案，但实际核算时仍需算清银行卡处理费、国际卡附加费与分销佣金。",
+              formula: "Whop 净到手 = 总销售额 - 平台费 (直销 0% / 市场 3%) - 支付处理 (2.7% + $0.30) - 国际卡/税务附加费 - 分销佣金%",
+              bullets: [
+                ["国际买家附加费：", "非美国本土银行卡会额外加收 +1.5% 国际卡费用，可在上方「专业模式」按真实受众比例开启。"],
+                ["分销返佣核算：", "如果你给推广达人开出 20%～30% 分销佣金，填入上方即可提前看清推广后的真实净利。"],
+              ],
+            },
+            ja: {
+              h2: "2027年 Whop の手数料構造",
+              p: "Whop は直販リンクの基本手数料 0% が魅力ですが、決済手数料・国際カード加算・アフィリエイト報酬を含めて試算する必要があります。",
+              formula: "Whop 手取り = 総売上 - プラットフォーム料 (直販0% / 市場3%) - 決済 (2.7%+$0.30) - 国際/税務加算 - アフィリエイト%",
+              bullets: [
+                ["国際カード加算：", "海外カード決済には +1.5% が加算されます。"],
+                ["アフィリエイト設定：", "紹介報酬率を入力して最終利益率を事前に確認できます。"],
+              ],
+            },
+            de: {
+              h2: "Whop-Gebührenstruktur 2027 im Detail",
+              p: "Whop bietet 0 % Basisgebühr auf eigene Direktlinks, doch Zahlungsgebühren, internationale Karten und Affiliate-Provisionen sollten sauber einkalkuliert werden.",
+              formula: "Whop-Netto = Brutto - Plattform (0 % Direkt / 3 % Markt) - Karte (2,7 % + 0,30 $) - Intl./Steuer - Affiliate%",
+              bullets: [
+                ["Internationale Karten:", "+1,5 % Zuschlag bei grenzüberschreitenden Kartenzahlungen."],
+                ["Affiliate-Programme:", "Tragen Sie Ihre Affiliate-Provision ein, um die echte Marge zu prüfen."],
+              ],
+            },
+            es: {
+              h2: "Estructura de comisiones de Whop en 2027",
+              p: "Whop ofrece 0 % de comisión base en ventas directas, pero conviene modelar el procesamiento de tarjetas, recargos internacionales y afiliados.",
+              formula: "Neto Whop = Bruto - Plataforma (0 % Directo / 3 % Mercado) - Tarjeta (2.7 % + $0.30) - Intl./Impuestos - Afiliados%",
+              bullets: [
+                ["Tarjetas internacionales:", "+1.5 % adicional en pagos con tarjetas extranjeras."],
+                ["Comisiones de afiliados:", "Introduce el porcentaje de afiliados para validar tu margen neto real."],
+              ],
+            },
+            fr: {
+              h2: "Comprendre les frais Whop en 2027",
+              p: "Whop propose 0 % de frais de base sur les ventes directes, tout en facturant le traitement bancaire, les cartes internationales et vos commissions d'affiliation.",
+              formula: "Net Whop = Brut - Plateforme (0 % Direct / 3 % Marché) - Carte (2,7 % + 0,30 $) - Intl./Taxe - Affiliation%",
+              bullets: [
+                ["Cartes internationales :", "+1,5 % de supplément pour les acheteurs hors pays."],
+                ["Affiliation :", "Renseignez votre taux d'affiliation pour vérifier votre marge nette finale."],
+              ],
+            },
+          },
+          "/patreon-fee-calculator": {
+            zh: {
+              h2: "2027 年 Patreon 档位抽成与苹果 iOS 30% 费用影响",
+              p: "Patreon 创作者的实际到手率主要取决于两个因素：会员平均客单价（用来摊薄每笔 $0.30 的固定支付费），以及粉丝是通过网页端还是苹果 iOS App 内订阅。",
+              formula: "月度净到手 = (档位价格 × 活跃会员数) - 平台档位抽成 (5%–11%) - 支付处理 (2.9% + $0.30/人) - 苹果 iOS 30%（如适用）- 汇损",
+              bullets: [
+                ["引导粉丝网页端订阅：", "在视频简介或推文里引导粉丝通过浏览器打开网页订阅，可直接省掉苹果 App Store 30% 的内购抽成。"],
+                ["跨平台留存对比：", "你也可以把相同的会员人数切到 Whop 或 Gumroad 板块对比，直观查看哪个平台每月留存更高。"],
+              ],
+            },
+            ja: {
+              h2: "2027年 Patreon プラン手数料と Apple iOS 30% の影響",
+              p: "Patreon の実質手取りは、平均プラン単価（$0.30 固定費の希釈）と、Web 経由か iOS アプリ内課金かによって大きく変わります。",
+              formula: "月間手取り = (単価 × 会員数) - プラットフォーム料 (5%–11%) - 決済 (2.9% + $0.30/人) - Apple iOS 30% - 為替",
+              bullets: [
+                ["Web 経由の登録を案内：", "ブラウザ経由で登録してもらうことで Apple の 30% アプリ内課金手数料を回避できます。"],
+                ["他プラットフォーム比較：", "同じ会員数で Whop や Gumroad と手取りを比較してみましょう。"],
+              ],
+            },
+            de: {
+              h2: "Patreon-Tarife & Einfluss der 30 % Apple iOS-Gebühr (2027)",
+              p: "Ihr Netto-Auszahlungsbetrag hängt stark vom durchschnittlichen Tier-Preis (um die 0,30 $ Fixgebühr zu senken) und von Web- vs. iOS-Abos ab.",
+              formula: "Monats-Netto = (Preis × Mitglieder) - Plattform (5 %–11 %) - Zahlung (2,9 % + 0,30 $) - Apple iOS 30 % - FX",
+              bullets: [
+                ["Web-Anmeldungen fördern:", "Abos über den Webbrowser vermeiden die 30 % Apple App-Store-Gebühr vollständig."],
+                ["Plattformen vergleichen:", "Vergleichen Sie dieselbe Mitgliederzahl direkt mit Whop oder Gumroad."],
+              ],
+            },
+            es: {
+              h2: "Planes de Patreon e impacto del 30 % de Apple iOS (2027)",
+              p: "Tu ingreso neto mensual depende del precio medio del nivel (para diluir los $0.30 fijos) y de si los miembros se suscriben por web o en la app de iOS.",
+              formula: "Neto Mensual = (Precio × Miembros) - Plataforma (5 %–11 %) - Pago (2.9 % + $0.30) - Apple iOS 30 % - FX",
+              bullets: [
+                ["Fomenta suscripciones web:", "Suscribirse desde el navegador evita por completo la comisión del 30 % de Apple."],
+                ["Compara plataformas:", "Prueba los mismos miembros en Whop o Gumroad para ver dónde conservas más ingresos."],
+              ],
+            },
+            fr: {
+              h2: "Offres Patreon et impact des 30 % d'Apple iOS (2027)",
+              p: "Votre revenu net dépend fortement du prix moyen de vos paliers (pour diluer les 0,30 $ fixes) et du canal d'inscription (navigateur web vs app iOS).",
+              formula: "Net Mensuel = (Prix × Membres) - Plateforme (5 %–11 %) - Paiement (2,9 % + 0,30 $) - Apple iOS 30 % - FX",
+              bullets: [
+                ["Encouragez l'inscription web :", "Passer par le navigateur évite intégralement les 30 % de commission Apple App Store."],
+                ["Comparez les plateformes :", "Testez le même nombre de membres sur Whop ou Gumroad pour comparer votre net."],
+              ],
+            },
+          },
+        };
+        if (state.lang === "en" || !deepI18n[slug] || !deepI18n[slug][state.lang]) {
+          deepEl.innerHTML = deepEl.dataset.origHtml;
+        } else {
+          const d = deepI18n[slug][state.lang];
+          deepEl.innerHTML = `
+            <h2>${escapeHtml(d.h2)}</h2>
+            <p>${escapeHtml(d.p)}</p>
+            <div class="formula-box">${escapeHtml(d.formula)}</div>
+            <ul>${d.bullets.map(b => `<li><strong>${escapeHtml(b[0])}</strong> ${escapeHtml(b[1])}</li>`).join("")}</ul>
+          `;
+        }
+      }
 
       // Dedicated Platform Calculators Directory (Localized across all 6 languages)
       const dirEl = document.querySelector(".calc-directory");

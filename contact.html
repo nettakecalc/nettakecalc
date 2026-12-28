@@ -7,13 +7,13 @@
   <meta name="description" content="Contact NetTake to report outdated platform fees, tax changes, bugs, or partnership inquiries. Fast feedback via web form or direct email.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A">
-  <link rel="canonical" href="https://nettakecalc.com/contact.html">
+  <link rel="canonical" href="https://nettakecalc.com/contact">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NetTake">
   <meta property="og:title" content="Contact NetTake — Report Fee Updates, Bugs or Inquiries">
   <meta property="og:description" content="Contact NetTake to report outdated platform fees, tax changes, bugs, or partnership inquiries. Fast feedback via web form or direct email.">
-  <meta property="og:url" content="https://nettakecalc.com/contact.html">
+  <meta property="og:url" content="https://nettakecalc.com/contact">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Contact NetTake — Report Fee Updates, Bugs or Inquiries">
   <meta name="twitter:description" content="Contact NetTake to report outdated platform fees, tax changes, bugs, or partnership inquiries. Fast feedback via web form or direct email.">
@@ -648,10 +648,10 @@ textarea {
       </a>
       <nav class="nav" aria-label="Main navigation">
         <a href="/">Calculator</a>
-        <a href="/about.html">About</a>
-        <a href="/contact.html" class="active" aria-current="page">Contact</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
+        <a href="/about">About</a>
+        <a href="/contact" class="active" aria-current="page">Contact</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
       </nav>
     </div>
   </header>
@@ -719,7 +719,7 @@ textarea {
           </form>
 
           <p style="font-size:12.5px; color:var(--subtle); margin-top:14px;">
-            Messages submitted via this form are processed by <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a> strictly so we can read and reply to your inquiry. Please do not submit passwords, tax IDs, bank account numbers, or sensitive personal documents. See our <a href="/privacy.html">Privacy Policy</a> for details.
+            Messages submitted via this form are processed by <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a> strictly so we can read and reply to your inquiry. Please do not submit passwords, tax IDs, bank account numbers, or sensitive personal documents. See our <a href="/privacy">Privacy Policy</a> for details.
           </p>
         </section>
 
@@ -728,7 +728,7 @@ textarea {
             <h3>Direct Email</h3>
             <p>Prefer sending an email from your own inbox or attaching a screenshot?</p>
             <div class="email-box">
-              <span id="contact-email">hello@nettakecalc.com</span>
+              <!--email_off--><span id="contact-email">hello@nettakecalc.com</span><!--/email_off-->
               <button type="button" class="copy-btn" id="copy-email-btn">Copy</button>
             </div>
             <a href="mailto:hello@nettakecalc.com?subject=NetTake%20Inquiry" class="btn btn-secondary" style="width:100%;">Open Email App</a>
@@ -763,10 +763,10 @@ textarea {
         <div><strong>NetTake</strong> &mdash; Transparent Creator &amp; Seller Net Payout Calculators</div>
         <div class="footer-links">
           <a href="/">Calculator</a>
-          <a href="/about.html">About</a>
-          <a href="/contact.html">Contact</a>
-          <a href="/privacy.html">Privacy Policy</a>
-          <a href="/terms.html">Terms of Service</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
         </div>
       </div>
       <p class="footer-note">
@@ -789,7 +789,8 @@ textarea {
       var emailText = document.getElementById("contact-email");
       if (copyBtn && emailText) {
         copyBtn.addEventListener("click", function () {
-          var val = emailText.textContent.trim();
+          var raw = (emailText.textContent || "").trim();
+          var val = raw.indexOf("@") !== -1 ? raw : ["hello", "nettakecalc.com"].join("@");
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(val).then(function () {
               copyBtn.textContent = "Copied";

@@ -60,12 +60,24 @@ function jsonResponse(payload, status, cacheSeconds, originHeader) {
       ? `public, max-age=${cacheSeconds}, s-maxage=${cacheSeconds}`
       : "no-store",
     "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "noindex, nofollow",
     "Vary": "Origin",
   };
   if (originHeader) {
     headers["Access-Control-Allow-Origin"] = originHeader;
   }
   return new Response(JSON.stringify(payload), { status, headers });
+}
+
+function cloneForEdgeCache(response) {
+  const cachedHeaders = new Headers(response.headers);
+  cachedHeaders.delete("Access-Control-Allow-Origin");
+  cachedHeaders.delete("X-NetTake-Cache");
+  return new Response(response.clone().body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: cachedHeaders,
+  });
 }
 
 async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
@@ -79,10 +91,13 @@ async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
         "Accept": "application/json",
       },
     });
-    if (!res.ok) return null;
-    return await res.json();
+    if (!res.ok) {
+      return { ok: false, status: res.status, data: null };
+    }
+    const data = await res.json();
+    return { ok: true, status: res.status, data };
   } catch {
-    return null;
+    return { ok: false, status: 0, data: null };
   } finally {
     clearTimeout(timer);
   }
@@ -142,12 +157,17 @@ export async function onRequestGet(context) {
   if (cached) {
     const res = new Response(cached.body, cached);
     res.headers.set("X-NetTake-Cache", "HIT");
-    if (origin) res.headers.set("Access-Control-Allow-Origin", origin);
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (origin) {
+      res.headers.set("Access-Control-Allow-Origin", origin);
+    } else {
+      res.headers.delete("Access-Control-Allow-Origin");
+    }
     return res;
   }
 
   // Fetch public Steam Store data in parallel
-  const [usData, cnData, deData, brData, reviewData] = await Promise.all([
+  const [usRes, cnRes, deRes, brRes, reviewRes] = await Promise.all([
     fetchJsonWithTimeout(`https://store.steampowered.com/api/appdetails?appids=${appid}&cc=us&l=en`),
     fetchJsonWithTimeout(`https://store.steampowered.com/api/appdetails?appids=${appid}&cc=cn&filters=price_overview`),
     fetchJsonWithTimeout(`https://store.steampowered.com/api/appdetails?appids=${appid}&cc=de&filters=price_overview`),
@@ -155,7 +175,27 @@ export async function onRequestGet(context) {
     fetchJsonWithTimeout(`https://store.steampowered.com/appreviews/${appid}?json=1&language=all&purchase_type=steam&num_per_page=0`),
   ]);
 
-  const usEntry = usData && usData[appid];
+  // Distinguish transient Steam upstream timeout/rate-limit from true 404 (never cache upstream errors)
+  if (!usRes.ok || !usRes.data) {
+    const upstreamStatus = usRes.status === 429 ? 503 : 502;
+    const errorMsg = usRes.status === 429
+      ? "Steam Store is temporarily rate-limiting requests. Please retry in a few seconds."
+      : "Could not reach Steam Store right now. Please try again shortly.";
+    return jsonResponse(
+      { ok: false, error: errorMsg, appid, upstreamStatus: usRes.status },
+      upstreamStatus,
+      0,
+      origin
+    );
+  }
+
+  const usData = usRes.data;
+  const cnData = cnRes.ok ? cnRes.data : null;
+  const deData = deRes.ok ? deRes.data : null;
+  const brData = brRes.ok ? brRes.data : null;
+  const reviewData = reviewRes.ok ? reviewRes.data : null;
+
+  const usEntry = usData[appid];
   if (!usEntry || !usEntry.success || !usEntry.data) {
     const notFoundResp = jsonResponse(
       { ok: false, error: "Steam app not found or unavailable publicly.", appid },
@@ -163,7 +203,8 @@ export async function onRequestGet(context) {
       600,
       origin
     );
-    context.waitUntil(cache.put(cacheKey, notFoundResp.clone()));
+    notFoundResp.headers.set("X-NetTake-Cache", "MISS");
+    context.waitUntil(cache.put(cacheKey, cloneForEdgeCache(notFoundResp)));
     return notFoundResp;
   }
 
@@ -219,6 +260,6 @@ export async function onRequestGet(context) {
 
   const okResp = jsonResponse(payload, 200, 21600, origin);
   okResp.headers.set("X-NetTake-Cache", "MISS");
-  context.waitUntil(cache.put(cacheKey, okResp.clone()));
+  context.waitUntil(cache.put(cacheKey, cloneForEdgeCache(okResp)));
   return okResp;
 }

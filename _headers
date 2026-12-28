@@ -14,3 +14,7 @@
 
 /sitemap.xml
   Cache-Control: public, max-age=3600
+
+/api/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff

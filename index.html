@@ -819,6 +819,69 @@
       color: var(--muted);
     }
 
+    /* Monetization & Partner Slots (collapsed when disabled) */
+    .partner-slot {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .partner-slot.active { display: block; }
+    .partner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .partner-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .partner-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .partner-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+    .partner-disclosure {
+      font-size: 11px;
+      color: var(--subtle);
+      margin: 8px 0 0;
+    }
+    .ad-slot-wrap {
+      display: none;
+      margin: 22px 0;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      text-align: center;
+    }
+    .ad-slot-wrap.active { display: block; }
+    .ad-slot-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+      margin-bottom: 8px;
+    }
+
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--border);
@@ -928,7 +991,7 @@
           <option value="fr">Français</option>
         </select>
         <button type="button" id="share-btn" class="btn btn-outline"></button>
-        <a href="/contact.html?subject=fee-update" id="report-rate-btn" class="btn btn-dark"></a>
+        <a href="/contact?subject=fee-update" id="report-rate-btn" class="btn btn-dark"></a>
       </div>
     </div>
   </header>
@@ -1021,8 +1084,12 @@
         </table>
 
         <div id="result-callouts"></div>
+        <div id="partner-slot" class="partner-slot" aria-label="Partner recommendation"></div>
       </aside>
     </section>
+
+    <!-- Optional Non-Intrusive Display Ad Slot (Hidden until MONETIZATION_CONFIG.adsEnabled = true) -->
+    <section id="ad-slot-mid" class="ad-slot-wrap" aria-label="Advertisement"></section>
 
     <!-- Dynamic 2027 Fee Reference Table -->
     <section class="content-section">
@@ -1062,11 +1129,11 @@
       <div class="footer-top">
         <div><strong>NetTake</strong> &mdash; <span id="footer-tagline"></span></div>
         <div class="footer-links">
-          <a href="/about.html" id="foot-about"></a>
-          <a href="/contact.html" id="foot-contact"></a>
-          <a href="/contact.html?subject=fee-update" id="foot-report"></a>
-          <a href="/privacy.html" id="foot-privacy"></a>
-          <a href="/terms.html" id="foot-terms"></a>
+          <a href="/about" id="foot-about"></a>
+          <a href="/contact" id="foot-contact"></a>
+          <a href="/contact?subject=fee-update" id="foot-report"></a>
+          <a href="/privacy" id="foot-privacy"></a>
+          <a href="/terms" id="foot-terms"></a>
         </div>
       </div>
       <p class="footer-note" id="footer-disclaimer"></p>
@@ -1095,6 +1162,60 @@
     // 1. CENTRALIZED VERIFIED FEE CONFIGURATION (LAST VERIFIED: 2026-12-28)
     // =========================================================================
     const LAST_VERIFIED = "2026-12-28";
+
+    // =========================================================================
+    // 1B. MONETIZATION & AFFILIATE CONFIG (SAFE DEFAULTS: ALL OFF UNTIL CONFIGURED)
+    // =========================================================================
+    const MONETIZATION_CONFIG = {
+      affiliatesEnabled: false,
+      adsEnabled: false,
+      adsenseClient: "", // e.g. "ca-pub-xxxxxxxxxxxxxxxx"
+      adSlots: {
+        mid: "", // e.g. "1234567890"
+      },
+      // Affiliate items: only shown when affiliatesEnabled === true and url is a valid https:// link
+      affiliates: [
+        {
+          id: "fx-payout",
+          platforms: ["steam", "etsy", "roblox", "gumroad", "whop", "patreon"],
+          url: "",
+          badge: "Partner",
+          title: {
+            en: "Reduce cross-border FX & wire payout fees",
+            zh: "降低跨境结汇与电汇损耗",
+            ja: "海外送金・為替手数料を抑える",
+            de: "Grenzüberschreitende FX-Gebühren senken",
+            es: "Reduce las comisiones de cambio FX",
+            fr: "Réduisez vos frais de change internationaux",
+          },
+          desc: {
+            en: "Compare multi-currency payout accounts to save 1%–3% on international transfers.",
+            zh: "对比多币种跨境收款方案，通常可减少 1%–3% 的隐形汇损。",
+            ja: "複数通貨対応の受取口座を比較し、為替コストを1〜3%削減できます。",
+            de: "Vergleichen Sie Mehrwährungskonten, um 1–3 % bei Auszahlungen zu sparen.",
+            es: "Compara cuentas multidivisa para ahorrar entre un 1 % y 3 % en transferencias.",
+            fr: "Comparez les comptes multidevises pour économiser 1 à 3 % sur vos virements.",
+          },
+          cta: {
+            en: "Compare Payout Options →",
+            zh: "查看收款对比 →",
+            ja: "受取オプションを見る →",
+            de: "Optionen vergleichen →",
+            es: "Ver opciones →",
+            fr: "Comparer les options →",
+          },
+          disclosure: {
+            en: "Partner link: NetTake may earn a referral commission at no extra cost to you.",
+            zh: "推广声明：通过合作链接注册可能为 NetTake 带来佣金，不增加您的费用。",
+            ja: "提携リンク：経由での登録により当サイトが紹介料を得る場合があります。",
+            de: "Partnerlink: NetTake erhält ggf. eine Provision ohne Mehrkosten für Sie.",
+            es: "Enlace de socio: NetTake puede recibir una comisión sin costo adicional.",
+            fr: "Lien partenaire : NetTake peut percevoir une commission sans surcoût.",
+          },
+        },
+      ],
+    };
+    let adsenseScriptInjected = false;
 
     const PLATFORM_CONFIG = {
       steam: {
@@ -2682,11 +2803,14 @@
         const res = await fetch(`/api/steam?appid=${encodeURIComponent(appid)}`, {
           headers: { "Accept": "application/json" },
         });
-        const data = await res.json();
+        let data = null;
+        try { data = await res.json(); } catch {}
         if (res.ok && data && data.ok) {
           applySteamGame(data);
-        } else if (DEMO_STEAM_GAMES[appid]) {
+        } else if (DEMO_STEAM_GAMES[appid] && (res.status === 0 || res.status >= 500 || res.status === 404)) {
           applySteamGame(DEMO_STEAM_GAMES[appid]);
+        } else if (res.status === 429) {
+          msgEl.innerHTML = `<div class="alert alert-amber">Too many requests right now. Please wait 10 seconds and try again.</div>`;
         } else {
           msgEl.innerHTML = `<div class="alert alert-amber">${escapeHtml((data && data.error) || L.steamErrNotFound)}</div>`;
         }
@@ -3267,6 +3391,63 @@
       document.getElementById("result-callouts").innerHTML = (res.callouts || []).map(c =>
         `<div class="alert alert-${c.type}">${escapeHtml(c.text)}</div>`
       ).join("");
+
+      renderMonetizationSlots();
+    }
+
+    function renderMonetizationSlots() {
+      const partnerEl = document.getElementById("partner-slot");
+      if (partnerEl) {
+        const match = MONETIZATION_CONFIG.affiliatesEnabled
+          ? MONETIZATION_CONFIG.affiliates.find(
+              item => item.url && /^https:\/\//i.test(item.url) && item.platforms.includes(state.platform)
+            )
+          : null;
+        if (match) {
+          const lang = state.lang;
+          const pick = (obj) => (obj && (obj[lang] || obj.en)) || "";
+          partnerEl.innerHTML = `
+            <div class="partner-head">
+              <span class="partner-badge">${escapeHtml(match.badge || "Partner")}</span>
+            </div>
+            <div class="partner-title">${escapeHtml(pick(match.title))}</div>
+            <p class="partner-desc">${escapeHtml(pick(match.desc))}</p>
+            <a href="${escapeHtml(match.url)}" class="btn btn-outline btn-sm" target="_blank" rel="sponsored nofollow noopener noreferrer">${escapeHtml(pick(match.cta))}</a>
+            <p class="partner-disclosure">${escapeHtml(pick(match.disclosure))}</p>
+          `;
+          partnerEl.classList.add("active");
+        } else {
+          partnerEl.classList.remove("active");
+          partnerEl.innerHTML = "";
+        }
+      }
+
+      const adMidEl = document.getElementById("ad-slot-mid");
+      if (adMidEl) {
+        const client = (MONETIZATION_CONFIG.adsenseClient || "").trim();
+        const slotId = (MONETIZATION_CONFIG.adSlots && MONETIZATION_CONFIG.adSlots.mid || "").trim();
+        if (MONETIZATION_CONFIG.adsEnabled && /^ca-pub-\d+$/.test(client) && /^\d+$/.test(slotId)) {
+          if (!adMidEl.classList.contains("active")) {
+            adMidEl.innerHTML = `
+              <div class="ad-slot-label">Advertisement</div>
+              <ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(client)}" data-ad-slot="${escapeHtml(slotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            `;
+            adMidEl.classList.add("active");
+            if (!adsenseScriptInjected) {
+              adsenseScriptInjected = true;
+              const s = document.createElement("script");
+              s.async = true;
+              s.crossOrigin = "anonymous";
+              s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`;
+              document.head.appendChild(s);
+            }
+            try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
+          }
+        } else {
+          adMidEl.classList.remove("active");
+          adMidEl.innerHTML = "";
+        }
+      }
     }
 
     function renderStaticContent() {

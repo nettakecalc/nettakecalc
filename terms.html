@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service — NetTake</title>
+  <meta name="description" content="NetTake Terms of Service: educational estimate disclaimer, Steam URL estimator caveat, acceptable use & API limits, trademark notices, and liability terms.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="canonical" href="https://nettakecalc.com/terms.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetTake">
+  <meta property="og:title" content="Terms of Service — NetTake">
+  <meta property="og:description" content="NetTake Terms of Service: educational estimate disclaimer, Steam URL estimator caveat, acceptable use & API limits, trademark notices, and liability terms.">
+  <meta property="og:url" content="https://nettakecalc.com/terms.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Terms of Service — NetTake">
+  <meta name="twitter:description" content="NetTake Terms of Service: educational estimate disclaimer, Steam URL estimator caveat, acceptable use & API limits, trademark notices, and liability terms.">
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text: #0F172A;
+  --muted: #475569;
+  --subtle: #64748B;
+  --accent: #059669;
+  --accent-dark: #047857;
+  --accent-soft: #ECFDF5;
+  --accent-border: #A7F3D0;
+  --info-bg: #F1F5F9;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FDE68A;
+  --warn-text: #92400E;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --danger-text: #991B1B;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  font-size: 16px;
+}
+
+a {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav a:hover {
+  background: var(--info-bg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav a.active {
+  background: var(--text);
+  color: #FFFFFF;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--subtle);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--subtle);
+}
+
+.breadcrumb a:hover {
+  color: var(--text);
+}
+
+.page-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 44px;
+}
+
+.page-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 0 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+h2 {
+  margin: 34px 0 12px;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  padding-top: 6px;
+}
+
+h3 {
+  margin: 22px 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+ul, ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  color: var(--muted);
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+strong {
+  color: var(--text);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--info-bg);
+  color: var(--text);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.callout {
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 20px 0 24px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-emerald {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: #065F46;
+}
+
+.callout-emerald strong {
+  color: #064E3B;
+}
+
+.callout-info {
+  background: var(--info-bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.callout-warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+}
+
+.callout-warn strong {
+  color: #78350F;
+}
+
+.toc {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 20px 0 28px;
+}
+
+.toc-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--subtle);
+  margin: 0 0 10px;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 18px;
+  columns: 2;
+  column-gap: 24px;
+  font-size: 14px;
+}
+
+.toc li {
+  margin-bottom: 5px;
+  break-inside: avoid;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 18px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--surface);
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg);
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+
+.pillar-card {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.pillar-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.label-hint {
+  font-weight: 400;
+  color: var(--subtle);
+  font-size: 12.5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+textarea {
+  min-height: 136px;
+  resize: vertical;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+  text-decoration: none;
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--info-bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: #E2E8F0;
+  text-decoration: none;
+}
+
+.form-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: #065F46;
+}
+
+.form-status.error {
+  display: block;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.side-card {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.side-card h3 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+}
+
+.side-card p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.email-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  background: var(--info-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #E2E8F0;
+}
+
+.cta-bar {
+  margin-top: 32px;
+  padding: 20px 22px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-bar p {
+  margin: 0;
+  color: #064E3B;
+  font-size: 14.5px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 28px 20px 36px;
+}
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--subtle);
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.footer-note {
+  font-size: 12.5px;
+  color: var(--subtle);
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .page-card {
+    padding: 26px 20px;
+  }
+  .toc ol {
+    columns: 1;
+  }
+  .pillar-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="NetTake Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
+          <rect x="14" y="18" width="9" height="28" rx="3" fill="#475569"/>
+          <rect x="27.5" y="26" width="9" height="20" rx="3" fill="#94A3B8"/>
+          <rect x="41" y="22" width="9" height="24" rx="3" fill="#10B981"/>
+          <circle cx="45.5" cy="15.5" r="3.5" fill="#34D399"/>
+        </svg>
+        <span>NetTake</span>
+        <span class="brand-badge">2027 Rates</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/">Calculator</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html" class="active" aria-current="page">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <div class="breadcrumb"><a href="/">Home</a> / Terms of Service</div>
+    <article class="page-card">
+      <span class="page-eyebrow">Terms of Service</span>
+      <h1>Terms of Service</h1>
+      <p class="lead">
+        Please read these Terms of Service carefully before using NetTake (<code>https://nettakecalc.com</code>). By accessing or using the website, you agree to be bound by these terms.
+      </p>
+      <div class="meta-row">
+        <span>Effective Date: <strong>December 28, 2026</strong></span>
+        <span>Last Updated: <strong>December 28, 2026</strong></span>
+        <span>Contact: <a href="mailto:hello@nettakecalc.com"><strong>hello@nettakecalc.com</strong></a></span>
+      </div>
+
+      <div class="callout callout-warn">
+        <p><strong>Important Disclaimer:</strong> NetTake provides free calculators for educational and planning purposes only. Outputs are estimates and do <strong>not</strong> constitute tax, legal, accounting, CPA, or financial advice. Always confirm final figures against your official platform payout statements and a qualified tax professional before making business or tax-filing decisions.</p>
+      </div>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing, browsing, or using NetTake&rsquo;s calculators, Steam URL estimation feature, reference tables, or guides (collectively, the &ldquo;Service&rdquo;), you agree to comply with these Terms of Service and our <a href="/privacy.html">Privacy Policy</a>. If you do not agree, please discontinue use of the Service.
+      </p>
+
+      <h2>2. Educational &amp; Estimation Purpose Only</h2>
+      <p>
+        NetTake models creator and seller net payouts using simplified formulas derived from publicly available platform fee schedules, representative regional tax rates, and approximate foreign exchange rates. Actual payouts you receive may differ materially due to:
+      </p>
+      <ul>
+        <li>Unannounced platform fee updates, promotional discounts, custom seller contracts, or account-specific penalties;</li>
+        <li>Your exact buyer geography, state/local sales tax rules, VAT registration or reclaim status, and applicable income tax treaties (including Form W-8BEN / W-8BEN-E or W-9 eligibility);</li>
+        <li>Bank intermediary wire fees, fluctuating mid-market and card-network exchange rates, chargebacks, refunds, or reserve holds;</li>
+        <li>Personal income taxes, corporate taxes, self-employment taxes, or value-added taxes owed in your own jurisdiction.</li>
+      </ul>
+
+      <h2>3. Steam URL Revenue Estimator Caveat</h2>
+      <p>
+        Our optional Steam Store URL / AppID estimator retrieves public storefront pricing and review-count information and applies industry-standard approximation ranges (such as the Boxleiter review-to-sales multiplier model). Valve does not disclose actual game unit sales publicly. Consequently, estimated unit sales, gross revenue, and net payout figures generated from a Steam link are rough directional estimates&mdash;not verified financial statements&mdash;and must not be relied upon for investment, publishing contracts, lending, or legal claims.
+      </p>
+
+      <h2>4. Independent Status &amp; Third-Party Trademarks</h2>
+      <p>
+        NetTake is an independent tool. It is <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected with Valve Corporation (Steam / Steamworks), Etsy, Inc., Roblox Corporation, Gumroad, Inc., Whop, Inc., Patreon, Inc., or any payment processor referenced on the site. All trademarks, service marks, and brand names are the property of their respective owners and are used strictly for descriptive and comparative purposes.
+      </p>
+
+      <h2>5. Acceptable Use &amp; API Rate Limits</h2>
+      <p>
+        You agree to use the Service lawfully and in a manner that does not degrade availability for other users. Specifically, you must not:
+      </p>
+      <ul>
+        <li>Send automated bots, scrapers, or high-volume scripts to overload the site or our <code>/api/steam</code> proxy endpoint;</li>
+        <li>Attempt to bypass rate limits, domain origin restrictions, security headers, or firewall protections;</li>
+        <li>Hotlink, proxy, or commercially redistribute our backend API endpoints on external websites without prior written permission;</li>
+        <li>Transmit malicious payloads, attempt unauthorized access, or use the Service to violate applicable laws or third-party rights.</li>
+      </ul>
+      <p>
+        We reserve the right to rate-limit, block, or restrict access for IP addresses or traffic sources exhibiting abusive behavior.
+      </p>
+
+      <h2>6. Advertising &amp; Affiliate Disclosures</h2>
+      <p>
+        The Service may display third-party advertisements (such as Google AdSense) and may include affiliate links to relevant third-party tools and financial services. Clicking an affiliate link and signing up or purchasing may generate a referral fee for NetTake at no extra cost to you. We do not endorse or guarantee any third-party advertiser&rsquo;s products, pricing, terms, or regulatory status; evaluate every third-party service independently before entering any agreement.
+      </p>
+
+      <h2>7. Intellectual Property &amp; Sharing</h2>
+      <p>
+        All original software code, interface design, fee reference summaries, explanatory guides, graphics, and branding on NetTake are owned by NetTake or its licensors and are protected by applicable copyright laws. You are welcome to share direct links to NetTake or capture screenshots of your own calculator scenarios for community discussions, blogs, or videos, provided you do not misrepresent NetTake as official platform data or remove attribution where applicable. You may not clone or republish the complete site as a competing service without permission.
+      </p>
+
+      <h2>8. External Links &amp; Third-Party Services</h2>
+      <p>
+        The Service may link to external websites (including official platform fee documentation, tax resources, and partner services). Those links are provided purely for convenience. NetTake has no control over third-party sites and assumes no responsibility for their content, availability, accuracy, or privacy practices.
+      </p>
+
+      <h2>9. Disclaimer of Warranties</h2>
+      <p>
+        The Service is provided on an <strong>&ldquo;AS IS&rdquo;</strong> and <strong>&ldquo;AS AVAILABLE&rdquo;</strong> basis, without warranties of any kind, whether express or implied, including without limitation implied warranties of merchantability, fitness for a particular purpose, accuracy, completeness, uninterrupted uptime, or non-infringement. We do not warrant that platform fee schedules, tax assumptions, exchange rates, or Steam public API lookups will always be current, complete, or error-free.
+      </p>
+
+      <h2>10. Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted by applicable law, NetTake and its operator(s) shall not be liable for any direct, indirect, incidental, special, consequential, or exemplary damages&mdash;including loss of profits, revenue, pricing errors, tax penalties, goodwill, or business interruption&mdash;arising out of or related to your use of, or inability to use, the Service or any reliance placed on calculator outputs, estimates, or external links.
+      </p>
+
+      <h2>11. Changes to the Service or These Terms</h2>
+      <p>
+        We may update, modify, suspend, or discontinue any part of the Service&mdash;including supported platforms, fee tables, or calculators&mdash;at any time without prior notice. We may also revise these Terms of Service periodically; changes take effect when posted on this page with an updated &ldquo;Last Updated&rdquo; date. Your continued use of the Service after revisions constitutes acceptance of the updated terms.
+      </p>
+
+      <h2>12. Severability &amp; Entire Agreement</h2>
+      <p>
+        If any provision of these Terms is found to be invalid or unenforceable under applicable law, the remaining provisions shall remain in full force and effect. These Terms, together with our <a href="/privacy.html">Privacy Policy</a>, constitute the entire agreement between you and NetTake regarding use of the Service.
+      </p>
+
+      <h2>13. Contact Information</h2>
+      <p>
+        If you have questions about these Terms of Service, trademark attribution, or acceptable use, please contact us at <a href="mailto:hello@nettakecalc.com">hello@nettakecalc.com</a> or via our <a href="/contact.html?subject=privacy">Contact page</a>.
+      </p>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div><strong>NetTake</strong> &mdash; Transparent Creator &amp; Seller Net Payout Calculators</div>
+        <div class="footer-links">
+          <a href="/">Calculator</a>
+          <a href="/about.html">About</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <p class="footer-note">
+        Independent financial estimation tool. Not affiliated with, endorsed by, or sponsored by Valve Corporation (Steam), Etsy, Inc., Roblox Corporation, Gumroad, Whop, or Patreon. All trademarks belong to their respective owners. Rates last verified: December 28, 2026. &copy; 2026&ndash;2027 NetTake.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# NetTake robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Explicitly allow Google AdSense crawler on all public pages
+User-agent: Mediapartners-Google
+Allow: /
+
+# Sitemap location for search engines
+Sitemap: https://nettakecalc.com/sitemap.xml

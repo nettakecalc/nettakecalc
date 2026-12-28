@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About NetTake — Transparent Creator & Seller Fee Methodology</title>
+  <meta name="description" content="Learn how NetTake models Steam, Etsy, Roblox DevEx, Gumroad, Whop, and Patreon fees, regional taxes, W-8BEN withholding, and FX loss using public schedules.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="canonical" href="https://nettakecalc.com/about.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetTake">
+  <meta property="og:title" content="About NetTake — Transparent Creator & Seller Fee Methodology">
+  <meta property="og:description" content="Learn how NetTake models Steam, Etsy, Roblox DevEx, Gumroad, Whop, and Patreon fees, regional taxes, W-8BEN withholding, and FX loss using public schedules.">
+  <meta property="og:url" content="https://nettakecalc.com/about.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="About NetTake — Transparent Creator & Seller Fee Methodology">
+  <meta name="twitter:description" content="Learn how NetTake models Steam, Etsy, Roblox DevEx, Gumroad, Whop, and Patreon fees, regional taxes, W-8BEN withholding, and FX loss using public schedules.">
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text: #0F172A;
+  --muted: #475569;
+  --subtle: #64748B;
+  --accent: #059669;
+  --accent-dark: #047857;
+  --accent-soft: #ECFDF5;
+  --accent-border: #A7F3D0;
+  --info-bg: #F1F5F9;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FDE68A;
+  --warn-text: #92400E;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --danger-text: #991B1B;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  font-size: 16px;
+}
+
+a {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav a:hover {
+  background: var(--info-bg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav a.active {
+  background: var(--text);
+  color: #FFFFFF;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--subtle);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--subtle);
+}
+
+.breadcrumb a:hover {
+  color: var(--text);
+}
+
+.page-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 44px;
+}
+
+.page-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 0 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+h2 {
+  margin: 34px 0 12px;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  padding-top: 6px;
+}
+
+h3 {
+  margin: 22px 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+ul, ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  color: var(--muted);
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+strong {
+  color: var(--text);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--info-bg);
+  color: var(--text);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.callout {
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 20px 0 24px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-emerald {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: #065F46;
+}
+
+.callout-emerald strong {
+  color: #064E3B;
+}
+
+.callout-info {
+  background: var(--info-bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.callout-warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+}
+
+.callout-warn strong {
+  color: #78350F;
+}
+
+.toc {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 20px 0 28px;
+}
+
+.toc-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--subtle);
+  margin: 0 0 10px;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 18px;
+  columns: 2;
+  column-gap: 24px;
+  font-size: 14px;
+}
+
+.toc li {
+  margin-bottom: 5px;
+  break-inside: avoid;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 18px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--surface);
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg);
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+
+.pillar-card {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.pillar-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.label-hint {
+  font-weight: 400;
+  color: var(--subtle);
+  font-size: 12.5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+textarea {
+  min-height: 136px;
+  resize: vertical;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+  text-decoration: none;
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--info-bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: #E2E8F0;
+  text-decoration: none;
+}
+
+.form-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: #065F46;
+}
+
+.form-status.error {
+  display: block;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.side-card {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.side-card h3 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+}
+
+.side-card p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.email-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  background: var(--info-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #E2E8F0;
+}
+
+.cta-bar {
+  margin-top: 32px;
+  padding: 20px 22px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-bar p {
+  margin: 0;
+  color: #064E3B;
+  font-size: 14.5px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 28px 20px 36px;
+}
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--subtle);
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.footer-note {
+  font-size: 12.5px;
+  color: var(--subtle);
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .page-card {
+    padding: 26px 20px;
+  }
+  .toc ol {
+    columns: 1;
+  }
+  .pillar-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="NetTake Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
+          <rect x="14" y="18" width="9" height="28" rx="3" fill="#475569"/>
+          <rect x="27.5" y="26" width="9" height="20" rx="3" fill="#94A3B8"/>
+          <rect x="41" y="22" width="9" height="24" rx="3" fill="#10B981"/>
+          <circle cx="45.5" cy="15.5" r="3.5" fill="#34D399"/>
+        </svg>
+        <span>NetTake</span>
+        <span class="brand-badge">2027 Rates</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/">Calculator</a>
+        <a href="/about.html" class="active" aria-current="page">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <div class="breadcrumb"><a href="/">Home</a> / About</div>
+    <article class="page-card">
+      <span class="page-eyebrow">About NetTake</span>
+      <h1>Built to Show What You Actually Keep After Fees, Taxes &amp; FX Loss</h1>
+      <p class="lead">
+        Most creator and e-commerce platforms advertise a single headline commission rate. Real bank payouts are almost always lower once regional pricing, VAT, refunds, payment processing, regulatory surcharges, W-8BEN withholding, and currency conversion fees stack up. NetTake exists to make that math transparent in seconds.
+      </p>
+      <div class="meta-row">
+        <span>Last Updated: <strong>December 28, 2026</strong></span>
+        <span>Data Model: <strong>Public Official Fee Schedules</strong></span>
+        <span>Account Required: <strong>None (100% Free)</strong></span>
+      </div>
+
+      <h2>Our Mission</h2>
+      <p>
+        Independent game developers, Etsy shop owners, Roblox creators, and digital product makers should never have to guess their true unit economics or build fragile spreadsheets just to compare platforms. NetTake turns complex, multi-country fee schedules into clear, side-by-side waterfall breakdowns so you can price products confidently, evaluate cross-border tax impacts, and keep more of every sale.
+      </p>
+
+      <h2>What NetTake Covers</h2>
+      <p>
+        Every calculator runs directly in your browser using structured, independently maintainable fee tables verified against public platform documentation. You can also manually override default rates at any time to match custom agreements, temporary promotions, or country-specific exceptions.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Core Fee &amp; Tax Factors Modeled</th>
+              <th>Last Verified</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Steam</strong></td>
+              <td>4-region sales mix, regional pricing discounts, tax-inclusive VAT, refund/chargeback rates, Valve progressive revenue share (30% / 25% / 20%), W-8BEN US royalty withholding, $100 Steam Direct recoup threshold, plus public Steam URL estimation.</td>
+              <td>December 28, 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Etsy</strong></td>
+              <td>$0.20 listing fee, 6.5% transaction fee (including shipping), country-specific Etsy Payments processing, Regulatory Operating Fees across supported regions, VAT on seller fees, $100-capped Offsite Ads (12% / 15%), and currency conversion.</td>
+              <td>December 28, 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Roblox DevEx</strong></td>
+              <td>Earned Robux conversion across standard, legacy, and eligible rate tiers alongside payout comparison and team split modeling.</td>
+              <td>December 28, 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Gumroad</strong></td>
+              <td>Direct sales (10% + $0.50 with tiered threshold modeling), Discover marketplace sales (30%), and optional checkout fee comparisons.</td>
+              <td>December 28, 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Whop</strong></td>
+              <td>Base platform fee structure and optional payment processing, tax handling, and growth add-ons.</td>
+              <td>December 28, 2026</td>
+            </tr>
+            <tr>
+              <td><strong>Patreon</strong></td>
+              <td>Standard, Legacy, Pro, and Founders platform tiers, payment processing fees, and optional iOS in-app purchase fee impact.</td>
+              <td>December 28, 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Our Methodology &amp; Principles</h2>
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <h3>1. Verified Public Schedules</h3>
+          <p>We compile platform fee rules directly from public help centers, developer docs, and fee policy announcements&mdash;never from private or scraped seller dashboards. We display verification dates transparently across the site.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>2. Real-World Cross-Border Math</h3>
+          <p>Headline percentages ignore nuance. We separate tax-exclusive US sales tax from tax-inclusive EU/UK VAT, isolate US-sourced royalty withholding to US buyer share, and model currency conversion spreads between platforms and banks.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>3. Honest Estimation Boundaries</h3>
+          <p>Our optional Steam Store URL estimator relies on public store pricing and Steam-purchased review counts combined with the industry-standard Boxleiter multiplier range. Actual sales vary by genre, price, discounts, and region.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>4. Privacy-First, Zero Login</h3>
+          <p>You never need to create an account, link a bank account, or grant OAuth access to your seller dashboard. Calculator inputs stay inside your browser session and are never stored in a database.</p>
+        </div>
+      </div>
+
+      <h2>How We Keep Rates Accurate</h2>
+      <p>
+        Platform rules, tax treaties, and payment processing fees evolve periodically. We review major platform policy pages on a regular schedule and prioritize rapid updates whenever a platform announces a fee change. Because our fee tables are intentionally separated from our interface logic, corrections can be deployed quickly once verified against an official primary source.
+      </p>
+      <p>
+        Notice a rate change for your country or platform? Please let us know via our <a href="/contact.html?subject=fee-update">Contact page</a> and include a link to the official announcement or help article so we can verify and update the calculator for everyone.
+      </p>
+
+      <h2>How NetTake Is Funded</h2>
+      <p>
+        NetTake is free to use without paywalls or mandatory registration. To cover domain, maintenance, and research costs, the site may display non-intrusive display advertising (such as Google AdSense) and clearly labeled affiliate recommendations for relevant cross-border payment or creator tools. Advertising and referral partnerships never alter our underlying fee formulas or calculator outputs.
+      </p>
+
+      <h2>Independence &amp; Trademark Notice</h2>
+      <div class="callout callout-info">
+        <p>
+          <strong>Independent Resource:</strong> NetTake is an independent educational calculator and is not affiliated with, endorsed by, or sponsored by Valve Corporation (Steam), Etsy, Inc., Roblox Corporation, Gumroad, Whop, or Patreon. All product names, logos, and trademarks are the property of their respective owners and are used strictly for descriptive identification. Figures produced by NetTake are estimates for planning purposes and do not constitute tax, legal, or accounting advice.
+        </p>
+      </div>
+
+      <div class="cta-bar">
+        <p><strong>Ready to run your numbers?</strong> Compare net payouts across 6 platforms in seconds.</p>
+        <a href="/" class="btn btn-primary">Open Calculator &rarr;</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div><strong>NetTake</strong> &mdash; Transparent Creator &amp; Seller Net Payout Calculators</div>
+        <div class="footer-links">
+          <a href="/">Calculator</a>
+          <a href="/about.html">About</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <p class="footer-note">
+        Independent financial estimation tool. Not affiliated with, endorsed by, or sponsored by Valve Corporation (Steam), Etsy, Inc., Roblox Corporation, Gumroad, Whop, or Patreon. All trademarks belong to their respective owners. Rates last verified: December 28, 2026. &copy; 2026&ndash;2027 NetTake.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

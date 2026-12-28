@@ -1,0 +1,3530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetTake — Steam, Etsy &amp; Creator Fee Calculator (2027)</title>
+  <meta name="description" content="Calculate your real net payout after platform fees, VAT, W-8BEN tax &amp; FX loss. Instant Steam URL revenue estimator, Etsy 2027 fees, Roblox DevEx, Gumroad, Whop &amp; Patreon. Free.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="canonical" href="https://nettakecalc.com/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetTake">
+  <meta property="og:title" content="NetTake — Steam, Etsy &amp; Creator Fee Calculator (2027)">
+  <meta property="og:description" content="See what you actually keep after platform fees, VAT, W-8BEN withholding &amp; FX loss. Paste any Steam URL for an instant net revenue waterfall, or model Etsy, Roblox DevEx, Gumroad, Whop &amp; Patreon.">
+  <meta property="og:url" content="https://nettakecalc.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NetTake — Steam, Etsy &amp; Creator Fee Calculator (2027)">
+  <meta name="twitter:description" content="Instant Steam URL net revenue waterfall plus Etsy, Roblox DevEx, Gumroad, Whop &amp; Patreon fee calculators updated for 2027.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "NetTake Creator & Seller Fee Calculator",
+        "url": "https://nettakecalc.com/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free cross-border net payout calculator for Steam, Etsy, Roblox DevEx, Gumroad, Whop, and Patreon with regional pricing, VAT, W-8BEN withholding, and FX loss modeling."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does Steam actually take from game sales?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Valve takes 30% of the first $10M in adjusted gross revenue per game, 25% between $10M and $50M, and 20% above $50M. Because regional pricing, VAT, refunds, and W-8BEN US withholding apply around Valve's cut, most developers keep roughly 40% to 52% of US list price."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Steam URL revenue estimator work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you paste a Steam store URL or AppID, NetTake fetches publicly available store pricing and Steam-purchased review counts, then applies the industry-standard Boxleiter review-to-sales multiplier range and historical sale discount assumptions to estimate net payout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What fees does Etsy charge sellers in 2026–2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Etsy charges a $0.20 listing fee, a 6.5% transaction fee on item price plus shipping, country-specific Etsy Payments processing fees, Regulatory Operating Fees in eligible countries (e.g., 0.48% UK, 1.14% France, 0.50% Canada), optional 12% or 15% Offsite Ads capped at $100 per order, and 2.5% currency conversion when listing and bank currencies differ."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the current Roblox DevEx exchange rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Roblox DevEx converts eligible earned Robux at $0.0038 per Robux under the updated standard rate (compared to the legacy $0.0035 rate), with a minimum cash-out threshold of 30,000 earned Robux."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --muted: #475569;
+      --subtle: #64748B;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+      --slate-bar: #64748B;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 10px 26px -18px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    a { color: var(--emerald-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald-dark);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-select {
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--emerald); color: #FFF; }
+    .btn-primary:hover { background: var(--emerald-dark); }
+    .btn-dark { background: var(--text); color: #FFF; }
+    .btn-dark:hover { background: #1E293B; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 84px;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3.2vw, 32px);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 720px;
+    }
+    .verified-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .verified-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    /* Platform Tabs */
+    .platform-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+    .platform-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .platform-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .platform-tab.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.35);
+    }
+    .tab-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #059669;
+    }
+    .platform-tab.active .tab-tag {
+      background: rgba(52, 211, 153, 0.22);
+      color: #6EE7B7;
+    }
+
+    /* Calculator 2-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+    }
+    .result-sticky {
+      position: sticky;
+      top: 74px;
+    }
+
+    /* Mode Switch Bar inside Input Card */
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Steam URL Importer Box */
+    .steam-import-box {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 18px;
+    }
+    .steam-import-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .steam-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .steam-input-row input {
+      flex: 1;
+      min-width: 0;
+    }
+    .demo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      align-items: center;
+    }
+    .demo-label {
+      font-size: 11.5px;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+    .demo-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .demo-pill:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+      background: var(--emerald-soft);
+    }
+
+    .steam-game-card {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 12px;
+      display: none;
+    }
+    .steam-game-card.show { display: block; }
+    .steam-game-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .steam-game-img {
+      width: 126px;
+      height: 59px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #0F172A;
+      flex-shrink: 0;
+    }
+    .steam-game-meta {
+      flex: 1;
+      min-width: 180px;
+    }
+    .steam-game-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .steam-game-sub {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+    .steam-price-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .price-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+    .steam-boxleiter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .field-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tip-btn {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--subtle);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: help;
+      position: relative;
+    }
+    .tip-btn:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 230px;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 8px 10px;
+      border-radius: 8px;
+      z-index: 60;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      pointer-events: none;
+      text-align: left;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .checkbox-row input { width: 16px; height: 16px; accent-color: var(--emerald); cursor: pointer; }
+
+    .advanced-panel {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .advanced-toggle-bar {
+      margin-top: 16px;
+      text-align: center;
+    }
+    .section-subhead {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Region Mix Box */
+    .region-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+    .region-sliders {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+    }
+    .region-sum-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Alerts & Badges */
+    .alert {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+    .alert-emerald { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: #065F46; }
+    .alert-amber { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #92400E; }
+    .alert-rose { background: var(--rose-soft); border: 1px solid var(--rose-border); color: #9F1239; }
+    .alert-slate { background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted); }
+
+    /* Right Result Panel */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+    }
+    .kpi-box.primary {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-bottom: 4px;
+    }
+    .kpi-box.primary .kpi-label { color: #065F46; }
+    .kpi-val {
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+      word-break: break-word;
+    }
+    .kpi-box.primary .kpi-val { color: var(--emerald-dark); }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--subtle);
+      margin-top: 3px;
+    }
+
+    /* 4-Color Proportion Bar */
+    .bar-section { margin-bottom: 16px; }
+    .bar-track {
+      height: 14px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      display: flex;
+      border: 1px solid var(--border);
+    }
+    .bar-seg { height: 100%; transition: width 0.25s ease; }
+    .seg-net { background: var(--emerald); }
+    .seg-cost { background: var(--slate-bar); }
+    .seg-fee { background: var(--amber); }
+    .seg-tax { background: var(--rose); }
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+    /* Waterfall Table */
+    .waterfall {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .waterfall tr { border-bottom: 1px solid var(--border); }
+    .waterfall tr:last-child { border-bottom: none; }
+    .waterfall td {
+      padding: 8px 4px;
+      vertical-align: top;
+    }
+    .waterfall td.wf-amt {
+      text-align: right;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .waterfall td.wf-pct {
+      text-align: right;
+      color: var(--subtle);
+      font-size: 12px;
+      white-space: nowrap;
+      width: 56px;
+    }
+    .waterfall tr.wf-sub td {
+      background: var(--bg);
+      font-weight: 700;
+      padding: 9px 6px;
+    }
+    .waterfall tr.wf-final td {
+      background: var(--emerald-soft);
+      color: #064E3B;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 11px 6px;
+    }
+    .wf-neg { color: #BE123C; }
+    .wf-fee { color: #B45309; }
+    .wf-pos { color: var(--emerald-dark); }
+    .wf-note {
+      display: block;
+      font-size: 11.5px;
+      color: var(--subtle);
+      font-weight: 400;
+    }
+
+    /* Below-the-fold Content Sections */
+    .content-section {
+      margin-top: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 28px;
+    }
+    .content-section h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+    .content-section p {
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .ref-table th, .ref-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ref-table th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .ref-table tr:last-child td { border-bottom: none; }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .guide-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .guide-card h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .guide-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 12px 16px;
+    }
+    details.faq-item summary {
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 20px 90px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--subtle);
+    }
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: var(--muted); font-weight: 500; }
+    .footer-note { font-size: 12.5px; color: var(--subtle); margin: 0; }
+
+    /* Mobile Bottom Floating Result Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-top: 1px solid #334155;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mobile-bar-val { font-size: 17px; font-weight: 800; color: #34D399; }
+    .mobile-bar-sub { font-size: 11.5px; color: #CBD5E1; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A;
+      color: #FFF;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .result-sticky { position: static; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .mobile-bar { display: flex; }
+      .site-footer { padding-bottom: 96px; }
+    }
+    @media (max-width: 600px) {
+      .card, .content-section { padding: 18px 16px; }
+      .form-grid, .region-sliders, .steam-boxleiter-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .steam-input-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="NetTake Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
+          <rect x="14" y="18" width="9" height="28" rx="3" fill="#475569"/>
+          <rect x="27.5" y="26" width="9" height="20" rx="3" fill="#94A3B8"/>
+          <rect x="41" y="22" width="9" height="24" rx="3" fill="#10B981"/>
+          <circle cx="45.5" cy="15.5" r="3.5" fill="#34D399"/>
+        </svg>
+        <span>NetTake</span>
+        <span class="brand-badge">2027 Rates</span>
+      </a>
+      <div class="header-actions">
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+        </select>
+        <button type="button" id="share-btn" class="btn btn-outline"></button>
+        <a href="/contact.html?subject=fee-update" id="report-rate-btn" class="btn btn-dark"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="hero">
+      <div>
+        <h1 id="hero-title"></h1>
+        <p id="hero-subtitle"></p>
+      </div>
+      <div class="verified-pill">
+        <span class="verified-dot" aria-hidden="true"></span>
+        <span id="verified-label"></span>
+      </div>
+    </section>
+
+    <nav class="platform-bar" id="platform-bar" aria-label="Platforms"></nav>
+
+    <section class="workspace">
+      <!-- Left Inputs Card -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="input-card-title"></h2>
+          <div class="mode-switch" role="group" aria-label="Calculator Mode">
+            <button type="button" class="mode-btn active" id="mode-simple-btn"></button>
+            <button type="button" class="mode-btn" id="mode-advanced-btn"></button>
+          </div>
+        </div>
+
+        <!-- Steam URL Importer (Visible only on Steam tab) -->
+        <div id="steam-importer" class="steam-import-box">
+          <div class="steam-import-title">
+            <span id="steam-import-heading"></span>
+            <span style="font-size:11.5px; color:var(--subtle); font-weight:500;" id="steam-import-badge"></span>
+          </div>
+          <div class="steam-input-row">
+            <input type="text" id="steam-url-input" placeholder="https://store.steampowered.com/app/2379780/ or 2379780" autocomplete="off">
+            <button type="button" id="steam-fetch-btn" class="btn btn-primary"></button>
+          </div>
+          <div class="demo-pills" id="steam-demo-pills"></div>
+          <div id="steam-fetch-msg"></div>
+          <div id="steam-game-card" class="steam-game-card"></div>
+        </div>
+
+        <!-- Dynamic Platform Inputs -->
+        <div id="inputs-container"></div>
+
+        <div class="advanced-toggle-bar">
+          <button type="button" id="toggle-adv-link" class="btn btn-outline btn-sm"></button>
+        </div>
+      </div>
+
+      <!-- Right Sticky Results Card -->
+      <aside class="card result-sticky" id="results-anchor" aria-live="polite">
+        <div class="card-head">
+          <h2 class="card-title" id="result-card-title"></h2>
+          <button type="button" id="reset-btn" class="btn btn-outline btn-sm"></button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box primary">
+            <div class="kpi-label" id="kpi-net-label"></div>
+            <div class="kpi-val num" id="kpi-net-val">$0</div>
+            <div class="kpi-sub num" id="kpi-net-sub"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="kpi-keep-label"></div>
+            <div class="kpi-val num" id="kpi-keep-val">0%</div>
+            <div class="kpi-sub" id="kpi-keep-sub"></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="kpi-deduct-label"></div>
+            <div class="kpi-val num" id="kpi-deduct-val">$0</div>
+            <div class="kpi-sub num" id="kpi-deduct-sub"></div>
+          </div>
+        </div>
+
+        <div class="bar-section">
+          <div class="bar-track" id="prop-bar" role="img" aria-label="Revenue breakdown">
+            <div class="bar-seg seg-net" id="seg-net" style="width:50%"></div>
+            <div class="bar-seg seg-cost" id="seg-cost" style="width:0%"></div>
+            <div class="bar-seg seg-fee" id="seg-fee" style="width:30%"></div>
+            <div class="bar-seg seg-tax" id="seg-tax" style="width:20%"></div>
+          </div>
+          <div class="bar-legend" id="prop-legend"></div>
+        </div>
+
+        <table class="waterfall">
+          <tbody id="waterfall-body"></tbody>
+        </table>
+
+        <div id="result-callouts"></div>
+      </aside>
+    </section>
+
+    <!-- Dynamic 2027 Fee Reference Table -->
+    <section class="content-section">
+      <h2 id="ref-title"></h2>
+      <p id="ref-subtitle"></p>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th id="th-plat"></th>
+              <th id="th-base"></th>
+              <th id="th-pay"></th>
+              <th id="th-extra"></th>
+            </tr>
+          </thead>
+          <tbody id="ref-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Educational Guide -->
+    <section class="content-section">
+      <h2 id="guide-title"></h2>
+      <p id="guide-intro"></p>
+      <div class="guide-grid" id="guide-grid"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="content-section">
+      <h2 id="faq-title"></h2>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div><strong>NetTake</strong> &mdash; <span id="footer-tagline"></span></div>
+        <div class="footer-links">
+          <a href="/about.html" id="foot-about"></a>
+          <a href="/contact.html" id="foot-contact"></a>
+          <a href="/contact.html?subject=fee-update" id="foot-report"></a>
+          <a href="/privacy.html" id="foot-privacy"></a>
+          <a href="/terms.html" id="foot-terms"></a>
+        </div>
+      </div>
+      <p class="footer-note" id="footer-disclaimer"></p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Result Bar -->
+  <div class="mobile-bar" id="mobile-bar">
+    <div>
+      <div class="mobile-bar-val num" id="mob-net">$0</div>
+      <div class="mobile-bar-sub num" id="mob-sub">0%</div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" id="mob-share-btn" class="btn btn-outline btn-sm"></button>
+      <button type="button" id="mob-jump-btn" class="btn btn-primary btn-sm"></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // 1. CENTRALIZED VERIFIED FEE CONFIGURATION (LAST VERIFIED: 2026-12-28)
+    // =========================================================================
+    const LAST_VERIFIED = "2026-12-28";
+
+    const PLATFORM_CONFIG = {
+      steam: {
+        tiers: [
+          { upTo: 10000000, cut: 0.30 },
+          { upTo: 50000000, cut: 0.25 },
+          { upTo: Infinity, cut: 0.20 },
+        ],
+        directFeeUsd: 100,
+        directRecoupAdjustedGross: 1000,
+        treaties: [
+          { id: "us", rate: 0.00, label: { en: "US / UK / DE / JP / CA / PL (0% Treaty)", zh: "美国 / 英 / 德 / 日 / 加 / 波兰 (0% 协定)", ja: "米国 / 英 / 独 / 日本 / 加 (0% 条約)", de: "USA / UK / DE / JP / CA (0% Abkommen)", es: "EE.UU. / UK / DE / JP / CA (0% Tratado)", fr: "États-Unis / UK / DE / JP / CA (0%)" } },
+          { id: "cn", rate: 0.10, label: { en: "China / South Korea / Mexico (10% Treaty)", zh: "中国大陆 / 韩国 / 墨西哥 (10% 协定)", ja: "中国 / 韓国 / メキシコ (10% 条約)", de: "China / Südkorea / Mexiko (10%)", es: "China / Corea del Sur / México (10%)", fr: "Chine / Corée du Sud / Mexique (10%)" } },
+          { id: "in", rate: 0.15, label: { en: "India / Australia / New Zealand (15%)", zh: "印度 / 澳大利亚 / 新西兰 (15%)", ja: "インド / 豪州 / NZ (15%)", de: "Indien / Australien / NZ (15%)", es: "India / Australia / NZ (15%)", fr: "Inde / Australie / NZ (15%)" } },
+          { id: "none", rate: 0.30, label: { en: "No Treaty / Missing TIN (30% IRS)", zh: "无税务协定 / 未填税号 (30% 预提税)", ja: "条約なし / TIN未提出 (30%)", de: "Kein Abkommen / Ohne TIN (30%)", es: "Sin tratado / Sin TIN (30%)", fr: "Sans traité / Sans TIN (30%)" } },
+        ],
+        regionPresets: {
+          us: { discount: 0.00, vat: 0.00 },
+          eu: { discount: 0.04, vat: 0.19 },
+          cn: { discount: 0.45, vat: 0.06 },
+          row: { discount: 0.48, vat: 0.12 },
+        },
+      },
+      etsy: {
+        listingFeeUsd: 0.20,
+        transactionRate: 0.065,
+        offsiteCapUsd: 100,
+        currencyConvRate: 0.025,
+        countries: [
+          { code: "US", name: "United States", procPct: 0.03, procFlat: 0.25, regPct: 0.00, vatOnFees: 0.00 },
+          { code: "UK", name: "United Kingdom", procPct: 0.04, procFlat: 0.25, regPct: 0.0048, vatOnFees: 0.20 },
+          { code: "CA", name: "Canada", procPct: 0.03, procFlat: 0.19, regPct: 0.0050, vatOnFees: 0.00 },
+          { code: "DE", name: "Germany", procPct: 0.04, procFlat: 0.32, regPct: 0.00, vatOnFees: 0.19 },
+          { code: "FR", name: "France", procPct: 0.04, procFlat: 0.32, regPct: 0.0114, vatOnFees: 0.20 },
+          { code: "IT", name: "Italy", procPct: 0.04, procFlat: 0.32, regPct: 0.0080, vatOnFees: 0.22 },
+          { code: "ES", name: "Spain", procPct: 0.04, procFlat: 0.32, regPct: 0.0088, vatOnFees: 0.21 },
+          { code: "AT", name: "Austria", procPct: 0.04, procFlat: 0.32, regPct: 0.0107, vatOnFees: 0.20 },
+          { code: "AU", name: "Australia", procPct: 0.03, procFlat: 0.17, regPct: 0.00, vatOnFees: 0.10 },
+          { code: "NZ", name: "New Zealand", procPct: 0.03, procFlat: 0.18, regPct: 0.00, vatOnFees: 0.15 },
+          { code: "IN", name: "India", procPct: 0.05, procFlat: 0.30, regPct: 0.0005, vatOnFees: 0.18 },
+          { code: "TR", name: "Turkey", procPct: 0.065, procFlat: 0.35, regPct: 0.0197, vatOnFees: 0.20 },
+        ],
+      },
+      roblox: {
+        standardRate: 0.0038,
+        legacyRate: 0.0035,
+        eligible18Rate: 0.0054,
+        minRobux: 30000,
+      },
+      gumroad: {
+        directPct: 0.10,
+        directFlat: 0.50,
+        directHighVolPct: 0.05,
+        discoverPct: 0.30,
+        cardPct: 0.029,
+        cardFlat: 0.30,
+      },
+      whop: {
+        baseFreePct: 0.00,
+        baseMarketplacePct: 0.03,
+        cardPct: 0.027,
+        cardFlat: 0.30,
+        intlCardExtraPct: 0.015,
+        taxAddonPct: 0.005,
+      },
+      patreon: {
+        plans: {
+          standard: { pct: 0.10 },
+          legacyPro: { pct: 0.08 },
+          proMerch: { pct: 0.11 },
+          founders: { pct: 0.05 },
+        },
+        cardPct: 0.029,
+        cardFlat: 0.30,
+        iosCutPct: 0.30,
+      },
+    };
+
+    // Built-in verified demo games for instant 1-click preview & offline fallback
+    const DEMO_STEAM_GAMES = {
+      "2379780": {
+        ok: true, appid: "2379780", name: "Balatro", isFree: false, comingSoon: false,
+        releaseDate: "Feb 20, 2024",
+        headerImage: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/header.jpg",
+        usPriceUsd: 14.99, currentSaleDiscount: 0, estimatedRegionalDiscount: 24,
+        steamReviews: 118500, positivePct: 97,
+        regionalPrices: { US: { formatted: "$14.99" }, EU: { formatted: "13,99€" }, CN: { formatted: "¥54" }, BR: { formatted: "R$ 44,99" } },
+      },
+      "2358720": {
+        ok: true, appid: "2358720", name: "Black Myth: Wukong", isFree: false, comingSoon: false,
+        releaseDate: "Aug 19, 2024",
+        headerImage: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg",
+        usPriceUsd: 59.99, currentSaleDiscount: 0, estimatedRegionalDiscount: 31,
+        steamReviews: 825000, positivePct: 96,
+        regionalPrices: { US: { formatted: "$59.99" }, EU: { formatted: "59,99€" }, CN: { formatted: "¥268" }, BR: { formatted: "R$ 229,99" } },
+      },
+      "367520": {
+        ok: true, appid: "367520", name: "Hollow Knight", isFree: false, comingSoon: false,
+        releaseDate: "Feb 24, 2017",
+        headerImage: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
+        usPriceUsd: 14.99, currentSaleDiscount: 0, estimatedRegionalDiscount: 28,
+        steamReviews: 365000, positivePct: 97,
+        regionalPrices: { US: { formatted: "$14.99" }, EU: { formatted: "14,79€" }, CN: { formatted: "¥58" }, BR: { formatted: "R$ 46,99" } },
+      },
+      "413150": {
+        ok: true, appid: "413150", name: "Stardew Valley", isFree: false, comingSoon: false,
+        releaseDate: "Feb 26, 2016",
+        headerImage: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg",
+        usPriceUsd: 14.99, currentSaleDiscount: 0, estimatedRegionalDiscount: 30,
+        steamReviews: 695000, positivePct: 98,
+        regionalPrices: { US: { formatted: "$14.99" }, EU: { formatted: "13,99€" }, CN: { formatted: "¥48" }, BR: { formatted: "R$ 24,99" } },
+      },
+      "730": {
+        ok: true, appid: "730", name: "Counter-Strike 2", isFree: true, comingSoon: false,
+        releaseDate: "Aug 21, 2012",
+        headerImage: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+        usPriceUsd: 0, currentSaleDiscount: 0, estimatedRegionalDiscount: 0,
+        steamReviews: 8500000, positivePct: 87,
+        regionalPrices: {},
+      },
+    };
+
+    // =========================================================================
+    // 2. COMPLETE 6-LANGUAGE TRANSLATION DICTIONARY (EN / ZH / JA / DE / ES / FR)
+    // =========================================================================
+    const I18N = {
+      en: {
+        heroTitle: "See what you actually keep after platform fees & taxes.",
+        heroSubtitle: "Real net payout waterfalls for Steam, Etsy, Roblox DevEx, Gumroad, Whop & Patreon — including regional pricing, VAT, W-8BEN withholding, regulatory fees, and FX spread.",
+        verifiedLabel: "Rates verified " + LAST_VERIFIED,
+        shareBtn: "Share Link",
+        shareCopied: "Shareable calculation link copied!",
+        reportRate: "Report Rate",
+        simpleMode: "Simple",
+        advancedMode: "Advanced",
+        expandAdv: "Show Advanced Options (Regions, Taxes & FX)",
+        collapseAdv: "Hide Advanced Options",
+        resultTitle: "Real Net Payout Breakdown",
+        resetBtn: "Reset",
+        kpiNet: "Net Payout",
+        kpiKeep: "Keep Rate",
+        kpiDeduct: "Total Deductions",
+        ofGross: "of list gross",
+        perUnit: "/ unit",
+        legNet: "Net Profit",
+        legCost: "Your Costs",
+        legFee: "Platform Fees",
+        legTax: "Tax / Refund / FX",
+        mobDetails: "Details ↑",
+        steamImportHeading: "Paste Steam Store URL or AppID (Instant Revenue Estimator)",
+        steamImportBadge: "Public Steam Data + Boxleiter Model",
+        steamFetchBtn: "Fetch Game",
+        steamFetching: "Fetching...",
+        demoLabel: "Try:",
+        steamErrInvalid: "Enter a valid Steam URL (e.g., store.steampowered.com/app/2379780) or numeric AppID.",
+        steamErrOffline: "Live Steam lookup works on nettakecalc.com (Cloudflare Pages). Loaded built-in estimate or switch to a demo pill above.",
+        steamErrNotFound: "Could not load that Steam AppID right now. Verify the AppID or enter price & units manually below.",
+        steamF2pWarn: "Free-to-Play game detected. Boxleiter unit pricing only applies to paid buy-to-play titles — enter custom revenue manually below if modeling microtransactions.",
+        steamSoonWarn: "Coming Soon title detected. Loaded game details — enter your planned launch price and target sales below.",
+        steamReviewsLbl: "Steam-purchased reviews",
+        steamMultLbl: "Boxleiter Multiplier (x)",
+        steamMultTip: "Estimated copies sold per Steam-purchased review. Typical indie games fall between 25x and 40x.",
+        steamPromoLbl: "Avg Historical Sale Discount (%)",
+        steamPromoTip: "Average discount across launch, seasonal sales, and full-price purchases.",
+        steamApplyEst: "Using Boxleiter estimate",
+        // Inputs
+        usPrice: "US List Price ($)",
+        unitsSold: "Units Sold",
+        taxResidency: "Developer Tax Residency (W-8BEN)",
+        taxResTip: "US copyright royalty withholding applies ONLY to the US-buyer share of your net payout.",
+        regionMix: "4-Region Sales Mix (Auto-Normalizes to 100%)",
+        regUs: "US", regEu: "EU / UK", regCn: "CN / APAC", regRow: "LATAM / ROW",
+        regDiscount: "Blended Regional Discount (%)",
+        vatRate: "Blended VAT / GST (%)",
+        refundRate: "Refund Rate (%)",
+        chargebackRate: "Chargeback Rate (%)",
+        fxSpread: "Bank Wire / FX Loss (%)",
+        steamDirectOk: "Steam Direct $100 fee recouped (Adjusted Gross ≥ $1,000).",
+        steamDirectWait: "Note: $100 Steam Direct fee is recouped once Adjusted Gross reaches $1,000.",
+        w8SaveTip: "W-8BEN Tax Alert: Filing your local TIN under a 0% US tax treaty would save you",
+        // Etsy
+        etsyPrice: "Item Price ($)",
+        etsyShipBuyer: "Shipping Buyer Pays ($)",
+        etsyCost: "Item Cost / COGS ($)",
+        etsyShipLabel: "Shipping Label Cost ($)",
+        etsyCountry: "Shop Country (Bank Account)",
+        etsyQty: "Orders Count",
+        etsyOffsite: "Offsite Ads Attribution",
+        etsyOffNone: "None (0%)",
+        etsyOff15: "Standard (<$10k/yr: 15%, $100 cap)",
+        etsyOff12: "Mandatory (≥$10k/yr: 12%, $100 cap)",
+        etsyConv: "Currency Conversion (+2.5% if bank currency differs)",
+        etsyVatOnFees: "Include VAT on Seller Fees (non-VAT-registered EU/UK)",
+        etsyBuyerTax: "Buyer Sales Tax % (processing fee base)",
+        etsyAdBudget: "Etsy Ads Spend ($ total)",
+        etsyTargetProfit: "Reverse Pricing: Target Profit / Order ($)",
+        etsyTargetHint: "Required Item Price to hit target profit:",
+        etsyOrderNote: "Per-order assumption: each order is modeled as 1 unit ($0.20 listing + 1 flat payment fee per order).",
+        // Roblox
+        rbxAmount: "Earned Robux to Cash Out",
+        rbxTier: "DevEx Rate Tier",
+        rbxStd: "Standard DevEx ($0.0038 / Robux)",
+        rbxLeg: "Legacy Rate Comparison ($0.0035 / Robux)",
+        rbx18: "Eligible High-Tier Reference ($0.0054 / Robux)",
+        rbxTeamSplit: "Your Team Share (%)",
+        rbxMinWarn: "Minimum DevEx cash-out threshold is 30,000 earned Robux.",
+        rbxCompareTitle: "Side-by-Side DevEx Rate Comparison",
+        // Gumroad
+        gumPrice: "Product Price ($)",
+        gumSales: "Monthly Sales",
+        gumChannel: "Sales Channel",
+        gumDirect: "Direct Sale (10% + $0.50)",
+        gumDirectHigh: "Direct >$20k Tier Reference (5% + $0.50)",
+        gumDiscover: "Gumroad Discover Marketplace (30%)",
+        gumOwn: "Own Stripe Checkout Comparison (2.9% + $0.30)",
+        gumCard: "Include Card/PayPal Processing (2.9% + $0.30)",
+        // Whop
+        whopPrice: "Offer Price ($)",
+        whopSales: "Sales Count",
+        whopPlan: "Whop Platform Fee Tier",
+        whopZero: "Direct Checkout (0% Platform Fee)",
+        whopMarket: "Whop Marketplace / Discover (3% Fee)",
+        whopIntl: "International Card Surcharge (+1.5%)",
+        whopTaxAddon: "Automated Tax Filing Add-on (+0.5%)",
+        whopAff: "Affiliate Commission (%)",
+        // Patreon
+        patPrice: "Monthly Tier Price ($)",
+        patMembers: "Paid Members",
+        patPlan: "Creator Plan",
+        patStd: "Standard (10%)",
+        patLegPro: "Legacy Pro (8%)",
+        patMerch: "Pro + Merch (11%)",
+        patFounders: "Legacy Founders (5%)",
+        patIos: "Apple iOS In-App Purchase (+30% Apple cut)",
+        // Waterfall labels
+        wfGross: "Gross List Revenue",
+        wfRegDisc: "Regional Pricing Discount",
+        wfPromoDisc: "Avg Sale / Promo Discount",
+        wfActualPaid: "Customer Paid Gross",
+        wfVat: "VAT / Sales Tax (Pre-Split)",
+        wfRefund: "Refunds",
+        wfChargeback: "Chargebacks",
+        wfAdjGross: "Adjusted Gross Revenue",
+        wfValveCut: "Steam Tiered Cut",
+        wfW8: "US W-8BEN Withholding (US Share Only)",
+        wfFx: "Cross-Border FX / Wire Loss",
+        wfNet: "Estimated Net Payout",
+        wfOrderRev: "Total Order Revenue",
+        wfCogs: "Your Item & Label Costs",
+        wfListing: "Listing Fees ($0.20/order)",
+        wfTrans: "Transaction Fee (6.5%)",
+        wfProc: "Payment Processing",
+        wfRegFee: "Regulatory Operating Fee",
+        wfOffsite: "Offsite Ads ($100/order cap)",
+        wfConv: "Currency Conversion (2.5%)",
+        wfVatFees: "VAT on Seller Fees",
+        wfAds: "Etsy Ads Spend",
+        wfPlatFee: "Platform Fee",
+        wfIosFee: "Apple iOS App Store Cut (30%)",
+        wfAffFee: "Affiliate Payout",
+        wfTeamCut: "Team Partner Split",
+        // Reference & Guide & FAQ
+        refTitle: "2027 Platform Fee Reference Table",
+        refSubtitle: "All figures below are dynamically synced from NetTake's centralized fee table (verified " + LAST_VERIFIED + ").",
+        thPlat: "Platform", thBase: "Base Platform Cut", thPay: "Payment Processing", thExtra: "Key Hidden Deductions",
+        guideTitle: "Why Your Real Payout Is Lower Than the Headline Rate",
+        guideIntro: "Headline fees only tell half the story. Cross-border creators lose 15%–30% more to three invisible layers:",
+        guides: [
+          { t: "1. Tax-Inclusive Regional VAT", d: "In the EU, UK, and Japan, store prices include 10%–22% VAT. Platforms remit VAT first before applying their percentage split." },
+          { t: "2. US W-8BEN Royalty Withholding", d: "Non-US Steam developers without a tax treaty or TIN lose 30% on US sales (~34% of global traffic). Entering a treaty TIN drops it to 0%–10%." },
+          { t: "3. Regulatory Fees & FX Spread", d: "Etsy charges 0.05%–1.97% regulatory fees in 9+ countries plus 2.5% currency conversion, while bank wires add another 1%–3% spread." },
+        ],
+        faqTitle: "Frequently Asked Questions",
+        faqs: [
+          { q: "How accurate is the Steam URL revenue estimator?", a: "Valve does not publish exact unit sales. NetTake fetches public regional store prices and Steam-purchased review counts, then applies the adjustable Boxleiter multiplier (typically 25x–40x) and historical sale discount so you can model realistic ranges or override with your own exact units." },
+          { q: "Does W-8BEN 30% withholding apply to all worldwide Steam sales?", a: "No. US royalty withholding only applies to sales made to US buyers (modeled using your US regional mix slider, default ~35%). Sales to EU, China, or other countries are not subject to IRS withholding." },
+          { q: "Does Etsy charge its 6.5% transaction fee on shipping?", a: "Yes. Etsy's 6.5% transaction fee, payment processing fee, and regulatory operating fee all apply to the item price plus shipping charged to the buyer." },
+          { q: "Are my inputs saved or sent to any server?", a: "No. All financial calculations run 100% locally in your browser. Only optional Steam AppID lookups hit our public metadata proxy." },
+        ],
+        footerTagline: "Transparent Creator & Seller Net Payout Calculators",
+        footAbout: "About", footContact: "Contact", footReport: "Report Outdated Rate", footPrivacy: "Privacy Policy", footTerms: "Terms of Service",
+        footerDisclaimer: "Independent estimation tool. Not affiliated with Valve Corporation (Steam), Etsy, Inc., Roblox Corporation, Gumroad, Whop, or Patreon. Estimates only — not tax or legal advice. © 2026–2027 NetTake (nettakecalc.com).",
+      },
+      zh: {
+        heroTitle: "算清扣除抽成、税费与汇损后，你真正到手多少钱。",
+        heroSubtitle: "专为 Steam、Etsy、Roblox DevEx、Gumroad、Whop 与 Patreon 打造的 2027 跨境净收入瀑布流计算器——精准覆盖地区定价、VAT、W-8BEN 预提税与各国监管运营费。",
+        verifiedLabel: "费率核验日期 " + LAST_VERIFIED,
+        shareBtn: "分享链接",
+        shareCopied: "已复制带当前测算参数的分享链接！",
+        reportRate: "反馈过时费率",
+        simpleMode: "简洁模式",
+        advancedMode: "专业模式",
+        expandAdv: "展开高级选项（地区分布 / 税费 / 汇损）",
+        collapseAdv: "收起高级选项",
+        resultTitle: "真实到手净收入明细",
+        resetBtn: "重置",
+        kpiNet: "预计净到手",
+        kpiKeep: "实际到手率",
+        kpiDeduct: "总扣除费用",
+        ofGross: "占标价总额",
+        perUnit: "/ 份",
+        legNet: "净到手利润",
+        legCost: "商品/运费成本",
+        legFee: "平台抽成/支付费",
+        legTax: "税费/退款/汇损",
+        mobDetails: "查看明细 ↑",
+        steamImportHeading: "粘贴 Steam 商店链接或 AppID（3 秒估算真实净收入）",
+        steamImportBadge: "Steam 公开数据 + Boxleiter 评论乘数法",
+        steamFetchBtn: "一键导入",
+        steamFetching: "读取中...",
+        demoLabel: "快捷演示：",
+        steamErrInvalid: "请输入有效的 Steam 商店链接（如 store.steampowered.com/app/2379780）或纯数字 AppID。",
+        steamErrOffline: "实时查询需部署在 nettakecalc.com（Cloudflare Pages）运行；可点击上方快捷演示标签体验。",
+        steamErrNotFound: "暂时无法读取该 Steam AppID，请检查编号或在下方手动填写售价与销量。",
+        steamF2pWarn: "检测到免费游玩（Free-to-Play）游戏。评论乘数估算仅适用于买断制付费游戏，内购游戏请在下方手动输入测算。",
+        steamSoonWarn: "检测到尚未发售（Coming Soon）游戏。已载入基础信息，请在下方填入计划售价与目标销量。",
+        steamReviewsLbl: "Steam 直购评论数",
+        steamMultLbl: "Boxleiter 评论乘数 (倍)",
+        steamMultTip: "每 1 条 Steam 直购评论对应的预估销量，近年独立游戏常见区间为 25～40 倍。",
+        steamPromoLbl: "历史平均促销折扣 (%)",
+        steamPromoTip: "结合首发折扣与夏促/冬促打折后的全周期平均降价幅度。",
+        steamApplyEst: "当前按评论乘数估算销量",
+        usPrice: "美区标价 ($)",
+        unitsSold: "销量（份）",
+        taxResidency: "开发者税务居民地（W-8BEN）",
+        taxResTip: "美国版权预提税仅对「美国买家贡献的净收入」征收，不会对全球销量全部扣税。",
+        regionMix: "四大区销量配比（拖动任一滑块自动归一为 100%）",
+        regUs: "美区", regEu: "欧/英区", regCn: "中/亚太区", regRow: "拉美/其他",
+        regDiscount: "全球地区定价综合折扣 (%)",
+        vatRate: "全球综合 VAT 增值税 (%)",
+        refundRate: "退款率 (%)",
+        chargebackRate: "拒付/坏账率 (%)",
+        fxSpread: "电汇/结汇汇损 (%)",
+        steamDirectOk: "已满足调整后总收入 ≥ $1,000，Steam Direct $100 押金将自动退还。",
+        steamDirectWait: "提示：Steam Direct $100 发行费需在调整后总收入满 $1,000 后返还。",
+        w8SaveTip: "W-8BEN 节税提示：如能适用 0% 中美/协定免税或准确填报当地税号 TIN，可立省",
+        etsyPrice: "商品售价 ($)",
+        etsyShipBuyer: "向买家收取的运费 ($)",
+        etsyCost: "商品成本 / 物料 ($)",
+        etsyShipLabel: "实际发货面单成本 ($)",
+        etsyCountry: "店铺所在国家（收款银行地）",
+        etsyQty: "订单数量",
+        etsyOffsite: "站外广告（Offsite Ads）",
+        etsyOffNone: "无站外广告 (0%)",
+        etsyOff15: "年销<$1万标准费率 (15%，单笔封顶$100)",
+        etsyOff12: "年销≥$1万强制费率 (12%，单笔封顶$100)",
+        etsyConv: "货币兑换费（+2.5%，标价与银行币种不同时收取）",
+        etsyVatOnFees: "计入卖家手续费增值税（EU/UK 未登记 VAT 卖家）",
+        etsyBuyerTax: "买家消费税率 %（计入支付手续费基数）",
+        etsyAdBudget: "站内 Etsy Ads 广告支出 ($ 总额)",
+        etsyTargetProfit: "倒推定价：单笔目标净利润 ($)",
+        etsyTargetHint: "达成目标利润所需的建议售价：",
+        etsyOrderNote: "单笔假设说明：按每笔订单 1 件商品估算（每单收 $0.20 刊登费及 1 次固定支付手续费）。",
+        rbxAmount: "计划提现的合格 Robux 数量",
+        rbxTier: "DevEx 兑换汇率档位",
+        rbxStd: "最新标准 DevEx 汇率 ($0.0038 / Robux)",
+        rbxLeg: "旧版汇率对比 ($0.0035 / Robux)",
+        rbx18: "高阶参考档位对比 ($0.0054 / Robux)",
+        rbxTeamSplit: "个人/团队分成占比 (%)",
+        rbxMinWarn: "提示：Roblox DevEx 最低提现门槛为 30,000 合格 Robux。",
+        rbxCompareTitle: "三档 DevEx 汇率横向对比",
+        gumPrice: "数字商品售价 ($)",
+        gumSales: "月销量（笔）",
+        gumChannel: "销售渠道",
+        gumDirect: "直销链接 (10% + $0.50)",
+        gumDirectHigh: "高销量档位参考 (5% + $0.50)",
+        gumDiscover: "Gumroad Discover 发现页 (30%)",
+        gumOwn: "自建 Stripe 收款对比 (2.9% + $0.30)",
+        gumCard: "计入卡组织/PayPal 支付费 (2.9% + $0.30)",
+        whopPrice: "产品定价 ($)",
+        whopSales: "成交笔数",
+        whopPlan: "Whop 平台费方案",
+        whopZero: "直销收银台 (0% 平台基础费)",
+        whopMarket: "Whop 市场引流 (3% 平台费)",
+        whopIntl: "国际卡附加费 (+1.5%)",
+        whopTaxAddon: "自动税务申报插件 (+0.5%)",
+        whopAff: "联盟分销佣金 (%)",
+        patPrice: "会员月费 ($)",
+        patMembers: "付费会员人数",
+        patPlan: "创作者套餐",
+        patStd: "标准方案 (10%)",
+        patLegPro: "老版 Pro (8%)",
+        patMerch: "Pro + 周边 (11%)",
+        patFounders: "创始老账号 (5%)",
+        patIos: "苹果 iOS 应用内购 (+30% 苹果抽成)",
+        wfGross: "标价总流水",
+        wfRegDisc: "低价区定价折扣",
+        wfPromoDisc: "历史平均促销折扣",
+        wfActualPaid: "玩家实际支付总额",
+        wfVat: "VAT 增值税（分成前扣除）",
+        wfRefund: "玩家退款",
+        wfChargeback: "拒付/欺诈扣款",
+        wfAdjGross: "调整后总收入（Valve 分成基数）",
+        wfValveCut: "Steam 阶梯抽成",
+        wfW8: "美国 W-8BEN 预提税（仅美区部分）",
+        wfFx: "跨境结汇/电汇损耗",
+        wfNet: "预计最终到手净收入",
+        wfOrderRev: "订单总收入（含买家运费）",
+        wfCogs: "你的商品与实际发货成本",
+        wfListing: "刊登费 ($0.20/单)",
+        wfTrans: "交易佣金 (6.5%)",
+        wfProc: "支付处理手续费",
+        wfRegFee: "各国监管运营费",
+        wfOffsite: "站外广告费（单笔$100封顶）",
+        wfConv: "货币兑换费 (2.5%)",
+        wfVatFees: "平台手续费增值税",
+        wfAds: "站内广告支出",
+        wfPlatFee: "平台抽成",
+        wfIosFee: "苹果 iOS 内购抽成 (30%)",
+        wfAffFee: "联盟推广佣金",
+        wfTeamCut: "团队协作者分成",
+        refTitle: "2027 主流平台费率速查表",
+        refSubtitle: "以下数据全部自动同步自 NetTake 顶层集中配置表（核验日期：" + LAST_VERIFIED + "）。",
+        thPlat: "平台", thBase: "基础平台抽成", thPay: "支付处理费", thExtra: "核心隐性扣费项",
+        guideTitle: "为什么实际到手远低于平台宣传的抽成比例？",
+        guideIntro: "平台广告只写名义抽成，但跨境出海创作者通常还会被下面 3 层隐形费用切走 15%～30%：",
+        guides: [
+          { t: "1. 含税区的税前 VAT", d: "欧盟、英国和日本等地区定价自带 10%～22% 增值税，平台会先扣税上缴，再按剩余金额跟你分成。" },
+          { t: "2. 美国 W-8BEN 版权预提税", d: "非美国 Steam 开发者若未正确提交税号 TIN 或无税务协定，美国玩家贡献的收入会被直接预扣 30%（中国大陆有协定可降至 10%）。" },
+          { t: "3. 监管运营费与跨境汇损", d: "Etsy 对英/法/意/西/加等多国加收 0.05%～1.97% 监管运营费及 2.5% 换汇费，叠加银行电汇结汇再损 1%～3%。" },
+        ],
+        faqTitle: "常见问题解答",
+        faqs: [
+          { q: "粘贴 Steam 链接估算收入准不准？", a: "Valve 从不公开游戏真实销量。NetTake 读取公开的多国定价与 Steam 直购评论数，再结合行业通行的 Boxleiter 评论乘数（25～40 倍）与历史折扣进行估算；开发者也可一键改成自己后台的真实销量来精算。" },
+          { q: "W-8BEN 预提税是按全球收入扣，还是只扣美国玩家部分？", a: "仅针对美国买家的那部分净收入征收（默认约占全球 35%，可在高级模式调整）。欧盟、中国等其他地区买家的销量不受美国 IRS 预提税影响。" },
+          { q: "Etsy 向买家收的运费也会被抽 6.5% 佣金吗？", a: "是的。Etsy 的 6.5% 交易费、支付处理费和监管运营费全部以「商品售价 + 买家支付运费」之和为基数计算。" },
+          { q: "我输入的财务数字会被网站保存吗？", a: "不会。所有计算 100% 在你的浏览器本地完成，网站没有账号和数据库，也不会存储你的任何财务数据。" },
+        ],
+        footerTagline: "透明的跨境创作者与卖家真实净收入计算器",
+        footAbout: "关于我们", footContact: "联系我们", footReport: "报告过时费率", footPrivacy: "隐私政策", footTerms: "服务条款",
+        footerDisclaimer: "独立财务估算工具，与 Valve (Steam)、Etsy、Roblox、Gumroad、Whop 或 Patreon 均无官方关联。测算结果仅供参考，不构成税务或法律建议。© 2026–2027 NetTake (nettakecalc.com)。",
+      },
+      ja: {
+        heroTitle: "手数料・税金・為替コスト控除後の「本当の手取り額」を算出。",
+        heroSubtitle: "Steam、Etsy、Roblox DevEx、Gumroad、Whop、Patreon に対応した 2027 年版ネット収益計算ツール。地域別価格、VAT、W-8BEN 源泉税、規制運営費まで一目で可視化。",
+        verifiedLabel: "料率確認日 " + LAST_VERIFIED,
+        shareBtn: "URLを共有",
+        shareCopied: "計算結果の共有リンクをコピーしました！",
+        reportRate: "料率変更を報告",
+        simpleMode: "かんたん",
+        advancedMode: "詳細設定",
+        expandAdv: "詳細オプションを表示（地域配分・税金・為替）",
+        collapseAdv: "詳細オプションを閉じる",
+        resultTitle: "実質手取り額の内訳",
+        resetBtn: "リセット",
+        kpiNet: "最終手取り額",
+        kpiKeep: "実質手取り率",
+        kpiDeduct: "控除合計",
+        ofGross: "定価売上比",
+        perUnit: "/ 本",
+        legNet: "純利益",
+        legCost: "原価・送料",
+        legFee: "プラットフォーム手数料",
+        legTax: "税・返金・為替",
+        mobDetails: "内訳を見る ↑",
+        steamImportHeading: "Steam ストアURL または AppID から収益を自動試算",
+        steamImportBadge: "Steam公開データ + Boxleiter法",
+        steamFetchBtn: "取得する",
+        steamFetching: "取得中...",
+        demoLabel: "サンプル：",
+        steamErrInvalid: "有効な Steam ストア URL または数字の AppID を入力してください。",
+        steamErrOffline: "リアルタイム取得は nettakecalc.com 上で動作します。上のサンプルでお試しください。",
+        steamErrNotFound: "指定の AppID を取得できませんでした。番号を確認するか下で手動入力してください。",
+        steamF2pWarn: "基本プレイ無料（F2P）タイトルです。Boxleiter 試算は買い切り型タイトル専用です。",
+        steamSoonWarn: "発売前タイトルです。予定価格と目標販売本数を下に入力してください。",
+        steamReviewsLbl: "Steam直接購入レビュー数",
+        steamMultLbl: "Boxleiter 乗数 (倍)",
+        steamMultTip: "レビュー1件あたりの推定販売本数。一般的なインディーゲームは 25〜40倍です。",
+        steamPromoLbl: "平均セール割引率 (%)",
+        steamPromoTip: "ローンチ割引や大型セールを含めた通算平均割引率。",
+        steamApplyEst: "Boxleiter 推定販売本数を使用中",
+        usPrice: "米国定価 ($)",
+        unitsSold: "販売本数",
+        taxResidency: "居住国（W-8BEN 源泉税）",
+        taxResTip: "米国ロイヤリティ源泉税は米国購入者分の売上のみに適用されます（日米租税条約は0%）。",
+        regionMix: "4地域販売比率（自動で合計100%に正規化）",
+        regUs: "米国", regEu: "欧州/英国", regCn: "中国/APAC", regRow: "中南米/他",
+        regDiscount: "地域別価格ディスカウント (%)",
+        vatRate: "加重平均 VAT / 消費税 (%)",
+        refundRate: "返金率 (%)",
+        chargebackRate: "チャージバック率 (%)",
+        fxSpread: "海外送金・為替スプレッド (%)",
+        steamDirectOk: "調整後売上 $1,000 以上：Steam Direct 登録料 $100 は返還対象です。",
+        steamDirectWait: "補足：Steam Direct $100 は調整後売上が $1,000 に達すると返還されます。",
+        w8SaveTip: "W-8BEN 節税効果：0% 租税条約（日本など）の適用により節約できる金額：",
+        etsyPrice: "商品価格 ($)",
+        etsyShipBuyer: "購入者負担送料 ($)",
+        etsyCost: "商品原価 ($)",
+        etsyShipLabel: "実費送料ラベル ($)",
+        etsyCountry: "ショップ所在国（口座国）",
+        etsyQty: "注文件数",
+        etsyOffsite: "オフサイト広告",
+        etsyOffNone: "なし (0%)",
+        etsyOff15: "年商$1万未満 (15% / 上限$100)",
+        etsyOff12: "年商$1万以上 (12% / 上限$100)",
+        etsyConv: "通貨換算手数料 (+2.5%)",
+        etsyVatOnFees: "セラー手数料への VAT を含める",
+        etsyBuyerTax: "購入者売上税 %（決済手数料対象）",
+        etsyAdBudget: "Etsy 広告費 ($ 合計)",
+        etsyTargetProfit: "逆算：1注文あたりの目標利益 ($)",
+        etsyTargetHint: "目標利益を達成するための必要価格：",
+        etsyOrderNote: "前提：1注文＝1商品として計算（出品料 $0.20 + 固定決済手数料を1注文ごと計上）。",
+        rbxAmount: "換金する Robux 数量",
+        rbxTier: "DevEx レート区分",
+        rbxStd: "標準 DevEx レート ($0.0038 / Robux)",
+        rbxLeg: "旧レート比較 ($0.0035 / Robux)",
+        rbx18: "高単価参考比較 ($0.0054 / Robux)",
+        rbxTeamSplit: "あなたの取り分 (%)",
+        rbxMinWarn: "DevEx 最低換金ラインは 30,000 Robux です。",
+        rbxCompareTitle: "DevEx レート比較",
+        gumPrice: "商品価格 ($)",
+        gumSales: "月間販売数",
+        gumChannel: "販売チャネル",
+        gumDirect: "直接販売 (10% + $0.50)",
+        gumDirectHigh: "$20k超ティア参考 (5% + $0.50)",
+        gumDiscover: "Gumroad Discover (30%)",
+        gumOwn: "自社 Stripe 決済比較 (2.9% + $0.30)",
+        gumCard: "カード/PayPal 決済手数料を含める (2.9% + $0.30)",
+        whopPrice: "販売価格 ($)",
+        whopSales: "販売件数",
+        whopPlan: "Whop 手数料プラン",
+        whopZero: "ダイレクト決済 (0% 基本手数料)",
+        whopMarket: "マーケットプレイス経由 (3%)",
+        whopIntl: "国際カード追加手数料 (+1.5%)",
+        whopTaxAddon: "自動税務申告アドオン (+0.5%)",
+        whopAff: "アフィリエイト報酬 (%)",
+        patPrice: "月額プラン価格 ($)",
+        patMembers: "有料メンバー数",
+        patPlan: "クリエイタープラン",
+        patStd: "スタンダード (10%)",
+        patLegPro: "旧 Pro (8%)",
+        patMerch: "Pro + グッズ (11%)",
+        patFounders: "旧 Founders (5%)",
+        patIos: "Apple iOS アプリ内課金 (+30% Apple手数料)",
+        wfGross: "定価総売上",
+        wfRegDisc: "地域別価格ディスカウント",
+        wfPromoDisc: "平均セール割引",
+        wfActualPaid: "購入者実支払額",
+        wfVat: "VAT / 売上税（分配前控除）",
+        wfRefund: "返金",
+        wfChargeback: "チャージバック",
+        wfAdjGross: "調整後総売上",
+        wfValveCut: "Steam 段階的手数料",
+        wfW8: "米国 W-8BEN 源泉税（米国分のみ）",
+        wfFx: "海外送金・為替コスト",
+        wfNet: "推定最終手取り額",
+        wfOrderRev: "注文総売上",
+        wfCogs: "原価・実費送料",
+        wfListing: "出品手数料 ($0.20/件)",
+        wfTrans: "取引手数料 (6.5%)",
+        wfProc: "決済処理手数料",
+        wfRegFee: "規制運営手数料",
+        wfOffsite: "オフサイト広告（上限$100/件）",
+        wfConv: "通貨換算手数料 (2.5%)",
+        wfVatFees: "手数料に対する VAT",
+        wfAds: "Etsy 広告費",
+        wfPlatFee: "プラットフォーム手数料",
+        wfIosFee: "Apple iOS 手数料 (30%)",
+        wfAffFee: "アフィリエイト支払",
+        wfTeamCut: "チーム分配",
+        refTitle: "2027 主要プラットフォーム手数料早見表",
+        refSubtitle: "NetTake の一元管理設定テーブルと自動同期されています（確認日：" + LAST_VERIFIED + "）。",
+        thPlat: "プラットフォーム", thBase: "基本手数料", thPay: "決済手数料", thExtra: "主な追加・隠れ控除",
+        guideTitle: "なぜ実際の手取りは名目手数料より低くなるのか？",
+        guideIntro: "表面上の手数料率に加え、クロスボーダー取引では主に3つの層でさらに 15%〜30% が差し引かれます。",
+        guides: [
+          { t: "1. 内税方式の VAT / 消費税", d: "欧州・英国・日本などの内税地域では、プラットフォーム分配前にまず税金が差し引かれます。" },
+          { t: "2. 米国 W-8BEN 源泉徴収", d: "租税条約や TIN の届出を行わない場合、米国売上分に対して 30% が源泉徴収されます（日本の場合は届出で 0%）。" },
+          { t: "3. 規制運営費と為替スプレッド", d: "Etsy の各国規制運営費や 2.5% 通貨換算費に加え、銀行着金時の為替差損が利益を圧迫します。" },
+        ],
+        faqTitle: "よくある質問",
+        faqs: [
+          { q: "Steam URL 収益試算の精度はどの程度ですか？", a: "Valve は実売数を公開していないため、公開価格・Steam直接購入レビュー数と Boxleiter 乗数（25〜40倍）に基づく推定値です。開発者ご自身の実売数を直接入力して精算することも可能です。" },
+          { q: "W-8BEN 源泉税は全世界の売上に掛かりますか？", a: "いいえ。米国購入者分の売上にのみ適用されます。" },
+          { q: "Etsy の送料にも 6.5% の取引手数料が掛かりますか？", a: "はい。商品価格と購入者負担送料の合計に対して取引手数料・決済手数料が課金されます。" },
+          { q: "入力した数値はサーバーに保存されますか？", a: "いいえ。計算はすべてブラウザ内で完結し、データベースへ保存されません。" },
+        ],
+        footerTagline: "クリエイター・セラー向け透明な実質手取り計算ツール",
+        footAbout: "運営情報", footContact: "お問い合わせ", footReport: "料率変更の報告", footPrivacy: "プライバシーポリシー", footTerms: "利用規約",
+        footerDisclaimer: "独立した試算ツールであり、Valve、Etsy、Roblox、Gumroad、Whop、Patreon と提携していません。税務・法務助言ではありません。© 2026–2027 NetTake (nettakecalc.com).",
+      },
+      de: {
+        heroTitle: "Sehen Sie, was nach Gebühren, Steuern & Wechselkurs wirklich übrig bleibt.",
+        heroSubtitle: "Transparente Netto-Auszahlungsrechner für Steam, Etsy, Roblox DevEx, Gumroad, Whop & Patreon (Stand 2027) inkl. regionaler Preise, MwSt., W-8BEN & regulatorischer Gebühren.",
+        verifiedLabel: "Geprüft am " + LAST_VERIFIED,
+        shareBtn: "Link teilen",
+        shareCopied: "Link mit aktuellen Eingaben kopiert!",
+        reportRate: "Gebühr melden",
+        simpleMode: "Einfach",
+        advancedMode: "Erweitert",
+        expandAdv: "Erweiterte Optionen (Regionen, Steuern & FX)",
+        collapseAdv: "Erweiterte Optionen ausblenden",
+        resultTitle: "Netto-Auszahlung im Detail",
+        resetBtn: "Zurücksetzen",
+        kpiNet: "Netto-Auszahlung",
+        kpiKeep: "Netto-Quote",
+        kpiDeduct: "Abzüge gesamt",
+        ofGross: "vom Listenpreis",
+        perUnit: "/ Stück",
+        legNet: "Nettogewinn",
+        legCost: "Ihre Kosten",
+        legFee: "Plattformgebühren",
+        legTax: "Steuer / Retoure / FX",
+        mobDetails: "Details ↑",
+        steamImportHeading: "Steam-URL oder AppID einfügen (Sofort-Umsatzschätzer)",
+        steamImportBadge: "Öffentliche Steam-Daten + Boxleiter",
+        steamFetchBtn: "Abrufen",
+        steamFetching: "Lädt...",
+        demoLabel: "Beispiele:",
+        steamErrInvalid: "Bitte eine gültige Steam-URL oder numerische AppID eingeben.",
+        steamErrOffline: "Live-Abruf funktioniert auf nettakecalc.com. Nutzen Sie oben ein Beispiel.",
+        steamErrNotFound: "Steam-AppID konnte nicht geladen werden. Bitte manuell eingeben.",
+        steamF2pWarn: "Free-to-Play-Titel erkannt. Der Boxleiter-Schätzer gilt nur für kostenpflichtige Spiele.",
+        steamSoonWarn: "Noch nicht veröffentlicht. Geben Sie unten Ihren geplanten Preis & Verkäufe ein.",
+        steamReviewsLbl: "Steam-Direktkauf-Rezensionen",
+        steamMultLbl: "Boxleiter-Multiplikator (x)",
+        steamMultTip: "Geschätzte Verkäufe pro Rezension (typisch 25x–40x für Indie-Spiele).",
+        steamPromoLbl: "Durchschn. Sale-Rabatt (%)",
+        steamPromoTip: "Durchschnittlicher Rabatt über Launch und Steam-Sales.",
+        steamApplyEst: "Boxleiter-Schätzung aktiv",
+        usPrice: "US-Listenpreis ($)",
+        unitsSold: "Verkaufte Einheiten",
+        taxResidency: "Steueransässigkeit (W-8BEN)",
+        taxResTip: "Die US-Quellensteuer gilt nur für den US-Käuferanteil (DE/AT/UK mit TIN = 0%).",
+        regionMix: "4-Regionen-Mix (automatisch auf 100% normiert)",
+        regUs: "USA", regEu: "EU / UK", regCn: "CN / APAC", regRow: "LATAM / Rest",
+        regDiscount: "Regionaler Preisrabatt (%)",
+        vatRate: "Durchschn. MwSt./VAT (%)",
+        refundRate: "Erstattungsquote (%)",
+        chargebackRate: "Chargeback-Quote (%)",
+        fxSpread: "Bank- / FX-Verlust (%)",
+        steamDirectOk: "Steam Direct Gebühr ($100) erstattungsfähig (Bereinigter Umsatz ≥ $1.000).",
+        steamDirectWait: "Hinweis: Die $100 Steam Direct Gebühr wird ab $1.000 bereinigtem Umsatz erstattet.",
+        w8SaveTip: "W-8BEN Hinweis: Mit einem 0%-Doppelbesteuerungsabkommen (TIN) sparen Sie",
+        etsyPrice: "Artikelpreis ($)",
+        etsyShipBuyer: "Versand (Käufer zahlt) ($)",
+        etsyCost: "Artikelkosten / COGS ($)",
+        etsyShipLabel: "Versandetikett-Kosten ($)",
+        etsyCountry: "Shop-Land (Bankkonto)",
+        etsyQty: "Bestellungen",
+        etsyOffsite: "Offsite Ads",
+        etsyOffNone: "Keine (0%)",
+        etsyOff15: "Standard (<$10k: 15%, max. $100)",
+        etsyOff12: "Pflicht (≥$10k: 12%, max. $100)",
+        etsyConv: "Währungsumrechnung (+2,5%)",
+        etsyVatOnFees: "MwSt. auf Etsy-Gebühren einrechnen",
+        etsyBuyerTax: "Käufer-Steuersatz % (Basis Zahlungsgebühr)",
+        etsyAdBudget: "Etsy Ads Ausgaben ($ gesamt)",
+        etsyTargetProfit: "Rückwärtsrechnung: Zielgewinn / Auftrag ($)",
+        etsyTargetHint: "Erforderlicher Artikelpreis:",
+        etsyOrderNote: "Annahme: 1 Artikel pro Bestellung ($0,20 Einstellgebühr + 1 fixe Zahlungsgebühr).",
+        rbxAmount: "Verdiente Robux für DevEx",
+        rbxTier: "DevEx-Wechselkurs",
+        rbxStd: "Standard DevEx ($0,0038 / Robux)",
+        rbxLeg: "Alter Kurs Vergleich ($0,0035 / Robux)",
+        rbx18: "Referenz-Tarif ($0,0054 / Robux)",
+        rbxTeamSplit: "Ihr Team-Anteil (%)",
+        rbxMinWarn: "Mindestbetrag für Roblox DevEx beträgt 30.000 Robux.",
+        rbxCompareTitle: "DevEx-Kursvergleich",
+        gumPrice: "Produktpreis ($)",
+        gumSales: "Monatliche Verkäufe",
+        gumChannel: "Vertriebskanal",
+        gumDirect: "Direktverkauf (10% + $0,50)",
+        gumDirectHigh: "Direkt >$20k Referenz (5% + $0,50)",
+        gumDiscover: "Gumroad Discover (30%)",
+        gumOwn: "Eigener Stripe-Checkout (2,9% + $0,30)",
+        gumCard: "Karten-/PayPal-Gebühr einrechnen (2,9% + $0,30)",
+        whopPrice: "Angebotspreis ($)",
+        whopSales: "Verkäufe",
+        whopPlan: "Whop-Gebührenmodell",
+        whopZero: "Direkt-Checkout (0% Plattformgebühr)",
+        whopMarket: "Whop Marktplatz (3%)",
+        whopIntl: "Internationale Karte (+1,5%)",
+        whopTaxAddon: "Steuer-Add-on (+0,5%)",
+        whopAff: "Affiliate-Provision (%)",
+        patPrice: "Monatspreis ($)",
+        patMembers: "Zahlende Mitglieder",
+        patPlan: "Creator-Plan",
+        patStd: "Standard (10%)",
+        patLegPro: "Legacy Pro (8%)",
+        patMerch: "Pro + Merch (11%)",
+        patFounders: "Legacy Founders (5%)",
+        patIos: "Apple iOS In-App-Kauf (+30% Apple)",
+        wfGross: "Brutto-Listenumsatz",
+        wfRegDisc: "Regionaler Preisrabatt",
+        wfPromoDisc: "Durchschn. Sale-Rabatt",
+        wfActualPaid: "Vom Kunden gezahlt",
+        wfVat: "MwSt. / Umsatzsteuer (vor Split)",
+        wfRefund: "Rückerstattungen",
+        wfChargeback: "Chargebacks",
+        wfAdjGross: "Bereinigter Bruttoumsatz",
+        wfValveCut: "Steam-Anteil (gestaffelt)",
+        wfW8: "US W-8BEN Quellensteuer (nur US-Anteil)",
+        wfFx: "FX- / Überweisungsverlust",
+        wfNet: "Geschätzte Netto-Auszahlung",
+        wfOrderRev: "Gesamtumsatz inkl. Versand",
+        wfCogs: "Ihre Waren- & Versandkosten",
+        wfListing: "Einstellgebühren ($0,20)",
+        wfTrans: "Transaktionsgebühr (6,5%)",
+        wfProc: "Zahlungsabwicklung",
+        wfRegFee: "Regulatorische Betriebsgebühr",
+        wfOffsite: "Offsite Ads (max. $100/Auftrag)",
+        wfConv: "Währungsumrechnung (2,5%)",
+        wfVatFees: "MwSt. auf Gebühren",
+        wfAds: "Etsy Ads Ausgaben",
+        wfPlatFee: "Plattformgebühr",
+        wfIosFee: "Apple iOS Gebühr (30%)",
+        wfAffFee: "Affiliate-Auszahlung",
+        wfTeamCut: "Team-Anteil",
+        refTitle: "Plattformgebühren-Übersicht 2027",
+        refSubtitle: "Dynamisch synchronisiert mit der zentralen NetTake-Gebührentabelle (Stand " + LAST_VERIFIED + ").",
+        thPlat: "Plattform", thBase: "Basisgebühr", thPay: "Zahlungsgebühr", thExtra: "Wichtige Zusatzabzüge",
+        guideTitle: "Warum die reale Auszahlung deutlich unter dem Werbesatz liegt",
+        guideIntro: "Zusätzlich zur Basisprovision reduzieren drei Faktoren Ihre reale Marge um weitere 15%–30%:",
+        guides: [
+          { t: "1. Inkludierte MwSt. (VAT)", d: "In EU, UK und Japan enthält der Kaufpreis 10%–22% MwSt., die vor dem Revenue-Split abgeführt wird." },
+          { t: "2. US W-8BEN Quellensteuer", d: "Ohne Steuer-ID (TIN) behält der IRS 30% auf US-Verkäufe ein. Mit Doppelbesteuerungsabkommen (DE = 0%) entfällt dies." },
+          { t: "3. Regulatorische Gebühren & FX", d: "Etsy erhebt Länder-Betriebsgebühren (bis 1,97%) und 2,5% Währungsumrechnung; Banken ziehen weitere 1%–3% ab." },
+        ],
+        faqTitle: "Häufig gestellte Fragen",
+        faqs: [
+          { q: "Wie genau ist der Steam-URL-Umsatzschätzer?", a: "Valve veröffentlicht keine exakten Verkaufszahlen. NetTake nutzt öffentliche Preise, Steam-Kauf-Rezensionen und den anpassbaren Boxleiter-Multiplikator (25x–40x) als realistische Planungsgrundlage." },
+          { q: "Gilt die W-8BEN-Quellensteuer für weltweite Verkäufe?", a: "Nein, sie gilt ausschließlich für Verkäufe an Kunden in den USA." },
+          { q: "Berechnet Etsy 6,5% Transaktionsgebühr auf Versandkosten?", a: "Ja, Transaktions-, Zahlungs- und Betriebsgebühren gelten auf Artikelpreis plus Versand." },
+          { q: "Werden meine Zahlen gespeichert?", a: "Nein. Alle Berechnungen laufen zu 100% lokal in Ihrem Browser." },
+        ],
+        footerTagline: "Transparente Netto-Auszahlungsrechner für Creator & Verkäufer",
+        footAbout: "Über uns", footContact: "Kontakt", footReport: "Gebühr melden", footPrivacy: "Datenschutz", footTerms: "Nutzungsbedingungen",
+        footerDisclaimer: "Unabhängiges Berechnungstool. Nicht verbunden mit Valve, Etsy, Roblox, Gumroad, Whop oder Patreon. Keine Steuer- oder Rechtsberatung. © 2026–2027 NetTake (nettakecalc.com).",
+      },
+      es: {
+        heroTitle: "Descubre cuánto conservas realmente tras comisiones e impuestos.",
+        heroSubtitle: "Calculadoras de pago neto real para Steam, Etsy, Roblox DevEx, Gumroad, Whop y Patreon (2027) con precios regionales, IVA, retención W-8BEN y pérdida cambiaria.",
+        verifiedLabel: "Tarifas verificadas " + LAST_VERIFIED,
+        shareBtn: "Compartir enlace",
+        shareCopied: "¡Enlace con tu cálculo copiado!",
+        reportRate: "Reportar tarifa",
+        simpleMode: "Simple",
+        advancedMode: "Avanzado",
+        expandAdv: "Ver opciones avanzadas (Regiones, Impuestos y FX)",
+        collapseAdv: "Ocultar opciones avanzadas",
+        resultTitle: "Desglose de pago neto real",
+        resetBtn: "Restablecer",
+        kpiNet: "Pago neto",
+        kpiKeep: "Retención real",
+        kpiDeduct: "Deducciones",
+        ofGross: "del bruto de lista",
+        perUnit: "/ unidad",
+        legNet: "Beneficio neto",
+        legCost: "Tus costes",
+        legFee: "Comisiones",
+        legTax: "Impuestos / Reembolsos / FX",
+        mobDetails: "Detalles ↑",
+        steamImportHeading: "Pega una URL de Steam o AppID (Estimador instantáneo)",
+        steamImportBadge: "Datos públicos Steam + Boxleiter",
+        steamFetchBtn: "Importar",
+        steamFetching: "Cargando...",
+        demoLabel: "Probar:",
+        steamErrInvalid: "Introduce una URL válida de Steam o un AppID numérico.",
+        steamErrOffline: "La consulta en vivo funciona en nettakecalc.com. Prueba los ejemplos de arriba.",
+        steamErrNotFound: "No se pudo cargar ese AppID ahora. Verifica el ID o ingresa los datos manualmente.",
+        steamF2pWarn: "Juego Free-to-Play detectado. El modelo Boxleiter aplica solo a títulos de pago.",
+        steamSoonWarn: "Juego próximo a lanzarse. Introduce tu precio planeado y ventas objetivo abajo.",
+        steamReviewsLbl: "Reseñas compradas en Steam",
+        steamMultLbl: "Multiplicador Boxleiter (x)",
+        steamMultTip: "Copias estimadas por cada reseña directa en Steam (típico: 25x–40x).",
+        steamPromoLbl: "Descuento promedio en ofertas (%)",
+        steamPromoTip: "Descuento medio acumulado entre lanzamiento y rebajas de temporada.",
+        steamApplyEst: "Usando estimación Boxleiter",
+        usPrice: "Precio lista EE.UU. ($)",
+        unitsSold: "Unidades vendidas",
+        taxResidency: "Residencia fiscal (W-8BEN)",
+        taxResTip: "La retención de regalías de EE.UU. solo se aplica a la parte de compradores estadounidenses.",
+        regionMix: "Mix de 4 regiones (se normaliza automáticamente al 100%)",
+        regUs: "EE.UU.", regEu: "UE / UK", regCn: "CN / APAC", regRow: "LATAM / Resto",
+        regDiscount: "Descuento regional medio (%)",
+        vatRate: "IVA / GST medio (%)",
+        refundRate: "Tasa de reembolsos (%)",
+        chargebackRate: "Contracargos (%)",
+        fxSpread: "Pérdida bancaria / FX (%)",
+        steamDirectOk: "Cuota Steam Direct ($100) recuperable (Bruto ajustado ≥ $1.000).",
+        steamDirectWait: "Nota: La cuota de $100 se reembolsa al alcanzar $1.000 de bruto ajustado.",
+        w8SaveTip: "Aviso W-8BEN: Aplicar un tratado fiscal del 0% con tu TIN ahorraría",
+        etsyPrice: "Precio del artículo ($)",
+        etsyShipBuyer: "Envío pagado por comprador ($)",
+        etsyCost: "Coste del producto ($)",
+        etsyShipLabel: "Coste real de envío ($)",
+        etsyCountry: "País de la tienda (Banco)",
+        etsyQty: "Número de pedidos",
+        etsyOffsite: "Anuncios externos (Offsite Ads)",
+        etsyOffNone: "Ninguno (0%)",
+        etsyOff15: "Estándar (<$10k/año: 15%, tope $100)",
+        etsyOff12: "Obligatorio (≥$10k/año: 12%, tope $100)",
+        etsyConv: "Conversión de divisa (+2,5%)",
+        etsyVatOnFees: "Incluir IVA sobre comisiones de Etsy",
+        etsyBuyerTax: "Impuesto comprador % (base pago)",
+        etsyAdBudget: "Gasto en Etsy Ads ($ total)",
+        etsyTargetProfit: "Precio inverso: Beneficio objetivo / pedido ($)",
+        etsyTargetHint: "Precio necesario para lograr el objetivo:",
+        etsyOrderNote: "Supuesto: 1 artículo por pedido ($0,20 anuncio + 1 comisión fija por pedido).",
+        rbxAmount: "Robux ganados a retirar",
+        rbxTier: "Tarifa DevEx",
+        rbxStd: "DevEx Estándar ($0,0038 / Robux)",
+        rbxLeg: "Tarifa anterior ($0,0035 / Robux)",
+        rbx18: "Referencia nivel superior ($0,0054 / Robux)",
+        rbxTeamSplit: "Tu porcentaje del equipo (%)",
+        rbxMinWarn: "El mínimo para retirar en DevEx es 30.000 Robux.",
+        rbxCompareTitle: "Comparativa de tarifas DevEx",
+        gumPrice: "Precio del producto ($)",
+        gumSales: "Ventas mensuales",
+        gumChannel: "Canal de venta",
+        gumDirect: "Venta directa (10% + $0,50)",
+        gumDirectHigh: "Directa >$20k referencia (5% + $0,50)",
+        gumDiscover: "Gumroad Discover (30%)",
+        gumOwn: "Checkout propio Stripe (2,9% + $0,30)",
+        gumCard: "Incluir comisión tarjeta/PayPal (2,9% + $0,30)",
+        whopPrice: "Precio de oferta ($)",
+        whopSales: "Número de ventas",
+        whopPlan: "Tarifa de plataforma Whop",
+        whopZero: "Checkout directo (0% base)",
+        whopMarket: "Marketplace Whop (3%)",
+        whopIntl: "Recargo tarjeta internacional (+1,5%)",
+        whopTaxAddon: "Complemento impuestos (+0,5%)",
+        whopAff: "Comisión de afiliados (%)",
+        patPrice: "Precio mensual ($)",
+        patMembers: "Miembros de pago",
+        patPlan: "Plan de creador",
+        patStd: "Estándar (10%)",
+        patLegPro: "Legacy Pro (8%)",
+        patMerch: "Pro + Merch (11%)",
+        patFounders: "Legacy Founders (5%)",
+        patIos: "Compra in-app Apple iOS (+30% Apple)",
+        wfGross: "Ingresos brutos de lista",
+        wfRegDisc: "Descuento regional",
+        wfPromoDisc: "Descuento medio en ofertas",
+        wfActualPaid: "Pagado por clientes",
+        wfVat: "IVA / Impuesto ventas (previo)",
+        wfRefund: "Reembolsos",
+        wfChargeback: "Contracargos",
+        wfAdjGross: "Bruto ajustado",
+        wfValveCut: "Comisión escalonada Steam",
+        wfW8: "Retención EE.UU. W-8BEN (solo EE.UU.)",
+        wfFx: "Pérdida bancaria / FX",
+        wfNet: "Pago neto estimado",
+        wfOrderRev: "Ingresos totales del pedido",
+        wfCogs: "Coste de producto y envío",
+        wfListing: "Tarifa de publicación ($0,20)",
+        wfTrans: "Comisión de transacción (6,5%)",
+        wfProc: "Procesamiento de pago",
+        wfRegFee: "Tarifa operativa regulatoria",
+        wfOffsite: "Offsite Ads (tope $100/pedido)",
+        wfConv: "Conversión de divisa (2,5%)",
+        wfVatFees: "IVA sobre comisiones",
+        wfAds: "Gasto Etsy Ads",
+        wfPlatFee: "Comisión de plataforma",
+        wfIosFee: "Comisión Apple iOS (30%)",
+        wfAffFee: "Pago a afiliados",
+        wfTeamCut: "Reparto de equipo",
+        refTitle: "Tabla de tarifas de plataformas 2027",
+        refSubtitle: "Sincronizada automáticamente desde la configuración verificada de NetTake (" + LAST_VERIFIED + ").",
+        thPlat: "Plataforma", thBase: "Comisión base", thPay: "Procesamiento", thExtra: "Deducciones ocultas clave",
+        guideTitle: "Por qué tu ingreso real es menor que la comisión anunciada",
+        guideIntro: "Más allá del porcentaje titular, tres capas silenciosas reducen un 15%–30% adicional:",
+        guides: [
+          { t: "1. IVA incluido en el precio", d: "En UE, Reino Unido y Japón el IVA (10%–22%) se deduce antes de repartir ingresos con la plataforma." },
+          { t: "2. Retención W-8BEN en EE.UU.", d: "Sin tratado ni TIN, el IRS retiene el 30% de las ventas en EE.UU. Con tratado aplicable baja al 0%–10%." },
+          { t: "3. Tarifas regulatorias y cambio", d: "Etsy aplica cargos regulatorios (hasta 1,97%) más 2,5% de conversión y los bancos suman otro 1%–3%." },
+        ],
+        faqTitle: "Preguntas frecuentes",
+        faqs: [
+          { q: "¿Qué precisión tiene el estimador por URL de Steam?", a: "Valve no publica ventas reales. NetTake usa precios públicos, reseñas directas de Steam y el multiplicador Boxleiter ajustable (25x–40x) como referencia realista." },
+          { q: "¿La retención W-8BEN aplica a todas mis ventas globales?", a: "No, solo aplica a la proporción de ventas realizadas a compradores de EE.UU." },
+          { q: "¿Etsy cobra el 6,5% también sobre el envío?", a: "Sí, tanto la comisión de transacción como procesamiento y tarifa regulatoria incluyen el envío cobrado al comprador." },
+          { q: "¿Se guardan mis cifras en algún servidor?", a: "No. Todos los cálculos se ejecutan localmente en tu navegador." },
+        ],
+        footerTagline: "Calculadoras transparentes de ingresos netos para creadores",
+        footAbout: "Acerca de", footContact: "Contacto", footReport: "Reportar tarifa", footPrivacy: "Privacidad", footTerms: "Términos",
+        footerDisclaimer: "Herramienta independiente de estimación. No afiliada a Valve, Etsy, Roblox, Gumroad, Whop ni Patreon. No constituye asesoría fiscal o legal. © 2026–2027 NetTake (nettakecalc.com).",
+      },
+      fr: {
+        heroTitle: "Découvrez ce que vous gardez vraiment après commissions et taxes.",
+        heroSubtitle: "Calculateurs de revenu net réel pour Steam, Etsy, Roblox DevEx, Gumroad, Whop & Patreon (2027) incluant prix régionaux, TVA, retenue W-8BEN, frais réglementaires et change.",
+        verifiedLabel: "Tarifs vérifiés le " + LAST_VERIFIED,
+        shareBtn: "Partager",
+        shareCopied: "Lien de partage avec vos paramètres copié !",
+        reportRate: "Signaler un tarif",
+        simpleMode: "Simple",
+        advancedMode: "Avancé",
+        expandAdv: "Afficher options avancées (Régions, Taxes & FX)",
+        collapseAdv: "Masquer les options avancées",
+        resultTitle: "Détail du paiement net réel",
+        resetBtn: "Réinitialiser",
+        kpiNet: "Paiement net",
+        kpiKeep: "Taux net conservé",
+        kpiDeduct: "Total déduit",
+        ofGross: "du brut affiché",
+        perUnit: "/ unité",
+        legNet: "Bénéfice net",
+        legCost: "Vos coûts",
+        legFee: "Frais plateforme",
+        legTax: "Taxes / Remb. / FX",
+        mobDetails: "Détails ↑",
+        steamImportHeading: "Coller une URL Steam ou un AppID (Estimation instantanée)",
+        steamImportBadge: "Données publiques Steam + Boxleiter",
+        steamFetchBtn: "Importer",
+        steamFetching: "Chargement...",
+        demoLabel: "Essayer :",
+        steamErrInvalid: "Veuillez saisir une URL Steam valide ou un AppID numérique.",
+        steamErrOffline: "L'import en direct fonctionne sur nettakecalc.com. Utilisez les exemples ci-dessus.",
+        steamErrNotFound: "Impossible de charger cet AppID. Vérifiez le numéro ou saisissez manuellement.",
+        steamF2pWarn: "Jeu Free-to-Play détecté. Le modèle Boxleiter s'applique uniquement aux jeux payants.",
+        steamSoonWarn: "Jeu à paraître détecté. Saisissez votre prix prévu et votre objectif de ventes ci-dessous.",
+        steamReviewsLbl: "Avis d'achats Steam directs",
+        steamMultLbl: "Multiplicateur Boxleiter (x)",
+        steamMultTip: "Copies estimées par avis direct Steam (généralement 25x à 40x).",
+        steamPromoLbl: "Remise promo moyenne (%)",
+        steamPromoTip: "Remise moyenne sur le cycle de vie (lancement + soldes).",
+        steamApplyEst: "Estimation Boxleiter active",
+        usPrice: "Prix catalogue US ($)",
+        unitsSold: "Unités vendues",
+        taxResidency: "Résidence fiscale (W-8BEN)",
+        taxResTip: "La retenue US s'applique uniquement à la part des acheteurs américains (France avec TIN = 0%).",
+        regionMix: "Mix 4 régions (normalisé automatiquement à 100%)",
+        regUs: "États-Unis", regEu: "UE / UK", regCn: "CN / APAC", regRow: "LATAM / Reste",
+        regDiscount: "Remise régionale moyenne (%)",
+        vatRate: "TVA / GST moyenne (%)",
+        refundRate: "Taux de remboursement (%)",
+        chargebackRate: "Taux d'impayés (%)",
+        fxSpread: "Frais de change / virement (%)",
+        steamDirectOk: "Frais Steam Direct (100 $) récupérables (Brut ajusté ≥ 1 000 $).",
+        steamDirectWait: "Note : Les 100 $ Steam Direct sont remboursés dès 1 000 $ de brut ajusté.",
+        w8SaveTip: "Alerte W-8BEN : Une convention fiscale à 0% avec votre NIF économiserait",
+        etsyPrice: "Prix de l'article ($)",
+        etsyShipBuyer: "Livraison payée par l'acheteur ($)",
+        etsyCost: "Coût de revient ($)",
+        etsyShipLabel: "Coût réel d'expédition ($)",
+        etsyCountry: "Pays de la boutique (Banque)",
+        etsyQty: "Nombre de commandes",
+        etsyOffsite: "Publicités hors site (Offsite Ads)",
+        etsyOffNone: "Aucune (0%)",
+        etsyOff15: "Standard (<10k $/an : 15%, plafond 100 $)",
+        etsyOff12: "Obligatoire (≥10k $/an : 12%, plafond 100 $)",
+        etsyConv: "Conversion de devise (+2,5%)",
+        etsyVatOnFees: "Inclure la TVA sur les frais Etsy",
+        etsyBuyerTax: "Taxe acheteur % (base paiement)",
+        etsyAdBudget: "Dépenses Etsy Ads ($ total)",
+        etsyTargetProfit: "Prix inverse : Bénéfice cible / commande ($)",
+        etsyTargetHint: "Prix requis pour atteindre l'objectif :",
+        etsyOrderNote: "Hypothèse : 1 article par commande (0,20 $ mise en ligne + 1 frais fixe de paiement).",
+        rbxAmount: "Robux gagnés à convertir",
+        rbxTier: "Barème DevEx",
+        rbxStd: "DevEx Standard (0,0038 $ / Robux)",
+        rbxLeg: "Ancien taux (0,0035 $ / Robux)",
+        rbx18: "Référence palier supérieur (0,0054 $ / Robux)",
+        rbxTeamSplit: "Votre part d'équipe (%)",
+        rbxMinWarn: "Le seuil minimum DevEx est de 30 000 Robux gagnés.",
+        rbxCompareTitle: "Comparaison des taux DevEx",
+        gumPrice: "Prix du produit ($)",
+        gumSales: "Ventes mensuelles",
+        gumChannel: "Canal de vente",
+        gumDirect: "Vente directe (10% + 0,50 $)",
+        gumDirectHigh: "Direct >20k $ référence (5% + 0,50 $)",
+        gumDiscover: "Gumroad Discover (30%)",
+        gumOwn: "Paiement Stripe propre (2,9% + 0,30 $)",
+        gumCard: "Inclure frais carte/PayPal (2,9% + 0,30 $)",
+        whopPrice: "Prix de l'offre ($)",
+        whopSales: "Nombre de ventes",
+        whopPlan: "Tarif plateforme Whop",
+        whopZero: "Paiement direct (0% base)",
+        whopMarket: "Marketplace Whop (3%)",
+        whopIntl: "Supplément carte internationale (+1,5%)",
+        whopTaxAddon: "Option gestion fiscale (+0,5%)",
+        whopAff: "Commission affiliés (%)",
+        patPrice: "Prix mensuel ($)",
+        patMembers: "Membres payants",
+        patPlan: "Offre créateur",
+        patStd: "Standard (10%)",
+        patLegPro: "Legacy Pro (8%)",
+        patMerch: "Pro + Merch (11%)",
+        patFounders: "Legacy Founders (5%)",
+        patIos: "Achat intégré Apple iOS (+30% Apple)",
+        wfGross: "Revenu brut catalogue",
+        wfRegDisc: "Remise régionale",
+        wfPromoDisc: "Remise promo moyenne",
+        wfActualPaid: "Payé par les clients",
+        wfVat: "TVA / Taxes (avant partage)",
+        wfRefund: "Remboursements",
+        wfChargeback: "Impayés / litiges",
+        wfAdjGross: "Brut ajusté",
+        wfValveCut: "Commission progressive Steam",
+        wfW8: "Retenue US W-8BEN (part US seule)",
+        wfFx: "Frais de change / virement",
+        wfNet: "Paiement net estimé",
+        wfOrderRev: "Revenu total commande",
+        wfCogs: "Vos coûts produit & envoi",
+        wfListing: "Frais de mise en ligne (0,20 $)",
+        wfTrans: "Frais de transaction (6,5%)",
+        wfProc: "Traitement des paiements",
+        wfRegFee: "Frais réglementaires d'exploitation",
+        wfOffsite: "Offsite Ads (plafond 100 $/cmd)",
+        wfConv: "Conversion devise (2,5%)",
+        wfVatFees: "TVA sur frais vendeur",
+        wfAds: "Budget Etsy Ads",
+        wfPlatFee: "Commission plateforme",
+        wfIosFee: "Commission Apple iOS (30%)",
+        wfAffFee: "Commission affiliés",
+        wfTeamCut: "Part de l'équipe",
+        refTitle: "Tableau des frais des plateformes 2027",
+        refSubtitle: "Synchronisé automatiquement depuis la table vérifiée de NetTake (" + LAST_VERIFIED + ").",
+        thPlat: "Plateforme", thBase: "Commission de base", thPay: "Paiement", thExtra: "Principales déductions cachées",
+        guideTitle: "Pourquoi votre revenu réel est inférieur au taux affiché",
+        guideIntro: "En plus de la commission officielle, trois couches réduisent votre net de 15% à 30% supplémentaires :",
+        guides: [
+          { t: "1. TVA incluse dans le prix", d: "En UE, au Royaume-Uni et au Japon, 10% à 22% de TVA sont déduits avant le partage des revenus." },
+          { t: "2. Retenue US W-8BEN", d: "Sans numéro fiscal (NIF) ou convention, l'IRS retient 30% sur les ventes US (0% pour la France avec TIN)." },
+          { t: "3. Frais réglementaires & change", d: "Etsy ajoute jusqu'à 1,97% de frais réglementaires (1,14% en France) et 2,5% de change, plus les frais bancaires." },
+        ],
+        faqTitle: "Questions fréquentes",
+        faqs: [
+          { q: "L'estimateur d'URL Steam est-il fiable ?", a: "Valve ne publie pas les ventes exactes. NetTake combine les prix publics, les avis directs Steam et le multiplicateur Boxleiter ajustable (25x–40x) pour une estimation réaliste." },
+          { q: "La retenue W-8BEN s'applique-t-elle aux ventes mondiales ?", a: "Non, uniquement sur la part de revenus provenant des acheteurs situés aux États-Unis." },
+          { q: "Etsy prélève-t-il 6,5% sur les frais de port ?", a: "Oui, la commission de transaction, le traitement de paiement et les frais réglementaires portent sur l'article + la livraison facturée." },
+          { q: "Mes chiffres sont-ils envoyés à un serveur ?", a: "Non. Tous les calculs s'exécutent localement dans votre navigateur." },
+        ],
+        footerTagline: "Calculateurs transparents de revenu net pour créateurs et vendeurs",
+        footAbout: "À propos", footContact: "Contact", footReport: "Signaler un tarif", footPrivacy: "Confidentialité", footTerms: "Conditions",
+        footerDisclaimer: "Outil d'estimation indépendant. Non affilié à Valve, Etsy, Roblox, Gumroad, Whop ou Patreon. Ne constitue pas un conseil fiscal ou juridique. © 2026–2027 NetTake (nettakecalc.com).",
+      },
+    };
+
+    const PLATFORMS = [
+      { id: "steam", label: "Steam", tag: "URL" },
+      { id: "etsy", label: "Etsy", tag: "2027" },
+      { id: "roblox", label: "Roblox DevEx", tag: "" },
+      { id: "gumroad", label: "Gumroad", tag: "" },
+      { id: "whop", label: "Whop", tag: "0%" },
+      { id: "patreon", label: "Patreon", tag: "" },
+    ];
+
+    // =========================================================================
+    // 3. STATE & DEFAULTS (WITH STRICT URL PARAM SANITIZATION)
+    // =========================================================================
+    function getDefaultState() {
+      return {
+        platform: "steam",
+        mode: "simple",
+        lang: detectInitialLang(),
+        steam: {
+          price: 19.99,
+          units: 10000,
+          treaty: "us",
+          mixUs: 35,
+          mixEu: 30,
+          mixCn: 25,
+          mixRow: 10,
+          regDiscount: 22,
+          promoDiscount: 0,
+          vat: 12,
+          refund: 12,
+          chargeback: 0.5,
+          fx: 1.5,
+          loadedGame: null,
+          multiplier: 32,
+          manualUnitsOverride: false,
+        },
+        etsy: {
+          price: 45,
+          shipBuyer: 6,
+          cost: 12,
+          shipLabel: 5,
+          country: "US",
+          qty: 1,
+          offsite: "none",
+          conv: false,
+          vatOnFees: false,
+          buyerTax: 7,
+          ads: 0,
+          targetProfit: 25,
+        },
+        roblox: {
+          robux: 100000,
+          tier: "std",
+          teamSplit: 100,
+          fx: 1.0,
+        },
+        gumroad: {
+          price: 29,
+          sales: 100,
+          channel: "direct",
+          cardFee: true,
+          refund: 2,
+          fx: 1.0,
+        },
+        whop: {
+          price: 49,
+          sales: 100,
+          plan: "zero",
+          intl: false,
+          taxAddon: false,
+          aff: 0,
+          fx: 1.0,
+        },
+        patreon: {
+          price: 10,
+          members: 200,
+          plan: "standard",
+          ios: false,
+          fx: 1.0,
+        },
+      };
+    }
+
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem("nt_lang");
+        if (saved && I18N[saved]) return saved;
+      } catch {}
+      const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+      return I18N[nav] ? nav : "en";
+    }
+
+    const state = getDefaultState();
+
+    // =========================================================================
+    // 4. SECURITY & FORMATTING HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isSafeSteamImg(url) {
+      if (typeof url !== "string" || !url) return false;
+      try {
+        const u = new URL(url);
+        return u.protocol === "https:" && (
+          u.hostname.endsWith(".steamstatic.com") ||
+          u.hostname === "steamstatic.com"
+        );
+      } catch {
+        return false;
+      }
+    }
+
+    function clampNum(v, min, max, fallback) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function fmtUsd(val) {
+      const abs = Math.abs(val);
+      const sign = val < 0 ? "-" : "";
+      const decimals = abs >= 1000 ? 0 : 2;
+      return sign + "$" + abs.toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    }
+
+    function fmtPct(ratio) {
+      if (!Number.isFinite(ratio)) return "0.0%";
+      return (ratio * 100).toFixed(1) + "%";
+    }
+
+    function t() { return I18N[state.lang] || I18N.en; }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    // =========================================================================
+    // 5. STEAM 4-REGION AUTO-NORMALIZATION (ALWAYS SUMS TO 100%)
+    // =========================================================================
+    function setSteamRegionMix(changedKey, newVal) {
+      const keys = ["mixUs", "mixEu", "mixCn", "mixRow"];
+      const clamped = Math.round(clampNum(newVal, 0, 100, 0));
+      state.steam[changedKey] = clamped;
+
+      const otherKeys = keys.filter(k => k !== changedKey);
+      const remaining = 100 - clamped;
+      const otherSum = otherKeys.reduce((acc, k) => acc + state.steam[k], 0);
+
+      if (remaining === 0) {
+        otherKeys.forEach(k => { state.steam[k] = 0; });
+      } else if (otherSum === 0) {
+        const base = Math.floor(remaining / otherKeys.length);
+        let rem = remaining - base * otherKeys.length;
+        otherKeys.forEach(k => {
+          state.steam[k] = base + (rem > 0 ? 1 : 0);
+          if (rem > 0) rem--;
+        });
+      } else {
+        let allocated = 0;
+        otherKeys.forEach((k, idx) => {
+          if (idx === otherKeys.length - 1) {
+            state.steam[k] = Math.max(0, remaining - allocated);
+          } else {
+            const share = Math.round((state.steam[k] / otherSum) * remaining);
+            state.steam[k] = share;
+            allocated += share;
+          }
+        });
+      }
+
+      // Sync blended regional discount & VAT automatically from region weights
+      const p = PLATFORM_CONFIG.steam.regionPresets;
+      const wUs = state.steam.mixUs / 100;
+      const wEu = state.steam.mixEu / 100;
+      const wCn = state.steam.mixCn / 100;
+      const wRow = state.steam.mixRow / 100;
+      state.steam.regDiscount = Math.round((wUs * p.us.discount + wEu * p.eu.discount + wCn * p.cn.discount + wRow * p.row.discount) * 100);
+      state.steam.vat = Math.round((wUs * p.us.vat + wEu * p.eu.vat + wCn * p.cn.vat + wRow * p.row.vat) * 100);
+    }
+
+    // =========================================================================
+    // 6. CALCULATION ENGINES (ALL 6 PLATFORMS)
+    // =========================================================================
+    function calcSteam() {
+      const s = state.steam;
+      const L = t();
+      const grossList = s.price * s.units;
+      const regDiscAmt = grossList * (s.regDiscount / 100);
+      const afterReg = grossList - regDiscAmt;
+      const promoDiscAmt = afterReg * (s.promoDiscount / 100);
+      const customerPaid = afterReg - promoDiscAmt;
+
+      const vatAmt = customerPaid * (s.vat / 100);
+      const afterVat = customerPaid - vatAmt;
+      const refundAmt = afterVat * (s.refund / 100);
+      const afterRefund = afterVat - refundAmt;
+      const chargebackAmt = afterRefund * (s.chargeback / 100);
+      const adjGross = Math.max(0, afterRefund - chargebackAmt);
+
+      // Progressive Valve tiered revenue share
+      let valveCut = 0;
+      let rem = adjGross;
+      let prevCap = 0;
+      for (const tier of PLATFORM_CONFIG.steam.tiers) {
+        const band = Math.min(rem, tier.upTo - prevCap);
+        if (band > 0) {
+          valveCut += band * tier.cut;
+          rem -= band;
+        }
+        prevCap = tier.upTo;
+      }
+      const effValveRate = adjGross > 0 ? valveCut / adjGross : 0.30;
+      const postValve = adjGross - valveCut;
+
+      const treatyObj = PLATFORM_CONFIG.steam.treaties.find(x => x.id === s.treaty) || PLATFORM_CONFIG.steam.treaties[0];
+      const usShare = s.mixUs / 100;
+      const w8Amt = postValve * usShare * treatyObj.rate;
+      const preFx = postValve - w8Amt;
+      const fxAmt = preFx * (s.fx / 100);
+      const net = Math.max(0, preFx - fxAmt);
+
+      const rows = [
+        { label: L.wfGross, note: `${s.units.toLocaleString()} × $${s.price.toFixed(2)}`, amt: grossList, pct: 1, cls: "wf-sub" },
+        { label: L.wfRegDisc, note: `-${s.regDiscount}%`, amt: -regDiscAmt, pct: grossList ? -regDiscAmt / grossList : 0, cls: "wf-neg" },
+      ];
+      if (s.promoDiscount > 0) {
+        rows.push({ label: L.wfPromoDisc, note: `-${s.promoDiscount}%`, amt: -promoDiscAmt, pct: grossList ? -promoDiscAmt / grossList : 0, cls: "wf-neg" });
+      }
+      rows.push(
+        { label: L.wfActualPaid, amt: customerPaid, pct: grossList ? customerPaid / grossList : 0, cls: "wf-sub" },
+        { label: L.wfVat, note: `-${s.vat}%`, amt: -vatAmt, pct: grossList ? -vatAmt / grossList : 0, cls: "wf-neg" },
+        { label: L.wfRefund, note: `-${s.refund}%`, amt: -refundAmt, pct: grossList ? -refundAmt / grossList : 0, cls: "wf-neg" },
+        { label: L.wfChargeback, note: `-${s.chargeback}%`, amt: -chargebackAmt, pct: grossList ? -chargebackAmt / grossList : 0, cls: "wf-neg" },
+        { label: L.wfAdjGross, amt: adjGross, pct: grossList ? adjGross / grossList : 0, cls: "wf-sub" },
+        { label: `${L.wfValveCut} (${(effValveRate * 100).toFixed(1)}%)`, amt: -valveCut, pct: grossList ? -valveCut / grossList : 0, cls: "wf-fee" },
+        { label: `${L.wfW8} (${(treatyObj.rate * 100).toFixed(0)}% × ${s.mixUs}%)`, amt: -w8Amt, pct: grossList ? -w8Amt / grossList : 0, cls: "wf-neg" },
+        { label: `${L.wfFx} (${s.fx}%)`, amt: -fxAmt, pct: grossList ? -fxAmt / grossList : 0, cls: "wf-neg" },
+        { label: L.wfNet, amt: net, pct: grossList ? net / grossList : 0, cls: "wf-final" }
+      );
+
+      const callouts = [];
+      if (adjGross >= PLATFORM_CONFIG.steam.directRecoupAdjustedGross) {
+        callouts.push({ type: "emerald", text: L.steamDirectOk });
+      } else {
+        callouts.push({ type: "amber", text: L.steamDirectWait });
+      }
+      if (treatyObj.rate > 0 && w8Amt > 0) {
+        callouts.push({ type: "rose", text: `${L.w8SaveTip} ${fmtUsd(w8Amt)}.` });
+      }
+
+      return {
+        gross: grossList,
+        net,
+        costs: 0,
+        fees: valveCut,
+        taxes: regDiscAmt + promoDiscAmt + vatAmt + refundAmt + chargebackAmt + w8Amt + fxAmt,
+        perUnitText: s.units > 0 ? `${fmtUsd(net / s.units)} ${L.perUnit}` : "",
+        rows,
+        callouts,
+      };
+    }
+
+    function calcEtsy() {
+      const e = state.etsy;
+      const L = t();
+      const c = PLATFORM_CONFIG.etsy.countries.find(x => x.code === e.country) || PLATFORM_CONFIG.etsy.countries[0];
+      const qty = Math.max(1, Math.round(e.qty));
+      const orderSub = e.price + e.shipBuyer;
+      const rev = orderSub * qty;
+      const cogs = (e.cost + e.shipLabel) * qty;
+
+      const listing = PLATFORM_CONFIG.etsy.listingFeeUsd * qty;
+      const trans = orderSub * PLATFORM_CONFIG.etsy.transactionRate * qty;
+      const taxBaseOrder = orderSub * (1 + (e.buyerTax / 100));
+      const proc = (taxBaseOrder * c.procPct + c.procFlat) * qty;
+      const regFee = orderSub * c.regPct * qty;
+
+      const offRate = e.offsite === "15" ? 0.15 : (e.offsite === "12" ? 0.12 : 0);
+      const offPerOrder = Math.min(PLATFORM_CONFIG.etsy.offsiteCapUsd, orderSub * offRate);
+      const offsite = offPerOrder * qty;
+
+      const conv = e.conv ? rev * PLATFORM_CONFIG.etsy.currencyConvRate : 0;
+      const etsyFeesSubtotal = listing + trans + proc + regFee + offsite + conv;
+      const vatOnFees = e.vatOnFees ? etsyFeesSubtotal * c.vatOnFees : 0;
+      const ads = Math.max(0, e.ads);
+
+      const totalFees = etsyFeesSubtotal + ads;
+      const net = rev - cogs - totalFees - vatOnFees;
+
+      // Reverse pricing helper (for 1 order, solving required item price for targetProfit)
+      const pctLoad = PLATFORM_CONFIG.etsy.transactionRate + c.regPct + (1 + e.buyerTax / 100) * c.procPct + offRate + (e.conv ? PLATFORM_CONFIG.etsy.currencyConvRate : 0);
+      const vatMult = e.vatOnFees ? (1 + c.vatOnFees) : 1;
+      const effPct = pctLoad * vatMult;
+      const fixedPerOrder = (PLATFORM_CONFIG.etsy.listingFeeUsd + c.procFlat) * vatMult;
+      let reqPriceText = "";
+      if (effPct < 0.95) {
+        const reqTotal = (e.targetProfit + e.cost + e.shipLabel + fixedPerOrder) / (1 - effPct);
+        const reqItem = Math.max(0, reqTotal - e.shipBuyer);
+        reqPriceText = `${L.etsyTargetHint} ${fmtUsd(reqItem)}`;
+      }
+
+      const rows = [
+        { label: L.wfOrderRev, note: `${qty} × ($${e.price.toFixed(2)} + $${e.shipBuyer.toFixed(2)})`, amt: rev, pct: 1, cls: "wf-sub" },
+        { label: L.wfCogs, amt: -cogs, pct: rev ? -cogs / rev : 0, cls: "wf-neg" },
+        { label: L.wfListing, amt: -listing, pct: rev ? -listing / rev : 0, cls: "wf-fee" },
+        { label: L.wfTrans, amt: -trans, pct: rev ? -trans / rev : 0, cls: "wf-fee" },
+        { label: `${L.wfProc} (${(c.procPct * 100).toFixed(1)}% + $${c.procFlat.toFixed(2)})`, amt: -proc, pct: rev ? -proc / rev : 0, cls: "wf-fee" },
+      ];
+      if (regFee > 0) rows.push({ label: `${L.wfRegFee} (${c.code} ${(c.regPct * 100).toFixed(2)}%)`, amt: -regFee, pct: rev ? -regFee / rev : 0, cls: "wf-fee" });
+      if (offsite > 0) rows.push({ label: L.wfOffsite, amt: -offsite, pct: rev ? -offsite / rev : 0, cls: "wf-fee" });
+      if (conv > 0) rows.push({ label: L.wfConv, amt: -conv, pct: rev ? -conv / rev : 0, cls: "wf-neg" });
+      if (vatOnFees > 0) rows.push({ label: `${L.wfVatFees} (${(c.vatOnFees * 100).toFixed(0)}%)`, amt: -vatOnFees, pct: rev ? -vatOnFees / rev : 0, cls: "wf-neg" });
+      if (ads > 0) rows.push({ label: L.wfAds, amt: -ads, pct: rev ? -ads / rev : 0, cls: "wf-fee" });
+      rows.push({ label: L.wfNet, amt: net, pct: rev ? net / rev : 0, cls: "wf-final" });
+
+      const callouts = [{ type: "slate", text: L.etsyOrderNote }];
+      if (state.mode === "advanced" && reqPriceText) {
+        callouts.unshift({ type: "emerald", text: reqPriceText });
+      }
+
+      return {
+        gross: rev,
+        net,
+        costs: cogs,
+        fees: totalFees - conv,
+        taxes: conv + vatOnFees,
+        perUnitText: `${fmtUsd(net / qty)} ${L.perUnit}`,
+        rows,
+        callouts,
+      };
+    }
+
+    function calcRoblox() {
+      const r = state.roblox;
+      const L = t();
+      const cfg = PLATFORM_CONFIG.roblox;
+      const rate = r.tier === "leg" ? cfg.legacyRate : (r.tier === "high" ? cfg.eligible18Rate : cfg.standardRate);
+      const gross = r.robux * rate;
+      const partnerCut = gross * (1 - r.teamSplit / 100);
+      const preFx = gross - partnerCut;
+      const fxAmt = preFx * (r.fx / 100);
+      const net = Math.max(0, preFx - fxAmt);
+
+      const rows = [
+        { label: `DevEx Gross (${r.robux.toLocaleString()} R$ × $${rate})`, amt: gross, pct: 1, cls: "wf-sub" },
+      ];
+      if (partnerCut > 0) rows.push({ label: `${L.wfTeamCut} (${100 - r.teamSplit}%)`, amt: -partnerCut, pct: gross ? -partnerCut / gross : 0, cls: "wf-fee" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${r.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      const callouts = [
+        {
+          type: "emerald",
+          text: `${L.rbxCompareTitle}: $0.0038 = ${fmtUsd(r.robux * cfg.standardRate)} | $0.0035 = ${fmtUsd(r.robux * cfg.legacyRate)} | $0.0054 = ${fmtUsd(r.robux * cfg.eligible18Rate)}`,
+        },
+      ];
+      if (r.robux < cfg.minRobux) {
+        callouts.unshift({ type: "amber", text: L.rbxMinWarn });
+      }
+
+      return {
+        gross,
+        net,
+        costs: 0,
+        fees: partnerCut,
+        taxes: fxAmt,
+        perUnitText: `$${rate}/R$`,
+        rows,
+        callouts,
+      };
+    }
+
+    function calcGumroad() {
+      const g = state.gumroad;
+      const L = t();
+      const cfg = PLATFORM_CONFIG.gumroad;
+      const gross = g.price * g.sales;
+      const refundAmt = gross * (g.refund / 100);
+      const netSales = Math.max(0, gross - refundAmt);
+      const effCount = g.sales * (1 - g.refund / 100);
+
+      let platFee = 0;
+      let cardFee = 0;
+      if (g.channel === "direct") {
+        platFee = netSales * cfg.directPct + effCount * cfg.directFlat;
+        cardFee = g.cardFee ? (netSales * cfg.cardPct + effCount * cfg.cardFlat) : 0;
+      } else if (g.channel === "directHigh") {
+        platFee = netSales * cfg.directHighVolPct + effCount * cfg.directFlat;
+        cardFee = g.cardFee ? (netSales * cfg.cardPct + effCount * cfg.cardFlat) : 0;
+      } else if (g.channel === "discover") {
+        platFee = netSales * cfg.discoverPct;
+      } else {
+        cardFee = netSales * cfg.cardPct + effCount * cfg.cardFlat;
+      }
+
+      const preFx = Math.max(0, netSales - platFee - cardFee);
+      const fxAmt = preFx * (g.fx / 100);
+      const net = Math.max(0, preFx - fxAmt);
+
+      const rows = [
+        { label: L.wfGross, note: `${g.sales} × $${g.price.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+      ];
+      if (refundAmt > 0) rows.push({ label: `${L.wfRefund} (${g.refund}%)`, amt: -refundAmt, pct: gross ? -refundAmt / gross : 0, cls: "wf-neg" });
+      if (platFee > 0) rows.push({ label: L.wfPlatFee, amt: -platFee, pct: gross ? -platFee / gross : 0, cls: "wf-fee" });
+      if (cardFee > 0) rows.push({ label: L.wfProc, amt: -cardFee, pct: gross ? -cardFee / gross : 0, cls: "wf-fee" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${g.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      return {
+        gross,
+        net,
+        costs: 0,
+        fees: platFee + cardFee,
+        taxes: refundAmt + fxAmt,
+        perUnitText: g.sales > 0 ? `${fmtUsd(net / g.sales)} ${L.perUnit}` : "",
+        rows,
+        callouts: [],
+      };
+    }
+
+    function calcWhop() {
+      const w = state.whop;
+      const L = t();
+      const cfg = PLATFORM_CONFIG.whop;
+      const gross = w.price * w.sales;
+      const platPct = w.plan === "market" ? cfg.baseMarketplacePct : cfg.baseFreePct;
+      const platFee = gross * platPct;
+      const procPct = cfg.cardPct + (w.intl ? cfg.intlCardExtraPct : 0);
+      const procFee = gross * procPct + w.sales * cfg.cardFlat;
+      const taxAddonFee = w.taxAddon ? gross * cfg.taxAddonPct : 0;
+      const affFee = gross * (w.aff / 100);
+      const preFx = Math.max(0, gross - platFee - procFee - taxAddonFee - affFee);
+      const fxAmt = preFx * (w.fx / 100);
+      const net = Math.max(0, preFx - fxAmt);
+
+      const rows = [
+        { label: L.wfGross, note: `${w.sales} × $${w.price.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+        { label: `${L.wfPlatFee} (${(platPct * 100).toFixed(0)}%)`, amt: -platFee, pct: gross ? -platFee / gross : 0, cls: "wf-fee" },
+        { label: `${L.wfProc} (${(procPct * 100).toFixed(1)}% + $0.30)`, amt: -procFee, pct: gross ? -procFee / gross : 0, cls: "wf-fee" },
+      ];
+      if (taxAddonFee > 0) rows.push({ label: `${L.whopTaxAddon}`, amt: -taxAddonFee, pct: gross ? -taxAddonFee / gross : 0, cls: "wf-fee" });
+      if (affFee > 0) rows.push({ label: `${L.wfAffFee} (${w.aff}%)`, amt: -affFee, pct: gross ? -affFee / gross : 0, cls: "wf-fee" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${w.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      return {
+        gross,
+        net,
+        costs: 0,
+        fees: platFee + procFee + taxAddonFee + affFee,
+        taxes: fxAmt,
+        perUnitText: w.sales > 0 ? `${fmtUsd(net / w.sales)} ${L.perUnit}` : "",
+        rows,
+        callouts: [],
+      };
+    }
+
+    function calcPatreon() {
+      const p = state.patreon;
+      const L = t();
+      const cfg = PLATFORM_CONFIG.patreon;
+      const gross = p.price * p.members;
+      const iosFee = p.ios ? gross * cfg.iosCutPct : 0;
+      const afterIos = gross - iosFee;
+      const planPct = (cfg.plans[p.plan] || cfg.plans.standard).pct;
+      const platFee = afterIos * planPct;
+      const procFee = p.ios ? 0 : (gross * cfg.cardPct + p.members * cfg.cardFlat);
+      const preFx = Math.max(0, afterIos - platFee - procFee);
+      const fxAmt = preFx * (p.fx / 100);
+      const net = Math.max(0, preFx - fxAmt);
+
+      const rows = [
+        { label: L.wfGross, note: `${p.members} × $${p.price.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+      ];
+      if (iosFee > 0) rows.push({ label: L.wfIosFee, amt: -iosFee, pct: gross ? -iosFee / gross : 0, cls: "wf-neg" });
+      rows.push({ label: `${L.wfPlatFee} (${(planPct * 100).toFixed(0)}%)`, amt: -platFee, pct: gross ? -platFee / gross : 0, cls: "wf-fee" });
+      if (procFee > 0) rows.push({ label: `${L.wfProc} (2.9% + $0.30)`, amt: -procFee, pct: gross ? -procFee / gross : 0, cls: "wf-fee" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${p.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      return {
+        gross,
+        net,
+        costs: 0,
+        fees: platFee + procFee,
+        taxes: iosFee + fxAmt,
+        perUnitText: p.members > 0 ? `${fmtUsd(net / p.members)} ${L.perUnit}` : "",
+        rows,
+        callouts: [],
+      };
+    }
+
+    // =========================================================================
+    // 7. STEAM STORE URL IMPORTER (LIVE /api/steam + BUILT-IN DEMOS)
+    // =========================================================================
+    function parseSteamAppId(raw) {
+      const str = String(raw || "").trim();
+      if (/^\d{1,8}$/.test(str)) return str;
+      const m = str.match(/store\.steampowered\.com\/app\/(\d{1,8})/i);
+      return m ? m[1] : null;
+    }
+
+    function applySteamGame(game) {
+      state.steam.loadedGame = game;
+      if (!game.isFree && game.usPriceUsd > 0) {
+        state.steam.price = game.usPriceUsd;
+      }
+      if (!game.isFree && typeof game.estimatedRegionalDiscount === "number") {
+        state.steam.regDiscount = game.estimatedRegionalDiscount;
+      }
+      if (!game.isFree && !game.comingSoon && game.steamReviews > 0) {
+        state.steam.manualUnitsOverride = false;
+        state.steam.promoDiscount = 15;
+        state.steam.units = Math.round(game.steamReviews * state.steam.multiplier);
+      }
+      renderSteamGameCard();
+      renderInputs();
+      renderResults();
+    }
+
+    async function fetchSteamGame(inputVal, forceDemo) {
+      const L = t();
+      const msgEl = document.getElementById("steam-fetch-msg");
+      const btn = document.getElementById("steam-fetch-btn");
+      const appid = parseSteamAppId(inputVal);
+
+      if (!appid) {
+        msgEl.innerHTML = `<div class="alert alert-rose">${escapeHtml(L.steamErrInvalid)}</div>`;
+        return;
+      }
+
+      msgEl.innerHTML = "";
+      if (forceDemo && DEMO_STEAM_GAMES[appid]) {
+        applySteamGame(DEMO_STEAM_GAMES[appid]);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = L.steamFetching;
+
+      try {
+        const res = await fetch(`/api/steam?appid=${encodeURIComponent(appid)}`, {
+          headers: { "Accept": "application/json" },
+        });
+        const data = await res.json();
+        if (res.ok && data && data.ok) {
+          applySteamGame(data);
+        } else if (DEMO_STEAM_GAMES[appid]) {
+          applySteamGame(DEMO_STEAM_GAMES[appid]);
+        } else {
+          msgEl.innerHTML = `<div class="alert alert-amber">${escapeHtml((data && data.error) || L.steamErrNotFound)}</div>`;
+        }
+      } catch {
+        if (DEMO_STEAM_GAMES[appid]) {
+          applySteamGame(DEMO_STEAM_GAMES[appid]);
+        } else {
+          msgEl.innerHTML = `<div class="alert alert-amber">${escapeHtml(L.steamErrOffline)}</div>`;
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = L.steamFetchBtn;
+      }
+    }
+
+    function renderSteamGameCard() {
+      const card = document.getElementById("steam-game-card");
+      const game = state.steam.loadedGame;
+      const L = t();
+      if (!game) {
+        card.classList.remove("show");
+        card.innerHTML = "";
+        return;
+      }
+      card.classList.add("show");
+      const imgHtml = isSafeSteamImg(game.headerImage)
+        ? `<img class="steam-game-img" src="${escapeHtml(game.headerImage)}" alt="${escapeHtml(game.name)}">`
+        : "";
+      const rp = game.regionalPrices || {};
+      const chips = [];
+      if (rp.US && rp.US.formatted) chips.push(`US ${rp.US.formatted}`);
+      if (rp.EU && rp.EU.formatted) chips.push(`EU ${rp.EU.formatted}`);
+      if (rp.CN && rp.CN.formatted) chips.push(`CN ${rp.CN.formatted}`);
+      if (rp.BR && rp.BR.formatted) chips.push(`BR ${rp.BR.formatted}`);
+
+      let warnHtml = "";
+      if (game.isFree) {
+        warnHtml = `<div class="alert alert-amber">${escapeHtml(L.steamF2pWarn)}</div>`;
+      } else if (game.comingSoon) {
+        warnHtml = `<div class="alert alert-slate">${escapeHtml(L.steamSoonWarn)}</div>`;
+      }
+
+      const boxleiterHtml = (!game.isFree && !game.comingSoon && game.steamReviews > 0) ? `
+        <div class="steam-boxleiter-grid">
+          <div class="form-field">
+            <label class="field-label">
+              <span class="field-label-left">${escapeHtml(L.steamMultLbl)} <span class="tip-btn" data-tip="${escapeHtml(L.steamMultTip)}">?</span></span>
+              <span class="num">${state.steam.multiplier}x</span>
+            </label>
+            <input type="range" id="bx-mult" min="15" max="65" step="1" value="${state.steam.multiplier}">
+          </div>
+          <div class="form-field">
+            <label class="field-label">
+              <span class="field-label-left">${escapeHtml(L.steamPromoLbl)} <span class="tip-btn" data-tip="${escapeHtml(L.steamPromoTip)}">?</span></span>
+              <span class="num">${state.steam.promoDiscount}%</span>
+            </label>
+            <input type="range" id="bx-promo" min="0" max="60" step="1" value="${state.steam.promoDiscount}">
+          </div>
+        </div>
+      ` : "";
+
+      card.innerHTML = `
+        <div class="steam-game-top">
+          ${imgHtml}
+          <div class="steam-game-meta">
+            <div class="steam-game-name">${escapeHtml(game.name)} <span style="font-weight:500;color:var(--subtle);font-size:12px;">(#${escapeHtml(game.appid)})</span></div>
+            <div class="steam-game-sub">
+              ${escapeHtml(game.releaseDate || "")}
+              ${game.steamReviews > 0 ? ` · ${game.steamReviews.toLocaleString()} ${escapeHtml(L.steamReviewsLbl)} (${game.positivePct}%+)` : ""}
+            </div>
+            ${chips.length ? `<div class="steam-price-chips">${chips.map(c => `<span class="price-chip">${escapeHtml(c)}</span>`).join("")}</div>` : ""}
+          </div>
+        </div>
+        ${warnHtml}
+        ${boxleiterHtml}
+      `;
+
+      const multEl = document.getElementById("bx-mult");
+      if (multEl) {
+        multEl.addEventListener("input", () => {
+          state.steam.multiplier = clampNum(multEl.value, 15, 65, 32);
+          state.steam.units = Math.round(game.steamReviews * state.steam.multiplier);
+          renderSteamGameCard();
+          const uInput = document.getElementById("inp-steam-units");
+          if (uInput) uInput.value = state.steam.units;
+          renderResults();
+        });
+      }
+      const promoEl = document.getElementById("bx-promo");
+      if (promoEl) {
+        promoEl.addEventListener("input", () => {
+          state.steam.promoDiscount = clampNum(promoEl.value, 0, 60, 15);
+          renderSteamGameCard();
+          renderResults();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. DYNAMIC INPUTS & RESULTS RENDERING
+    // =========================================================================
+    function renderPlatformTabs() {
+      const bar = document.getElementById("platform-bar");
+      bar.innerHTML = PLATFORMS.map(p => `
+        <button type="button" class="platform-tab ${state.platform === p.id ? "active" : ""}" data-plat="${p.id}">
+          <span>${escapeHtml(p.label)}</span>
+          ${p.tag ? `<span class="tab-tag">${escapeHtml(p.tag)}</span>` : ""}
+        </button>
+      `).join("");
+
+      bar.querySelectorAll(".platform-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.platform = btn.getAttribute("data-plat");
+          renderAll();
+        });
+      });
+    }
+
+    function renderInputs() {
+      const L = t();
+      const box = document.getElementById("inputs-container");
+      const steamImp = document.getElementById("steam-importer");
+      const adv = state.mode === "advanced";
+
+      steamImp.style.display = state.platform === "steam" ? "block" : "none";
+
+      if (state.platform === "steam") {
+        const s = state.steam;
+        const treatyOpts = PLATFORM_CONFIG.steam.treaties.map(tr =>
+          `<option value="${tr.id}" ${s.treaty === tr.id ? "selected" : ""}>${escapeHtml(tr.label[state.lang] || tr.label.en)}</option>`
+        ).join("");
+        const regSum = s.mixUs + s.mixEu + s.mixCn + s.mixRow;
+
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="inp-steam-price">${escapeHtml(L.usPrice)}</label>
+              <input type="number" id="inp-steam-price" min="0" max="1000" step="0.01" value="${s.price}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-steam-units">${escapeHtml(L.unitsSold)}</label>
+              <input type="number" id="inp-steam-units" min="0" max="50000000" step="100" value="${s.units}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-steam-treaty">
+                <span class="field-label-left">${escapeHtml(L.taxResidency)} <span class="tip-btn" data-tip="${escapeHtml(L.taxResTip)}">?</span></span>
+              </label>
+              <select id="inp-steam-treaty">${treatyOpts}</select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="region-box">
+              <div class="section-subhead">
+                <span>${escapeHtml(L.regionMix)}</span>
+                <span class="region-sum-badge num" id="region-sum-badge">${regSum}%</span>
+              </div>
+              <div class="region-sliders">
+                <div class="form-field">
+                  <label class="field-label"><span>${escapeHtml(L.regUs)}</span><span class="num" id="lbl-mixUs">${s.mixUs}%</span></label>
+                  <input type="range" id="sl-mixUs" min="0" max="100" value="${s.mixUs}">
+                </div>
+                <div class="form-field">
+                  <label class="field-label"><span>${escapeHtml(L.regEu)}</span><span class="num" id="lbl-mixEu">${s.mixEu}%</span></label>
+                  <input type="range" id="sl-mixEu" min="0" max="100" value="${s.mixEu}">
+                </div>
+                <div class="form-field">
+                  <label class="field-label"><span>${escapeHtml(L.regCn)}</span><span class="num" id="lbl-mixCn">${s.mixCn}%</span></label>
+                  <input type="range" id="sl-mixCn" min="0" max="100" value="${s.mixCn}">
+                </div>
+                <div class="form-field">
+                  <label class="field-label"><span>${escapeHtml(L.regRow)}</span><span class="num" id="lbl-mixRow">${s.mixRow}%</span></label>
+                  <input type="range" id="sl-mixRow" min="0" max="100" value="${s.mixRow}">
+                </div>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="inp-steam-regd">${escapeHtml(L.regDiscount)}</label>
+                <input type="number" id="inp-steam-regd" min="0" max="70" step="1" value="${s.regDiscount}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-steam-vat">${escapeHtml(L.vatRate)}</label>
+                <input type="number" id="inp-steam-vat" min="0" max="30" step="0.5" value="${s.vat}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-steam-ref">${escapeHtml(L.refundRate)}</label>
+                <input type="number" id="inp-steam-ref" min="0" max="50" step="0.5" value="${s.refund}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-steam-cb">${escapeHtml(L.chargebackRate)}</label>
+                <input type="number" id="inp-steam-cb" min="0" max="10" step="0.1" value="${s.chargeback}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-steam-promo">${escapeHtml(L.steamPromoLbl)}</label>
+                <input type="number" id="inp-steam-promo" min="0" max="75" step="1" value="${s.promoDiscount}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-steam-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-steam-fx" min="0" max="10" step="0.1" value="${s.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+
+        bindInput("inp-steam-price", v => { state.steam.price = clampNum(v, 0, 1000, 19.99); });
+        bindInput("inp-steam-units", v => { state.steam.units = Math.round(clampNum(v, 0, 50000000, 0)); });
+        bindInput("inp-steam-treaty", v => { state.steam.treaty = v; }, "change");
+
+        if (adv) {
+          ["mixUs", "mixEu", "mixCn", "mixRow"].forEach(key => {
+            const el = document.getElementById("sl-" + key);
+            if (!el) return;
+            el.addEventListener("input", () => {
+              setSteamRegionMix(key, el.value);
+              ["mixUs", "mixEu", "mixCn", "mixRow"].forEach(k => {
+                const sEl = document.getElementById("sl-" + k);
+                const lEl = document.getElementById("lbl-" + k);
+                if (sEl) sEl.value = state.steam[k];
+                if (lEl) lEl.textContent = state.steam[k] + "%";
+              });
+              const rEl = document.getElementById("inp-steam-regd");
+              const vEl = document.getElementById("inp-steam-vat");
+              if (rEl) rEl.value = state.steam.regDiscount;
+              if (vEl) vEl.value = state.steam.vat;
+              const sumEl = document.getElementById("region-sum-badge");
+              if (sumEl) sumEl.textContent = (state.steam.mixUs + state.steam.mixEu + state.steam.mixCn + state.steam.mixRow) + "%";
+              renderResults();
+            });
+          });
+          bindInput("inp-steam-regd", v => { state.steam.regDiscount = clampNum(v, 0, 70, 22); });
+          bindInput("inp-steam-vat", v => { state.steam.vat = clampNum(v, 0, 30, 12); });
+          bindInput("inp-steam-ref", v => { state.steam.refund = clampNum(v, 0, 50, 12); });
+          bindInput("inp-steam-cb", v => { state.steam.chargeback = clampNum(v, 0, 10, 0.5); });
+          bindInput("inp-steam-promo", v => { state.steam.promoDiscount = clampNum(v, 0, 75, 0); });
+          bindInput("inp-steam-fx", v => { state.steam.fx = clampNum(v, 0, 10, 1.5); });
+        }
+      } else if (state.platform === "etsy") {
+        const e = state.etsy;
+        const countryOpts = PLATFORM_CONFIG.etsy.countries.map(c =>
+          `<option value="${c.code}" ${e.country === c.code ? "selected" : ""}>${escapeHtml(c.name)} (${(c.procPct*100).toFixed(1)}% + $${c.procFlat.toFixed(2)}${c.regPct ? `, Reg ${(c.regPct*100).toFixed(2)}%` : ""})</option>`
+        ).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="inp-etsy-price">${escapeHtml(L.etsyPrice)}</label>
+              <input type="number" id="inp-etsy-price" min="0" max="50000" step="0.5" value="${e.price}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-etsy-ship">${escapeHtml(L.etsyShipBuyer)}</label>
+              <input type="number" id="inp-etsy-ship" min="0" max="5000" step="0.5" value="${e.shipBuyer}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-etsy-cost">${escapeHtml(L.etsyCost)}</label>
+              <input type="number" id="inp-etsy-cost" min="0" max="50000" step="0.5" value="${e.cost}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-etsy-label">${escapeHtml(L.etsyShipLabel)}</label>
+              <input type="number" id="inp-etsy-label" min="0" max="5000" step="0.5" value="${e.shipLabel}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-etsy-country">${escapeHtml(L.etsyCountry)}</label>
+              <select id="inp-etsy-country">${countryOpts}</select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="inp-etsy-qty">${escapeHtml(L.etsyQty)}</label>
+                <input type="number" id="inp-etsy-qty" min="1" max="100000" step="1" value="${e.qty}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-etsy-off">${escapeHtml(L.etsyOffsite)}</label>
+                <select id="inp-etsy-off">
+                  <option value="none" ${e.offsite === "none" ? "selected" : ""}>${escapeHtml(L.etsyOffNone)}</option>
+                  <option value="15" ${e.offsite === "15" ? "selected" : ""}>${escapeHtml(L.etsyOff15)}</option>
+                  <option value="12" ${e.offsite === "12" ? "selected" : ""}>${escapeHtml(L.etsyOff12)}</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-etsy-btax">${escapeHtml(L.etsyBuyerTax)}</label>
+                <input type="number" id="inp-etsy-btax" min="0" max="30" step="0.5" value="${e.buyerTax}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-etsy-ads">${escapeHtml(L.etsyAdBudget)}</label>
+                <input type="number" id="inp-etsy-ads" min="0" max="100000" step="1" value="${e.ads}">
+              </div>
+              <div class="form-field full">
+                <label class="checkbox-row"><input type="checkbox" id="inp-etsy-conv" ${e.conv ? "checked" : ""}> ${escapeHtml(L.etsyConv)}</label>
+              </div>
+              <div class="form-field full">
+                <label class="checkbox-row"><input type="checkbox" id="inp-etsy-vatf" ${e.vatOnFees ? "checked" : ""}> ${escapeHtml(L.etsyVatOnFees)}</label>
+              </div>
+              <div class="form-field full">
+                <label class="field-label" for="inp-etsy-target">${escapeHtml(L.etsyTargetProfit)}</label>
+                <input type="number" id="inp-etsy-target" min="0" max="10000" step="1" value="${e.targetProfit}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-etsy-price", v => { state.etsy.price = clampNum(v, 0, 50000, 0); });
+        bindInput("inp-etsy-ship", v => { state.etsy.shipBuyer = clampNum(v, 0, 5000, 0); });
+        bindInput("inp-etsy-cost", v => { state.etsy.cost = clampNum(v, 0, 50000, 0); });
+        bindInput("inp-etsy-label", v => { state.etsy.shipLabel = clampNum(v, 0, 5000, 0); });
+        bindInput("inp-etsy-country", v => { state.etsy.country = v; }, "change");
+        if (adv) {
+          bindInput("inp-etsy-qty", v => { state.etsy.qty = Math.round(clampNum(v, 1, 100000, 1)); });
+          bindInput("inp-etsy-off", v => { state.etsy.offsite = v; }, "change");
+          bindInput("inp-etsy-btax", v => { state.etsy.buyerTax = clampNum(v, 0, 30, 0); });
+          bindInput("inp-etsy-ads", v => { state.etsy.ads = clampNum(v, 0, 100000, 0); });
+          bindCheck("inp-etsy-conv", c => { state.etsy.conv = c; });
+          bindCheck("inp-etsy-vatf", c => { state.etsy.vatOnFees = c; });
+          bindInput("inp-etsy-target", v => { state.etsy.targetProfit = clampNum(v, 0, 10000, 0); });
+        }
+      } else if (state.platform === "roblox") {
+        const r = state.roblox;
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field full">
+              <label class="field-label" for="inp-rbx-amt">${escapeHtml(L.rbxAmount)}</label>
+              <input type="number" id="inp-rbx-amt" min="0" max="500000000" step="10000" value="${r.robux}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-rbx-tier">${escapeHtml(L.rbxTier)}</label>
+              <select id="inp-rbx-tier">
+                <option value="std" ${r.tier === "std" ? "selected" : ""}>${escapeHtml(L.rbxStd)}</option>
+                <option value="leg" ${r.tier === "leg" ? "selected" : ""}>${escapeHtml(L.rbxLeg)}</option>
+                <option value="high" ${r.tier === "high" ? "selected" : ""}>${escapeHtml(L.rbx18)}</option>
+              </select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="inp-rbx-split">${escapeHtml(L.rbxTeamSplit)}</label>
+                <input type="number" id="inp-rbx-split" min="1" max="100" step="1" value="${r.teamSplit}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-rbx-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-rbx-fx" min="0" max="10" step="0.1" value="${r.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-rbx-amt", v => { state.roblox.robux = Math.round(clampNum(v, 0, 500000000, 0)); });
+        bindInput("inp-rbx-tier", v => { state.roblox.tier = v; }, "change");
+        if (adv) {
+          bindInput("inp-rbx-split", v => { state.roblox.teamSplit = clampNum(v, 1, 100, 100); });
+          bindInput("inp-rbx-fx", v => { state.roblox.fx = clampNum(v, 0, 10, 1); });
+        }
+      } else if (state.platform === "gumroad") {
+        const g = state.gumroad;
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="inp-gum-price">${escapeHtml(L.gumPrice)}</label>
+              <input type="number" id="inp-gum-price" min="0" max="50000" step="1" value="${g.price}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-gum-sales">${escapeHtml(L.gumSales)}</label>
+              <input type="number" id="inp-gum-sales" min="0" max="1000000" step="10" value="${g.sales}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-gum-chan">${escapeHtml(L.gumChannel)}</label>
+              <select id="inp-gum-chan">
+                <option value="direct" ${g.channel === "direct" ? "selected" : ""}>${escapeHtml(L.gumDirect)}</option>
+                <option value="directHigh" ${g.channel === "directHigh" ? "selected" : ""}>${escapeHtml(L.gumDirectHigh)}</option>
+                <option value="discover" ${g.channel === "discover" ? "selected" : ""}>${escapeHtml(L.gumDiscover)}</option>
+                <option value="own" ${g.channel === "own" ? "selected" : ""}>${escapeHtml(L.gumOwn)}</option>
+              </select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label class="checkbox-row"><input type="checkbox" id="inp-gum-card" ${g.cardFee ? "checked" : ""}> ${escapeHtml(L.gumCard)}</label>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-gum-ref">${escapeHtml(L.refundRate)}</label>
+                <input type="number" id="inp-gum-ref" min="0" max="50" step="0.5" value="${g.refund}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-gum-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-gum-fx" min="0" max="10" step="0.1" value="${g.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-gum-price", v => { state.gumroad.price = clampNum(v, 0, 50000, 0); });
+        bindInput("inp-gum-sales", v => { state.gumroad.sales = Math.round(clampNum(v, 0, 1000000, 0)); });
+        bindInput("inp-gum-chan", v => { state.gumroad.channel = v; }, "change");
+        if (adv) {
+          bindCheck("inp-gum-card", c => { state.gumroad.cardFee = c; });
+          bindInput("inp-gum-ref", v => { state.gumroad.refund = clampNum(v, 0, 50, 0); });
+          bindInput("inp-gum-fx", v => { state.gumroad.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "whop") {
+        const w = state.whop;
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="inp-whop-price">${escapeHtml(L.whopPrice)}</label>
+              <input type="number" id="inp-whop-price" min="0" max="50000" step="1" value="${w.price}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-whop-sales">${escapeHtml(L.whopSales)}</label>
+              <input type="number" id="inp-whop-sales" min="0" max="1000000" step="10" value="${w.sales}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-whop-plan">${escapeHtml(L.whopPlan)}</label>
+              <select id="inp-whop-plan">
+                <option value="zero" ${w.plan === "zero" ? "selected" : ""}>${escapeHtml(L.whopZero)}</option>
+                <option value="market" ${w.plan === "market" ? "selected" : ""}>${escapeHtml(L.whopMarket)}</option>
+              </select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label class="checkbox-row"><input type="checkbox" id="inp-whop-intl" ${w.intl ? "checked" : ""}> ${escapeHtml(L.whopIntl)}</label>
+              </div>
+              <div class="form-field full">
+                <label class="checkbox-row"><input type="checkbox" id="inp-whop-tax" ${w.taxAddon ? "checked" : ""}> ${escapeHtml(L.whopTaxAddon)}</label>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-whop-aff">${escapeHtml(L.whopAff)}</label>
+                <input type="number" id="inp-whop-aff" min="0" max="80" step="1" value="${w.aff}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-whop-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-whop-fx" min="0" max="10" step="0.1" value="${w.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-whop-price", v => { state.whop.price = clampNum(v, 0, 50000, 0); });
+        bindInput("inp-whop-sales", v => { state.whop.sales = Math.round(clampNum(v, 0, 1000000, 0)); });
+        bindInput("inp-whop-plan", v => { state.whop.plan = v; }, "change");
+        if (adv) {
+          bindCheck("inp-whop-intl", c => { state.whop.intl = c; });
+          bindCheck("inp-whop-tax", c => { state.whop.taxAddon = c; });
+          bindInput("inp-whop-aff", v => { state.whop.aff = clampNum(v, 0, 80, 0); });
+          bindInput("inp-whop-fx", v => { state.whop.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "patreon") {
+        const p = state.patreon;
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="inp-pat-price">${escapeHtml(L.patPrice)}</label>
+              <input type="number" id="inp-pat-price" min="1" max="5000" step="1" value="${p.price}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-pat-mem">${escapeHtml(L.patMembers)}</label>
+              <input type="number" id="inp-pat-mem" min="0" max="500000" step="10" value="${p.members}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-pat-plan">${escapeHtml(L.patPlan)}</label>
+              <select id="inp-pat-plan">
+                <option value="standard" ${p.plan === "standard" ? "selected" : ""}>${escapeHtml(L.patStd)}</option>
+                <option value="legacyPro" ${p.plan === "legacyPro" ? "selected" : ""}>${escapeHtml(L.patLegPro)}</option>
+                <option value="proMerch" ${p.plan === "proMerch" ? "selected" : ""}>${escapeHtml(L.patMerch)}</option>
+                <option value="founders" ${p.plan === "founders" ? "selected" : ""}>${escapeHtml(L.patFounders)}</option>
+              </select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label class="checkbox-row"><input type="checkbox" id="inp-pat-ios" ${p.ios ? "checked" : ""}> ${escapeHtml(L.patIos)}</label>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-pat-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-pat-fx" min="0" max="10" step="0.1" value="${p.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-pat-price", v => { state.patreon.price = clampNum(v, 0, 5000, 10); });
+        bindInput("inp-pat-mem", v => { state.patreon.members = Math.round(clampNum(v, 0, 500000, 0)); });
+        bindInput("inp-pat-plan", v => { state.patreon.plan = v; }, "change");
+        if (adv) {
+          bindCheck("inp-pat-ios", c => { state.patreon.ios = c; });
+          bindInput("inp-pat-fx", v => { state.patreon.fx = clampNum(v, 0, 10, 0); });
+        }
+      }
+    }
+
+    function bindInput(id, setter, evt = "input") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(evt, () => {
+        setter(el.value);
+        renderResults();
+      });
+    }
+
+    function bindCheck(id, setter) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", () => {
+        setter(Boolean(el.checked));
+        renderResults();
+      });
+    }
+
+    function computeCurrent() {
+      if (state.platform === "steam") return calcSteam();
+      if (state.platform === "etsy") return calcEtsy();
+      if (state.platform === "roblox") return calcRoblox();
+      if (state.platform === "gumroad") return calcGumroad();
+      if (state.platform === "whop") return calcWhop();
+      return calcPatreon();
+    }
+
+    function renderResults() {
+      const L = t();
+      const res = computeCurrent();
+      const gross = Math.max(0, res.gross);
+      const keepRatio = gross > 0 ? res.net / gross : 0;
+      const totalDeduct = Math.max(0, gross - res.net);
+
+      document.getElementById("kpi-net-val").textContent = fmtUsd(res.net);
+      document.getElementById("kpi-net-sub").textContent = res.perUnitText;
+      document.getElementById("kpi-keep-val").textContent = fmtPct(keepRatio);
+      document.getElementById("kpi-keep-sub").textContent = L.ofGross;
+      document.getElementById("kpi-deduct-val").textContent = fmtUsd(totalDeduct);
+      document.getElementById("kpi-deduct-sub").textContent = fmtPct(gross > 0 ? totalDeduct / gross : 0);
+
+      // Mobile sticky bar
+      document.getElementById("mob-net").textContent = fmtUsd(res.net);
+      document.getElementById("mob-sub").textContent = `${L.kpiKeep}: ${fmtPct(keepRatio)} · ${L.kpiDeduct}: ${fmtUsd(totalDeduct)}`;
+
+      // 4-color proportion bar
+      const posNet = Math.max(0, res.net);
+      const posCost = Math.max(0, res.costs);
+      const posFee = Math.max(0, res.fees);
+      const posTax = Math.max(0, res.taxes);
+      const totalBar = posNet + posCost + posFee + posTax || 1;
+      const wNet = (posNet / totalBar) * 100;
+      const wCost = (posCost / totalBar) * 100;
+      const wFee = (posFee / totalBar) * 100;
+      const wTax = (posTax / totalBar) * 100;
+
+      document.getElementById("seg-net").style.width = wNet.toFixed(2) + "%";
+      document.getElementById("seg-cost").style.width = wCost.toFixed(2) + "%";
+      document.getElementById("seg-fee").style.width = wFee.toFixed(2) + "%";
+      document.getElementById("seg-tax").style.width = wTax.toFixed(2) + "%";
+
+      const legItems = [
+        { cls: "seg-net", label: L.legNet, val: fmtUsd(res.net) },
+        ...(posCost > 0 ? [{ cls: "seg-cost", label: L.legCost, val: fmtUsd(posCost) }] : []),
+        { cls: "seg-fee", label: L.legFee, val: fmtUsd(posFee) },
+        { cls: "seg-tax", label: L.legTax, val: fmtUsd(posTax) },
+      ];
+      document.getElementById("prop-legend").innerHTML = legItems.map(it =>
+        `<span class="legend-item"><span class="legend-dot ${it.cls}"></span>${escapeHtml(it.label)}: <strong class="num">${escapeHtml(it.val)}</strong></span>`
+      ).join("");
+
+      // Waterfall rows
+      document.getElementById("waterfall-body").innerHTML = res.rows.map(r => {
+        const amtCls = r.cls === "wf-final" ? "wf-pos" : (r.cls === "wf-fee" ? "wf-fee" : (r.amt < 0 ? "wf-neg" : ""));
+        return `
+          <tr class="${r.cls === "wf-sub" || r.cls === "wf-final" ? r.cls : ""}">
+            <td>${escapeHtml(r.label)}${r.note ? `<span class="wf-note">${escapeHtml(r.note)}</span>` : ""}</td>
+            <td class="wf-amt num ${amtCls}">${escapeHtml(fmtUsd(r.amt))}</td>
+            <td class="wf-pct num">${escapeHtml(fmtPct(r.pct))}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // Callouts
+      document.getElementById("result-callouts").innerHTML = (res.callouts || []).map(c =>
+        `<div class="alert alert-${c.type}">${escapeHtml(c.text)}</div>`
+      ).join("");
+    }
+
+    function renderStaticContent() {
+      const L = t();
+      document.documentElement.lang = state.lang;
+      document.getElementById("lang-select").value = state.lang;
+      document.getElementById("hero-title").textContent = L.heroTitle;
+      document.getElementById("hero-subtitle").textContent = L.heroSubtitle;
+      document.getElementById("verified-label").textContent = L.verifiedLabel;
+      document.getElementById("share-btn").textContent = L.shareBtn;
+      document.getElementById("mob-share-btn").textContent = L.shareBtn;
+      document.getElementById("mob-jump-btn").textContent = L.mobDetails;
+      document.getElementById("report-rate-btn").textContent = L.reportRate;
+      document.getElementById("mode-simple-btn").textContent = L.simpleMode;
+      document.getElementById("mode-advanced-btn").textContent = L.advancedMode;
+      document.getElementById("mode-simple-btn").classList.toggle("active", state.mode === "simple");
+      document.getElementById("mode-advanced-btn").classList.toggle("active", state.mode === "advanced");
+      document.getElementById("toggle-adv-link").textContent = state.mode === "simple" ? L.expandAdv : L.collapseAdv;
+
+      const curPlat = PLATFORMS.find(p => p.id === state.platform) || PLATFORMS[0];
+      document.getElementById("input-card-title").textContent = curPlat.label;
+      document.getElementById("result-card-title").textContent = L.resultTitle;
+      document.getElementById("reset-btn").textContent = L.resetBtn;
+      document.getElementById("kpi-net-label").textContent = L.kpiNet;
+      document.getElementById("kpi-keep-label").textContent = L.kpiKeep;
+      document.getElementById("kpi-deduct-label").textContent = L.kpiDeduct;
+
+      // Steam importer labels & demo pills
+      document.getElementById("steam-import-heading").textContent = L.steamImportHeading;
+      document.getElementById("steam-import-badge").textContent = L.steamImportBadge;
+      document.getElementById("steam-fetch-btn").textContent = L.steamFetchBtn;
+
+      const demoIds = [
+        { id: "2379780", name: "Balatro" },
+        { id: "2358720", name: "Black Myth: Wukong" },
+        { id: "367520", name: "Hollow Knight" },
+        { id: "413150", name: "Stardew Valley" },
+        { id: "730", name: "CS2 (F2P)" },
+      ];
+      const pillsEl = document.getElementById("steam-demo-pills");
+      pillsEl.innerHTML = `<span class="demo-label">${escapeHtml(L.demoLabel)}</span>` + demoIds.map(d =>
+        `<button type="button" class="demo-pill" data-appid="${d.id}">${escapeHtml(d.name)}</button>`
+      ).join("");
+      pillsEl.querySelectorAll(".demo-pill").forEach(b => {
+        b.addEventListener("click", () => {
+          const aid = b.getAttribute("data-appid");
+          document.getElementById("steam-url-input").value = `https://store.steampowered.com/app/${aid}/`;
+          fetchSteamGame(aid, true);
+        });
+      });
+
+      // Dynamic Fee Reference Table
+      document.getElementById("ref-title").textContent = L.refTitle;
+      document.getElementById("ref-subtitle").textContent = L.refSubtitle;
+      document.getElementById("th-plat").textContent = L.thPlat;
+      document.getElementById("th-base").textContent = L.thBase;
+      document.getElementById("th-pay").textContent = L.thPay;
+      document.getElementById("th-extra").textContent = L.thExtra;
+
+      const refRows = [
+        ["Steam", "30% (<$10M) / 25% / 20%", "Included in Valve cut", "Regional pricing, pre-split VAT, refunds, W-8BEN (0–30% on US share), $100 Direct fee"],
+        ["Etsy", "$0.20 listing + 6.5% transaction", "3%+$0.25 (US) to 4%+€0.30 (EU)", "Regulatory fee (0.05%–1.97%), Offsite Ads (12%/15%, $100 cap), 2.5% FX"],
+        ["Roblox DevEx", "$0.0038 / earned Robux", "Wire / Tipalti payout", "30,000 Robux minimum, legacy $0.0035 vs standard $0.0038, team split"],
+        ["Gumroad", "10% + $0.50 Direct / 30% Discover", "2.9% + $0.30 (Direct)", "Discover 30% channel cut, refunds, cross-border FX"],
+        ["Whop", "0% Direct / 3% Marketplace", "2.7% + $0.30", "+1.5% international cards, +0.5% tax add-on, affiliate %"],
+        ["Patreon", "10% Standard (8% Legacy / 5% Founders)", "2.9% + $0.30", "Apple iOS 30% in-app purchase fee if enabled"],
+      ];
+      document.getElementById("ref-table-body").innerHTML = refRows.map(r =>
+        `<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td><td>${escapeHtml(r[3])}</td></tr>`
+      ).join("");
+
+      // Guide
+      document.getElementById("guide-title").textContent = L.guideTitle;
+      document.getElementById("guide-intro").textContent = L.guideIntro;
+      document.getElementById("guide-grid").innerHTML = L.guides.map(g =>
+        `<div class="guide-card"><h3>${escapeHtml(g.t)}</h3><p>${escapeHtml(g.d)}</p></div>`
+      ).join("");
+
+      // FAQ
+      document.getElementById("faq-title").textContent = L.faqTitle;
+      document.getElementById("faq-list").innerHTML = L.faqs.map(f =>
+        `<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`
+      ).join("");
+
+      // Footer
+      document.getElementById("footer-tagline").textContent = L.footerTagline;
+      document.getElementById("foot-about").textContent = L.footAbout;
+      document.getElementById("foot-contact").textContent = L.footContact;
+      document.getElementById("foot-report").textContent = L.footReport;
+      document.getElementById("foot-privacy").textContent = L.footPrivacy;
+      document.getElementById("foot-terms").textContent = L.footTerms;
+      document.getElementById("footer-disclaimer").textContent = L.footerDisclaimer;
+    }
+
+    function renderAll() {
+      renderPlatformTabs();
+      renderStaticContent();
+      renderSteamGameCard();
+      renderInputs();
+      renderResults();
+    }
+
+    // =========================================================================
+    // 9. SHAREABLE URL ENCODE / DECODE (WHITELISTED)
+    // =========================================================================
+    function buildShareUrl() {
+      const u = new URL(window.location.href.split("?")[0]);
+      u.searchParams.set("p", state.platform);
+      u.searchParams.set("l", state.lang);
+      u.searchParams.set("m", state.mode);
+      const sub = state[state.platform];
+      if (state.platform === "steam") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("un", sub.units);
+        u.searchParams.set("tr", sub.treaty);
+        u.searchParams.set("rd", sub.regDiscount);
+        u.searchParams.set("pd", sub.promoDiscount);
+        u.searchParams.set("vt", sub.vat);
+        u.searchParams.set("rf", sub.refund);
+        u.searchParams.set("fx", sub.fx);
+      } else if (state.platform === "etsy") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("sh", sub.shipBuyer);
+        u.searchParams.set("co", sub.cost);
+        u.searchParams.set("lb", sub.shipLabel);
+        u.searchParams.set("ct", sub.country);
+        u.searchParams.set("qt", sub.qty);
+        u.searchParams.set("of", sub.offsite);
+      } else if (state.platform === "roblox") {
+        u.searchParams.set("rb", sub.robux);
+        u.searchParams.set("ti", sub.tier);
+        u.searchParams.set("sp", sub.teamSplit);
+      } else if (state.platform === "gumroad") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("sa", sub.sales);
+        u.searchParams.set("ch", sub.channel);
+      } else if (state.platform === "whop") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("sa", sub.sales);
+        u.searchParams.set("pl", sub.plan);
+      } else if (state.platform === "patreon") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("mb", sub.members);
+        u.searchParams.set("pl", sub.plan);
+        u.searchParams.set("io", sub.ios ? "1" : "0");
+      }
+      return u.toString();
+    }
+
+    function hydrateFromUrl() {
+      const q = new URLSearchParams(window.location.search);
+      const p = q.get("p");
+      if (p && PLATFORMS.some(x => x.id === p)) state.platform = p;
+      const l = q.get("l");
+      if (l && I18N[l]) state.lang = l;
+      const m = q.get("m");
+      if (m === "simple" || m === "advanced") state.mode = m;
+
+      if (state.platform === "steam") {
+        if (q.has("pr")) state.steam.price = clampNum(q.get("pr"), 0, 1000, state.steam.price);
+        if (q.has("un")) state.steam.units = Math.round(clampNum(q.get("un"), 0, 50000000, state.steam.units));
+        if (q.has("tr") && PLATFORM_CONFIG.steam.treaties.some(x => x.id === q.get("tr"))) state.steam.treaty = q.get("tr");
+        if (q.has("rd")) state.steam.regDiscount = clampNum(q.get("rd"), 0, 70, state.steam.regDiscount);
+        if (q.has("pd")) state.steam.promoDiscount = clampNum(q.get("pd"), 0, 75, state.steam.promoDiscount);
+        if (q.has("vt")) state.steam.vat = clampNum(q.get("vt"), 0, 30, state.steam.vat);
+        if (q.has("rf")) state.steam.refund = clampNum(q.get("rf"), 0, 50, state.steam.refund);
+        if (q.has("fx")) state.steam.fx = clampNum(q.get("fx"), 0, 10, state.steam.fx);
+      } else if (state.platform === "etsy") {
+        if (q.has("pr")) state.etsy.price = clampNum(q.get("pr"), 0, 50000, state.etsy.price);
+        if (q.has("sh")) state.etsy.shipBuyer = clampNum(q.get("sh"), 0, 5000, state.etsy.shipBuyer);
+        if (q.has("co")) state.etsy.cost = clampNum(q.get("co"), 0, 50000, state.etsy.cost);
+        if (q.has("lb")) state.etsy.shipLabel = clampNum(q.get("lb"), 0, 5000, state.etsy.shipLabel);
+        if (q.has("ct") && PLATFORM_CONFIG.etsy.countries.some(x => x.code === q.get("ct"))) state.etsy.country = q.get("ct");
+        if (q.has("qt")) state.etsy.qty = Math.round(clampNum(q.get("qt"), 1, 100000, 1));
+        if (q.has("of") && ["none", "15", "12"].includes(q.get("of"))) state.etsy.offsite = q.get("of");
+      } else if (state.platform === "roblox") {
+        if (q.has("rb")) state.roblox.robux = Math.round(clampNum(q.get("rb"), 0, 500000000, state.roblox.robux));
+        if (q.has("ti") && ["std", "leg", "high"].includes(q.get("ti"))) state.roblox.tier = q.get("ti");
+        if (q.has("sp")) state.roblox.teamSplit = clampNum(q.get("sp"), 1, 100, 100);
+      } else if (state.platform === "gumroad") {
+        if (q.has("pr")) state.gumroad.price = clampNum(q.get("pr"), 0, 50000, state.gumroad.price);
+        if (q.has("sa")) state.gumroad.sales = Math.round(clampNum(q.get("sa"), 0, 1000000, state.gumroad.sales));
+        if (q.has("ch") && ["direct", "directHigh", "discover", "own"].includes(q.get("ch"))) state.gumroad.channel = q.get("ch");
+      } else if (state.platform === "whop") {
+        if (q.has("pr")) state.whop.price = clampNum(q.get("pr"), 0, 50000, state.whop.price);
+        if (q.has("sa")) state.whop.sales = Math.round(clampNum(q.get("sa"), 0, 1000000, state.whop.sales));
+        if (q.has("pl") && ["zero", "market"].includes(q.get("pl"))) state.whop.plan = q.get("pl");
+      } else if (state.platform === "patreon") {
+        if (q.has("pr")) state.patreon.price = clampNum(q.get("pr"), 1, 5000, state.patreon.price);
+        if (q.has("mb")) state.patreon.members = Math.round(clampNum(q.get("mb"), 0, 500000, state.patreon.members));
+        if (q.has("pl") && PLATFORM_CONFIG.patreon.plans[q.get("pl")]) state.patreon.plan = q.get("pl");
+        if (q.has("io")) state.patreon.ios = q.get("io") === "1";
+      }
+    }
+
+    function copyShareLink() {
+      const url = buildShareUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast(t().shareCopied)).catch(() => {
+          window.prompt("Copy URL:", url);
+        });
+      } else {
+        window.prompt("Copy URL:", url);
+      }
+    }
+
+    // =========================================================================
+    // 10. GLOBAL EVENT BINDINGS & INIT
+    // =========================================================================
+    document.getElementById("lang-select").addEventListener("change", function () {
+      if (I18N[this.value]) {
+        state.lang = this.value;
+        try { localStorage.setItem("nt_lang", this.value); } catch {}
+        renderAll();
+      }
+    });
+
+    document.getElementById("mode-simple-btn").addEventListener("click", () => {
+      state.mode = "simple";
+      renderAll();
+    });
+    document.getElementById("mode-advanced-btn").addEventListener("click", () => {
+      state.mode = "advanced";
+      renderAll();
+    });
+    document.getElementById("toggle-adv-link").addEventListener("click", () => {
+      state.mode = state.mode === "simple" ? "advanced" : "simple";
+      renderAll();
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      const fresh = getDefaultState();
+      state[state.platform] = fresh[state.platform];
+      document.getElementById("steam-url-input").value = "";
+      document.getElementById("steam-fetch-msg").innerHTML = "";
+      renderAll();
+    });
+
+    document.getElementById("share-btn").addEventListener("click", copyShareLink);
+    document.getElementById("mob-share-btn").addEventListener("click", copyShareLink);
+    document.getElementById("mob-jump-btn").addEventListener("click", () => {
+      const el = document.getElementById("results-anchor");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("steam-fetch-btn").addEventListener("click", () => {
+      fetchSteamGame(document.getElementById("steam-url-input").value, false);
+    });
+    document.getElementById("steam-url-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        fetchSteamGame(e.target.value, false);
+      }
+    });
+
+    hydrateFromUrl();
+    renderAll();
+  })();
+  </script>
+</body>
+</html>

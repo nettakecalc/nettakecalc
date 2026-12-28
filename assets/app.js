@@ -2447,6 +2447,95 @@
         `<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`
       ).join("");
 
+      // Dedicated Platform Calculators Directory (Localized across all 6 languages)
+      const dirEl = document.querySelector(".calc-directory");
+      if (dirEl) {
+        const dirI18n = {
+          en: {
+            heading: "Dedicated Platform & Regional Calculators (2027)",
+            items: {
+              "/steam-revenue-calculator": ["Steam Revenue Calculator", "URL estimator, Boxleiter, VAT & W-8BEN"],
+              "/etsy-fee-calculator": ["Etsy Fee Calculator (2027)", "Listing, 6.5% cut, Offsite Ads & FX"],
+              "/etsy-fee-calculator-uk": ["Etsy Fee Calculator UK", "0.48% UK regulatory fee & 20% VAT"],
+              "/roblox-devex-calculator": ["Roblox DevEx Calculator", "$0.0038 vs $0.0035 rate & team split"],
+              "/gumroad-fee-calculator": ["Gumroad Fee Calculator", "10% Direct vs 30% Discover cut"],
+              "/whop-fee-calculator": ["Whop Fee Calculator", "0% Direct vs 3% Marketplace fees"],
+              "/patreon-fee-calculator": ["Patreon Fee Calculator", "10% Standard & 30% Apple iOS fee"],
+            },
+          },
+          zh: {
+            heading: "各平台与地区专属计算器入口（2027）",
+            items: {
+              "/steam-revenue-calculator": ["Steam 收入与净利计算器", "链接估算、Boxleiter 乘数、VAT 与 W-8BEN"],
+              "/etsy-fee-calculator": ["Etsy 费率与利润计算器", "刊登费、6.5% 抽成、站外广告与汇损"],
+              "/etsy-fee-calculator-uk": ["Etsy 英国卖家专用计算器", "0.48% 英国监管费、4% 支付费与 20% VAT"],
+              "/roblox-devex-calculator": ["Roblox DevEx 提现计算器", "$0.0038 与 $0.0035 汇率对比及团队分成"],
+              "/gumroad-fee-calculator": ["Gumroad 抽成计算器", "直销 10% 与发现页 30% 对比"],
+              "/whop-fee-calculator": ["Whop 费率计算器", "直销 0% 与市场 3% 费用拆解"],
+              "/patreon-fee-calculator": ["Patreon 创作者分成计算器", "标准 10% 与苹果 iOS 30% 抽成模拟"],
+            },
+          },
+          ja: {
+            heading: "プラットフォーム・地域別専用計算ツール（2027）",
+            items: {
+              "/steam-revenue-calculator": ["Steam 収益・手取り計算ツール", "URL推定・Boxleiter・VAT・W-8BEN対応"],
+              "/etsy-fee-calculator": ["Etsy 手数料・利益計算ツール", "出品料・6.5%手数料・オフサイト広告・為替"],
+              "/etsy-fee-calculator-uk": ["Etsy 英国セラー専用計算ツール", "0.48%規制費・4%決済手数料・20% VAT"],
+              "/roblox-devex-calculator": ["Roblox DevEx 換金計算ツール", "$0.0038 vs $0.0035比較・チーム分配"],
+              "/gumroad-fee-calculator": ["Gumroad 手数料計算ツール", "直販10% vs Discover 30%比較"],
+              "/whop-fee-calculator": ["Whop 手数料計算ツール", "直販0% vs マーケット3%比較"],
+              "/patreon-fee-calculator": ["Patreon 手数料計算ツール", "標準10%・Apple iOS 30%手数料対応"],
+            },
+          },
+          de: {
+            heading: "Plattform- & Länder-Rechner im Überblick (2027)",
+            items: {
+              "/steam-revenue-calculator": ["Steam-Umsatz- & Netto-Rechner", "URL-Schätzer, Boxleiter, MwSt. & W-8BEN"],
+              "/etsy-fee-calculator": ["Etsy-Gebührenrechner (2027)", "Einstellgebühr, 6,5 %, Offsite Ads & FX"],
+              "/etsy-fee-calculator-uk": ["Etsy-Gebührenrechner UK", "0,48 % UK-Regulierungsgebühr & 20 % MwSt."],
+              "/roblox-devex-calculator": ["Roblox DevEx Rechner", "0,0038 $ vs. 0,0035 $ Kurs & Team-Split"],
+              "/gumroad-fee-calculator": ["Gumroad-Gebührenrechner", "10 % Direkt vs. 30 % Discover"],
+              "/whop-fee-calculator": ["Whop-Gebührenrechner", "0 % Direkt vs. 3 % Marktplatz"],
+              "/patreon-fee-calculator": ["Patreon-Gebührenrechner", "10 % Standard & 30 % Apple iOS"],
+            },
+          },
+          es: {
+            heading: "Calculadoras por Plataforma y Región (2027)",
+            items: {
+              "/steam-revenue-calculator": ["Calculadora de Ingresos Steam", "URL, Boxleiter, IVA y retención W-8BEN"],
+              "/etsy-fee-calculator": ["Calculadora de Comisiones Etsy", "Publicación, 6.5 %, Offsite Ads y FX"],
+              "/etsy-fee-calculator-uk": ["Calculadora Etsy Reino Unido", "0.48 % tarifa regulatoria UK y 20 % IVA"],
+              "/roblox-devex-calculator": ["Calculadora Roblox DevEx", "Tasa $0.0038 vs $0.0035 y reparto"],
+              "/gumroad-fee-calculator": ["Calculadora de Comisiones Gumroad", "10 % Directo vs 30 % Discover"],
+              "/whop-fee-calculator": ["Calculadora de Comisiones Whop", "0 % Directo vs 3 % Marketplace"],
+              "/patreon-fee-calculator": ["Calculadora de Comisiones Patreon", "10 % Estándar y 30 % Apple iOS"],
+            },
+          },
+          fr: {
+            heading: "Calculateurs par Plateforme et Région (2027)",
+            items: {
+              "/steam-revenue-calculator": ["Calculateur de Revenus Steam", "Lien URL, Boxleiter, TVA et W-8BEN"],
+              "/etsy-fee-calculator": ["Calculateur de Frais Etsy (2027)", "Mise en ligne, 6,5 %, Offsite Ads et FX"],
+              "/etsy-fee-calculator-uk": ["Calculateur de Frais Etsy UK", "0,48 % frais réglementaires UK et 20 % TVA"],
+              "/roblox-devex-calculator": ["Calculateur Roblox DevEx", "Taux 0,0038 $ vs 0,0035 $ et partage"],
+              "/gumroad-fee-calculator": ["Calculateur de Frais Gumroad", "10 % Direct vs 30 % Discover"],
+              "/whop-fee-calculator": ["Calculateur de Frais Whop", "0 % Direct vs 3 % Marketplace"],
+              "/patreon-fee-calculator": ["Calculateur de Frais Patreon", "10 % Standard et 30 % Apple iOS"],
+            },
+          },
+        };
+        const dPack = dirI18n[state.lang] || dirI18n.en;
+        const h2 = dirEl.querySelector("h2");
+        if (h2) h2.textContent = dPack.heading;
+        dirEl.querySelectorAll(".calc-dir-link").forEach(a => {
+          const href = a.getAttribute("href");
+          const pair = dPack.items[href];
+          if (pair) {
+            a.innerHTML = `${escapeHtml(pair[0])}<span class="calc-dir-sub">${escapeHtml(pair[1])}</span>`;
+          }
+        });
+      }
+
       // Footer
       document.getElementById("footer-tagline").textContent = L.footerTagline;
       document.getElementById("foot-about").textContent = L.footAbout;

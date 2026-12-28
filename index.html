@@ -979,7 +979,7 @@
           <circle cx="45.5" cy="15.5" r="3.5" fill="#34D399"/>
         </svg>
         <span>NetTake</span>
-        <span class="brand-badge">2027 Rates</span>
+        <span class="brand-badge" id="brand-badge">2027 Rates</span>
       </a>
       <div class="header-actions">
         <select id="lang-select" class="lang-select" aria-label="Language">
@@ -2810,7 +2810,15 @@
         } else if (DEMO_STEAM_GAMES[appid] && (res.status === 0 || res.status >= 500 || res.status === 404)) {
           applySteamGame(DEMO_STEAM_GAMES[appid]);
         } else if (res.status === 429) {
-          msgEl.innerHTML = `<div class="alert alert-amber">Too many requests right now. Please wait 10 seconds and try again.</div>`;
+          const rateLimitMsgs = {
+            en: "Too many requests right now. Please wait 10 seconds and try again.",
+            zh: "请求过于频繁，请等待 10 秒后再试。",
+            ja: "リクエストが多すぎます。10秒ほど待ってから再試行してください。",
+            de: "Zu viele Anfragen. Bitte warten Sie 10 Sekunden und versuchen Sie es erneut.",
+            es: "Demasiadas solicitudes. Espera 10 segundos e inténtalo de nuevo.",
+            fr: "Trop de requêtes. Veuillez patienter 10 secondes avant de réessayer.",
+          };
+          msgEl.innerHTML = `<div class="alert alert-amber">${escapeHtml(rateLimitMsgs[state.lang] || rateLimitMsgs.en)}</div>`;
         } else {
           msgEl.innerHTML = `<div class="alert alert-amber">${escapeHtml((data && data.error) || L.steamErrNotFound)}</div>`;
         }
@@ -3499,7 +3507,19 @@
         });
       });
 
-      // Dynamic Fee Reference Table
+      // Brand badge
+      const brandBadges = {
+        en: "2027 Rates",
+        zh: "2027 费率",
+        ja: "2027年料率",
+        de: "2027 Tarife",
+        es: "Tarifas 2027",
+        fr: "Tarifs 2027",
+      };
+      const badgeEl = document.getElementById("brand-badge");
+      if (badgeEl) badgeEl.textContent = brandBadges[state.lang] || brandBadges.en;
+
+      // Dynamic Fee Reference Table (Localized across all 6 languages)
       document.getElementById("ref-title").textContent = L.refTitle;
       document.getElementById("ref-subtitle").textContent = L.refSubtitle;
       document.getElementById("th-plat").textContent = L.thPlat;
@@ -3507,14 +3527,57 @@
       document.getElementById("th-pay").textContent = L.thPay;
       document.getElementById("th-extra").textContent = L.thExtra;
 
-      const refRows = [
-        ["Steam", "30% (<$10M) / 25% / 20%", "Included in Valve cut", "Regional pricing, pre-split VAT, refunds, W-8BEN (0–30% on US share), $100 Direct fee"],
-        ["Etsy", "$0.20 listing + 6.5% transaction", "3%+$0.25 (US) to 4%+€0.30 (EU)", "Regulatory fee (0.05%–1.97%), Offsite Ads (12%/15%, $100 cap), 2.5% FX"],
-        ["Roblox DevEx", "$0.0038 / earned Robux", "Wire / Tipalti payout", "30,000 Robux minimum, legacy $0.0035 vs standard $0.0038, team split"],
-        ["Gumroad", "10% + $0.50 Direct / 30% Discover", "2.9% + $0.30 (Direct)", "Discover 30% channel cut, refunds, cross-border FX"],
-        ["Whop", "0% Direct / 3% Marketplace", "2.7% + $0.30", "+1.5% international cards, +0.5% tax add-on, affiliate %"],
-        ["Patreon", "10% Standard (8% Legacy / 5% Founders)", "2.9% + $0.30", "Apple iOS 30% in-app purchase fee if enabled"],
-      ];
+      const refRowsByLang = {
+        en: [
+          ["Steam", "30% (<$10M) / 25% / 20%", "Included in Valve cut", "Regional pricing, pre-split VAT, refunds, W-8BEN (0–30% on US share), $100 Direct fee"],
+          ["Etsy", "$0.20 listing + 6.5% transaction", "3%+$0.25 (US) to 4%+€0.30 (EU)", "Regulatory fee (0.05%–1.97%), Offsite Ads (12%/15%, $100 cap), 2.5% FX"],
+          ["Roblox DevEx", "$0.0038 / earned Robux", "Wire / Tipalti payout", "30,000 Robux minimum, legacy $0.0035 vs standard $0.0038, team split"],
+          ["Gumroad", "10% + $0.50 Direct / 30% Discover", "2.9% + $0.30 (Direct)", "Discover 30% channel cut, refunds, cross-border FX"],
+          ["Whop", "0% Direct / 3% Marketplace", "2.7% + $0.30", "+1.5% international cards, +0.5% tax add-on, affiliate %"],
+          ["Patreon", "10% Standard (8% Legacy / 5% Founders)", "2.9% + $0.30", "Apple iOS 30% in-app purchase fee if enabled"],
+        ],
+        zh: [
+          ["Steam", "30%（<$10M）/ 25% / 20%", "已包含在 Valve 分成内", "低价区定价差、税前含税 VAT、退款、W-8BEN 预提税（美国区 0–30%）、$100 上架押金"],
+          ["Etsy", "$0.20 刊登费 + 6.5% 交易费", "3%+$0.25（美区）至 4%+€0.30（欧区）", "各国监管运营费（0.05%–1.97%）、站外广告（12%/15%，$100 封顶）、2.5% 汇损"],
+          ["Roblox DevEx", "$0.0038 / 已赚取 Robux", "电汇 / Tipalti 提现", "最低 30,000 Robux 起提、旧版 $0.0035 与标准 $0.0038 对比、团队分成"],
+          ["Gumroad", "直销 10% + $0.50 / 发现页 30%", "2.9% + $0.30（直销）", "Discover 发现页 30% 渠道分成、退款、跨境汇损"],
+          ["Whop", "直销 0% / 市场 3%", "2.7% + $0.30", "+1.5% 国际卡附加费、+0.5% 税务处理附加项、分销佣金比例"],
+          ["Patreon", "标准 10%（旧版 8% / 创始 5%）", "2.9% + $0.30", "开启 iOS 应用内购时额外扣除苹果 30% 抽成"],
+        ],
+        ja: [
+          ["Steam", "30%（$10M未満）/ 25% / 20%", "Valve 手数料に含む", "地域別価格差、控除前 VAT、返金、W-8BEN 源泉徴収（米国分 0–30%）、$100 登録料"],
+          ["Etsy", "$0.20 出品料 + 6.5% 取引手数料", "3%+$0.25（米国）〜 4%+€0.30（欧州）", "規制運営費（0.05%–1.97%）、オフサイト広告（12%/15%、上限$100）、為替 2.5%"],
+          ["Roblox DevEx", "$0.0038 / 獲得 Robux", "銀行送金 / Tipalti", "最低 30,000 Robux、旧 $0.0035 と標準 $0.0038 の比較、チーム分配"],
+          ["Gumroad", "直販 10%+$0.50 / Discover 30%", "2.9% + $0.30（直販）", "Discover 30% 手数料、返金、海外為替コスト"],
+          ["Whop", "直販 0% / マーケット 3%", "2.7% + $0.30", "国際カード +1.5%、税務アドオン +0.5%、アフィリエイト報酬率"],
+          ["Patreon", "標準 10%（旧 8% / 創設 5%）", "2.9% + $0.30", "iOS アプリ内課金を有効にした場合の Apple 30% 手数料"],
+        ],
+        de: [
+          ["Steam", "30% (<10 Mio. $) / 25% / 20%", "Im Valve-Anteil enthalten", "Regionalpreise, enthaltene MwSt., Rückerstattungen, W-8BEN (0–30% US-Anteil), 100 $ Gebühr"],
+          ["Etsy", "0,20 $ Einstellung + 6,5% Transaktion", "3%+0,25 $ (US) bis 4%+0,30 € (EU)", "Regulierungsgebühr (0,05%–1,97%), Offsite Ads (12%/15%, max. 100 $), 2,5% FX"],
+          ["Roblox DevEx", "0,0038 $ / verdienter Robux", "Überweisung / Tipalti", "Mindestens 30.000 Robux, Alt 0,0035 $ vs. Standard 0,0038 $, Team-Aufteilung"],
+          ["Gumroad", "10% + 0,50 $ Direkt / 30% Discover", "2,9% + 0,30 $ (Direkt)", "30% Discover-Gebühr, Rückerstattungen, Fremdwährungsgebühren"],
+          ["Whop", "0% Direkt / 3% Marktplatz", "2,7% + 0,30 $", "+1,5% internationale Karten, +0,5% Steuer-Add-on, Affiliate-%"],
+          ["Patreon", "10% Standard (8% Alt / 5% Gründer)", "2,9% + 0,30 $", "30% Apple iOS In-App-Gebühr falls aktiviert"],
+        ],
+        es: [
+          ["Steam", "30% (<$10M) / 25% / 20%", "Incluido en el corte de Valve", "Precios regionales, IVA incluido, reembolsos, W-8BEN (0–30% parte EE.UU.), tarifa $100"],
+          ["Etsy", "$0.20 publicación + 6.5% transacción", "3%+$0.25 (EE.UU.) a 4%+€0.30 (UE)", "Tarifa regulatoria (0.05%–1.97%), Offsite Ads (12%/15%, tope $100), 2.5% FX"],
+          ["Roblox DevEx", "$0.0038 / Robux ganado", "Transferencia / Tipalti", "Mínimo 30,000 Robux, anterior $0.0035 vs estándar $0.0038, reparto de equipo"],
+          ["Gumroad", "10% + $0.50 Directo / 30% Discover", "2.9% + $0.30 (Directo)", "30% comisión Discover, reembolsos, cambio de divisas"],
+          ["Whop", "0% Directo / 3% Marketplace", "2.7% + $0.30", "+1.5% tarjetas internacionales, +0.5% impuestos, % de afiliados"],
+          ["Patreon", "10% Estándar (8% Legado / 5% Fundadores)", "2.9% + $0.30", "30% comisión Apple iOS si las compras in-app están activas"],
+        ],
+        fr: [
+          ["Steam", "30% (<10 M$) / 25% / 20%", "Inclus dans la part Valve", "Prix régionaux, TVA incluse, remboursements, W-8BEN (0–30% part US), frais 100 $"],
+          ["Etsy", "0,20 $ mise en ligne + 6,5% transaction", "3%+0,25 $ (US) à 4%+0,30 € (UE)", "Frais réglementaires (0,05%–1,97%), Offsite Ads (12%/15%, plafond 100 $), 2,5% FX"],
+          ["Roblox DevEx", "0,0038 $ / Robux gagné", "Virement / Tipalti", "Seuil de 30 000 Robux, ancien 0,0035 $ vs standard 0,0038 $, partage d'équipe"],
+          ["Gumroad", "10% + 0,50 $ Direct / 30% Discover", "2,9% + 0,30 $ (Direct)", "Commission Discover 30%, remboursements, frais de change"],
+          ["Whop", "0% Direct / 3% Marketplace", "2,7% + 0,30 $", "+1,5% cartes internationales, +0,5% option fiscale, % affiliation"],
+          ["Patreon", "10% Standard (8% Ancien / 5% Fondateurs)", "2,9% + 0,30 $", "Commission Apple iOS 30% si les achats intégrés sont activés"],
+        ],
+      };
+      const refRows = refRowsByLang[state.lang] || refRowsByLang.en;
       document.getElementById("ref-table-body").innerHTML = refRows.map(r =>
         `<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td><td>${escapeHtml(r[3])}</td></tr>`
       ).join("");

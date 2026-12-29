@@ -1142,9 +1142,10 @@
           offsite: "none",
           conv: false,
           vatOnFees: initVatOnFees,
-          buyerTax: 7,
+          buyerTax: 0,
           ads: 0,
           targetProfit: 25,
+          calcMode: "profit",
         },
         roblox: {
           robux: 100000,
@@ -1302,7 +1303,7 @@
       const promoDiscAmt = afterReg * (s.promoDiscount / 100);
       const customerPaid = afterReg - promoDiscAmt;
 
-      const vatAmt = customerPaid * (s.vat / 100);
+      const vatAmt = s.vat > 0 ? customerPaid * (s.vat / (100 + s.vat)) : 0;
       const afterVat = customerPaid - vatAmt;
       const refundAmt = afterVat * (s.refund / 100);
       const afterRefund = afterVat - refundAmt;
@@ -1426,7 +1427,7 @@
       rows.push({ label: L.wfNet, amt: net, pct: rev ? net / rev : 0, cls: "wf-final" });
 
       const callouts = [{ type: "slate", text: L.etsyOrderNote }];
-      if (state.mode === "advanced" && reqPriceText) {
+      if ((state.mode === "advanced" || e.calcMode === "reverse") && reqPriceText) {
         callouts.unshift({ type: "emerald", text: reqPriceText });
       }
 
@@ -1454,7 +1455,7 @@
       const net = Math.max(0, preFx - fxAmt);
 
       const rows = [
-        { label: `DevEx Gross (${r.robux.toLocaleString()} R$ × $${rate})`, amt: gross, pct: 1, cls: "wf-sub" },
+        { label: `${({ en: "DevEx Gross", zh: "DevEx 税前总额", ja: "DevEx 総額", de: "DevEx Brutto", es: "Bruto DevEx", fr: "Brut DevEx" })[state.lang] || "DevEx Gross"} (${r.robux.toLocaleString()} R$ × ${rate})`, amt: gross, pct: 1, cls: "wf-sub" },
       ];
       if (partnerCut > 0) rows.push({ label: `${L.wfTeamCut} (${100 - r.teamSplit}%)`, amt: -partnerCut, pct: gross ? -partnerCut / gross : 0, cls: "wf-fee" });
       if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${r.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
@@ -1921,12 +1922,43 @@
           const locName = (countryNamesI18n[state.lang] && countryNamesI18n[state.lang][c.code]) || c.name;
           return `<option value="${c.code}" ${e.country === c.code ? "selected" : ""}>${escapeHtml(locName)} (${(c.procPct*100).toFixed(1)}% + $${c.procFlat.toFixed(2)}${c.regPct ? `, ${regLbl} ${(c.regPct*100).toFixed(2)}%` : ""})</option>`;
         }).join("");
+        const modeLbls = {
+          en: ["Calculate Fees & Profit", "Target Profit Pricing"],
+          zh: ["计算费用与利润", "按目标利润倒推售价"],
+          ja: ["手数料・利益を計算", "目標利益から価格逆算"],
+          de: ["Gebühren & Gewinn", "Zielgewinn-Preis"],
+          es: ["Calcular Comisiones", "Precio por Beneficio"],
+          fr: ["Calculer Frais & Profit", "Prix par Marge Cible"],
+        };
+        const mL = modeLbls[state.lang] || modeLbls.en;
+        const isRev = e.calcMode === "reverse";
         box.innerHTML = `
+          <div class="submode-tabs" role="tablist">
+            <button type="button" class="submode-btn ${!isRev ? "active" : ""}" id="etsy-mode-profit">${escapeHtml(mL[0])}</button>
+            <button type="button" class="submode-btn ${isRev ? "active" : ""}" id="etsy-mode-reverse">${escapeHtml(mL[1])}</button>
+          </div>
           <div class="form-grid">
+            ${isRev ? `
+            <div class="form-field full">
+              <label class="field-label" for="inp-etsy-target-top">${escapeHtml(L.etsyTargetProfit)}</label>
+              <input type="number" id="inp-etsy-target-top" min="0" max="10000" step="1" value="${e.targetProfit}">
+              <div class="quick-pills">
+                <button type="button" class="quick-pill" data-etsy-target="10">$10</button>
+                <button type="button" class="quick-pill" data-etsy-target="25">$25</button>
+                <button type="button" class="quick-pill" data-etsy-target="50">$50</button>
+                <button type="button" class="quick-pill" data-etsy-target="100">$100</button>
+              </div>
+            </div>` : `
             <div class="form-field">
               <label class="field-label" for="inp-etsy-price">${escapeHtml(L.etsyPrice)}</label>
               <input type="number" id="inp-etsy-price" min="0" max="50000" step="0.5" value="${e.price}">
-            </div>
+              <div class="quick-pills">
+                <button type="button" class="quick-pill" data-etsy-price="10">$10</button>
+                <button type="button" class="quick-pill" data-etsy-price="25">$25</button>
+                <button type="button" class="quick-pill" data-etsy-price="50">$50</button>
+                <button type="button" class="quick-pill" data-etsy-price="100">$100</button>
+              </div>
+            </div>`}
             <div class="form-field">
               <label class="field-label" for="inp-etsy-ship">${escapeHtml(L.etsyShipBuyer)}</label>
               <input type="number" id="inp-etsy-ship" min="0" max="5000" step="0.5" value="${e.shipBuyer}">
@@ -1980,7 +2012,28 @@
             </div>
           </div>` : ""}
         `;
+        const mProfitBtn = document.getElementById("etsy-mode-profit");
+        const mRevBtn = document.getElementById("etsy-mode-reverse");
+        if (mProfitBtn) mProfitBtn.addEventListener("click", () => { state.etsy.calcMode = "profit"; renderInputs(); renderResults(); });
+        if (mRevBtn) mRevBtn.addEventListener("click", () => { state.etsy.calcMode = "reverse"; renderInputs(); renderResults(); });
+        box.querySelectorAll("[data-etsy-price]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.etsy.price = Number(btn.getAttribute("data-etsy-price"));
+            const inp = document.getElementById("inp-etsy-price");
+            if (inp) inp.value = state.etsy.price;
+            renderResults();
+          });
+        });
+        box.querySelectorAll("[data-etsy-target]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.etsy.targetProfit = Number(btn.getAttribute("data-etsy-target"));
+            const inp = document.getElementById("inp-etsy-target-top");
+            if (inp) inp.value = state.etsy.targetProfit;
+            renderResults();
+          });
+        });
         bindInput("inp-etsy-price", v => { state.etsy.price = clampNum(v, 0, 50000, 0); });
+        bindInput("inp-etsy-target-top", v => { state.etsy.targetProfit = clampNum(v, 0, 10000, 0); });
         bindInput("inp-etsy-ship", v => { state.etsy.shipBuyer = clampNum(v, 0, 5000, 0); });
         bindInput("inp-etsy-cost", v => { state.etsy.cost = clampNum(v, 0, 50000, 0); });
         bindInput("inp-etsy-label", v => { state.etsy.shipLabel = clampNum(v, 0, 5000, 0); });
@@ -2255,10 +2308,43 @@
         `;
       }).join("");
 
-      // Callouts
+      // Callouts + Optional Steam 3-Tier Range Strip + Result Footer (Verified Date & Quick Copy)
+      let extraHtml = "";
+      if (state.platform === "steam" && state.steam.loadedGame && !state.steam.loadedGame.isFree && !state.steam.loadedGame.comingSoon && state.steam.loadedGame.steamReviews > 0) {
+        const ratio = state.steam.units > 0 ? (res.net / state.steam.units) : 0;
+        const revs = state.steam.loadedGame.steamReviews;
+        const lowNet = revs * 20 * ratio;
+        const midNet = revs * 32 * ratio;
+        const highNet = revs * 50 * ratio;
+        const rI18n = {
+          en: ["Boxleiter Net Payout Range (20x / 32x / 50x)", "Conservative (20x)", "Estimate (32x)", "Optimistic (50x)"],
+          zh: ["Boxleiter 净到手区间估算（20x / 32x / 50x）", "保守估算 (20x)", "中性估算 (32x)", "乐观估算 (50x)"],
+          ja: ["Boxleiter 手取り推定レンジ（20x / 32x / 50x）", "保守的 (20x)", "標準推定 (32x)", "楽観的 (50x)"],
+          de: ["Boxleiter Netto-Spanne (20x / 32x / 50x)", "Konservativ (20x)", "Schätzung (32x)", "Optimistisch (50x)"],
+          es: ["Rango Neto Boxleiter (20x / 32x / 50x)", "Conservador (20x)", "Estimación (32x)", "Optimista (50x)"],
+          fr: ["Fourchette Nette Boxleiter (20x / 32x / 50x)", "Prudent (20x)", "Estimation (32x)", "Optimiste (50x)"],
+        };
+        const rL = rI18n[state.lang] || rI18n.en;
+        extraHtml += `
+          <div class="range-strip">
+            <div class="range-strip-title">${escapeHtml(rL[0])}</div>
+            <div class="range-grid">
+              <div class="range-cell"><div class="range-cell-lbl">${escapeHtml(rL[1])}</div><div class="range-cell-val num">${escapeHtml(fmtUsd(lowNet))}</div></div>
+              <div class="range-cell mid"><div class="range-cell-lbl">${escapeHtml(rL[2])}</div><div class="range-cell-val num">${escapeHtml(fmtUsd(midNet))}</div></div>
+              <div class="range-cell"><div class="range-cell-lbl">${escapeHtml(rL[3])}</div><div class="range-cell-val num">${escapeHtml(fmtUsd(highNet))}</div></div>
+            </div>
+          </div>`;
+      }
+      extraHtml += `
+        <div class="result-meta-bar">
+          <span>${escapeHtml(L.verifiedLabel)}</span>
+          <button type="button" class="btn btn-outline btn-sm" id="res-copy-share-btn">${escapeHtml(L.shareBtn)}</button>
+        </div>`;
       document.getElementById("result-callouts").innerHTML = (res.callouts || []).map(c =>
         `<div class="alert alert-${c.type}">${escapeHtml(c.text)}</div>`
-      ).join("");
+      ).join("") + extraHtml;
+      const resShareBtn = document.getElementById("res-copy-share-btn");
+      if (resShareBtn) resShareBtn.addEventListener("click", copyShareLink);
 
       renderMonetizationSlots();
     }

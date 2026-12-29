@@ -1012,3 +1012,16 @@
         grid-template-columns: 1fr;
       }
     }
+    .worked-example {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #064E3B;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .worked-example strong {
+      color: #064E3B;
+    }

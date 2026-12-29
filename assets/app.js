@@ -2442,11 +2442,60 @@
         `<div class="guide-card"><h3>${escapeHtml(g.t)}</h3><p>${escapeHtml(g.d)}</p></div>`
       ).join("");
 
-      // FAQ
+      // FAQ (preserve dedicated landing page's own FAQ in EN to match JSON-LD, localize in ZH/other languages)
       document.getElementById("faq-title").textContent = L.faqTitle;
-      document.getElementById("faq-list").innerHTML = L.faqs.map(f =>
-        `<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`
-      ).join("");
+      const faqListEl = document.getElementById("faq-list");
+      if (faqListEl) {
+        if (faqListEl.dataset.pageFaq === "true" && !faqListEl.dataset.origFaqHtml) {
+          faqListEl.dataset.origFaqHtml = faqListEl.innerHTML;
+        }
+        const curSlug = (window.location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+        const pageFaqZh = {
+          "/steam-revenue-calculator": [
+            { q: "Boxleiter 评论乘数法估算 Steam 销量准吗？", a: "Boxleiter 法通过「Steam 商店直购评论数 × 经验乘数（近年独立游戏约 30～35 倍，老游戏约 40～50 倍）」反推销量。NetTake 允许你自由拖动乘数和历史平均折扣滑块来测算合理区间。" },
+            { q: "W-8BEN 美国预提税是按全球收入扣，还是只扣美国玩家？", a: "只扣美国买家的份额（通常占全球销量的 25%～35%）。中国大陆填对 W-8BEN 享 10% 协定税率，英/德/日/加为 0%，未填税表会被按 30% 预扣。" },
+            { q: "$100 的 Steam Direct 上架费什么时候退还？", a: "当你的游戏在 Steam 商店的调整后总收入（Adjusted Gross）累计达到 $1,000 时，Valve 会自动将 $100 押金随月度结算退还。" },
+          ],
+          "/etsy-fee-calculator": [
+            { q: "Etsy 向买家收的运费也会被抽 6.5% 交易费吗？", a: "会的。Etsy 的 6.5% 交易费同时作用于商品售价和向买家收取的运费（含礼品包装费）。" },
+            { q: "Etsy 站外广告（Offsite Ads）$100 封顶怎么算？", a: "通过站外广告成交的订单收 15%（过去 365 天营收超 $10,000 的店铺强制开启但降至 12%），单笔订单最高封顶 $100。" },
+            { q: "为什么非美国 Etsy 卖家实际扣费更高？", a: "英国、法国、加拿大、西班牙等国卖家还需承担各国监管运营费（0.05%–1.97%）、更高的本地支付费、卖家费用 VAT，以及不同币种结算时的 2.5% 汇损。" },
+          ],
+          "/etsy-fee-calculator-uk": [
+            { q: "英国 Etsy 监管运营费（Regulatory Operating Fee）是多少？", a: "Etsy 对英国本土卖家按「商品售价 + 运费」额外加收 0.48% 的监管运营费，用于覆盖英国数字服务税与合规成本。" },
+            { q: "英国 Etsy 卖家要为平台手续费多交 20% VAT 吗？", a: "是的。除非你已在 Etsy 后台填入有效的英国 VAT 税号，否则 Etsy 会对刊登费、交易费和站外广告费本身再加收 20% 增值税。" },
+            { q: "英国区 Etsy Payments 支付手续费是多少？", a: "英国卖家使用 Etsy Payments 按含邮费和税费的订单总额收取 4% + £0.20（约合 $0.25）。" },
+          ],
+          "/roblox-devex-calculator": [
+            { q: "目前 Roblox DevEx 最新兑换汇率是多少？", a: "更新后的标准 DevEx 汇率为 $0.0038 / 已赚取 Robux（10 万 Robux 可换 $380），高于旧版的 $0.0035（$350）。" },
+            { q: "Roblox DevEx 最低提现门槛是多少？", a: "账户内至少需要 30,000 已赚取 Robux（Earned Robux），并完成邮箱验证和 Tipalti 收款账户绑定。" },
+            { q: "DevEx 提现到海外或国内银行会有额外汇损吗？", a: "Roblox 通过 Tipalti 打款，按你选择的电汇、本地银行或 PayPal 渠道不同，可能产生固定转账费或 1%～3% 的币种转换汇差。" },
+          ],
+          "/gumroad-fee-calculator": [
+            { q: "2027 年 Gumroad 每笔订单抽成多少？", a: "自有流量直销订单收 10% + $0.50，再叠加约 2.9% + $0.30 的支付处理费；通过 Gumroad Discover 发现页成交的订单统一抽成 30%。" },
+            { q: "Gumroad 的 10% 抽成里包含信用卡手续费吗？", a: "不包含。直销订单的 Stripe / PayPal 通道费会在 10% + $0.50 之外单独扣除。" },
+          ],
+          "/whop-fee-calculator": [
+            { q: "Whop 自有链接直销真的 0% 平台基础费吗？", a: "是的，自有流量直销基础平台费为 0%，但仍需支付银行卡处理费（美国本地 2.7% + $0.30，国际卡另加 1.5%）。" },
+            { q: "Whop 市场（Marketplace）渠道怎么收费？", a: "通过 Whop 平台市场发现页带来的订单会收取市场渠道佣金，可在上方直接一键切换对比。" },
+          ],
+          "/patreon-fee-calculator": [
+            { q: "苹果 iOS 30% 内购抽成对 Patreon 创作者有什么影响？", a: "粉丝在 Patreon iOS App 内新订阅会员时会被苹果抽取 30%；创作者可选择自行承担或开启 iOS 自动加价，也可引导粉丝用网页端订阅直接省掉 30%。" },
+            { q: "为什么 $3～$5 的低价档位实际被扣比例特别高？", a: "因为每笔支付都有 $0.30 固定手续费——在 $5 档位里，单这一项固定费就吃掉 6%，叠加平台和比例费率后到手率会明显偏低。" },
+          ],
+        };
+        if (faqListEl.dataset.pageFaq === "true" && state.lang === "en") {
+          faqListEl.innerHTML = faqListEl.dataset.origFaqHtml;
+        } else if (faqListEl.dataset.pageFaq === "true" && state.lang === "zh" && pageFaqZh[curSlug]) {
+          faqListEl.innerHTML = pageFaqZh[curSlug].map(f =>
+            `<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`
+          ).join("");
+        } else {
+          faqListEl.innerHTML = L.faqs.map(f =>
+            `<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`
+          ).join("");
+        }
+      }
 
 
       // Deep-Dive SEO Section Localization (for dedicated landing pages)
@@ -2814,11 +2863,22 @@
           deepEl.innerHTML = deepEl.dataset.origHtml;
         } else {
           const d = deepI18n[slug][state.lang];
+          const exZh = {
+            "/steam-revenue-calculator": "真实算例（$19.99 × 10,000 份全球发售）：美区名义总额 $199,900，扣约 22% 地区价差（-$43,978）→ 约 11% 含税 VAT（-$17,151）→ 约 12% 退款（-$16,653）→ Valve 30% 分成（-$36,635），最终到手约 $85,483（0% 协定）或 $82,491（中国大陆 10% 协定），仅占名义标价总额的 41%～43%。",
+            "/etsy-fee-calculator": "真实算例（$45 商品 + $6 买家运费，美国卖家）：订单总额 $51，扣除 $0.20 刊登 + $3.32 交易费（6.5%）+ $1.88 支付费 = 平台总扣 $5.40（10.6%）；再减 $12 物料与 $5 运费面单，实赚 $28.60（若触发 12% 站外广告则降至 $22.48）。",
+            "/etsy-fee-calculator-uk": "真实算例（$45 商品 + $6 运费，英国未注册 VAT 卖家）：$51 订单共扣 $0.20 + $3.32（6.5%）+ $2.38 英国支付费（4%+固定）+ $0.24 英国监管费（0.48%）+ $0.75 卖家费用 20% VAT = $6.89（13.5%），比美国同价订单多扣近 3%。",
+            "/roblox-devex-calculator": "真实算例（100,000 已赚取 Robux）：按新版 $0.0038 汇率可换 $380.00，比旧版 $0.0035（$350.00）多拿 $30；若团队 50% 分成并扣 1% 汇损，个人实收 $188.10。",
+            "/gumroad-fee-calculator": "真实算例（$29 数字商品 × 100 单 = $2,900）：直销扣 10%+$0.50（$340）与卡费（$114.10），实收约 $2,445.90（84.3%）；若走 Discover 发现页（30% = -$870），仅剩 $2,030.00（70.0%），相差 $415.90。",
+            "/whop-fee-calculator": "真实算例（$49 会员 × 100 人 = $4,900/月）：直销 0% 平台费仅扣卡费 $162.30，实收 $4,737.70（96.7%）；市场渠道 3%（-$147）实收 $4,590.70（93.7%）。",
+            "/patreon-fee-calculator": "真实算例（$10 档位 × 200 会员 = $2,000/月）：网页端订阅扣标准 10%（-$200）与支付费（-$118）实收 $1,682/月（84.1%）；若走苹果 iOS App 内订阅且未加价（-30%），将骤降至 $1,082/月（54.1%）。",
+          };
+          const exHtml = (state.lang === "zh" && exZh[slug]) ? `<div class="worked-example">${escapeHtml(exZh[slug])}</div>` : "";
           deepEl.innerHTML = `
             <h2>${escapeHtml(d.h2)}</h2>
             <p>${escapeHtml(d.p)}</p>
             <div class="formula-box">${escapeHtml(d.formula)}</div>
             <ul>${d.bullets.map(b => `<li><strong>${escapeHtml(b[0])}</strong> ${escapeHtml(b[1])}</li>`).join("")}</ul>
+            ${exHtml}
           `;
         }
         }

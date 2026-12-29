@@ -2593,16 +2593,25 @@
       }
 
 
-      // Deep-Dive SEO Section Localization (for dedicated landing pages)
+      // Deep-Dive SEO Section Localization (dynamically matches active platform on homepage & landing pages)
       const deepEl = document.querySelector(".seo-deep-dive");
       if (deepEl) {
-        if (!deepEl.dataset.origHtml) {
+        if (!deepEl.dataset.origHtml && deepEl.innerHTML.trim()) {
           deepEl.dataset.origHtml = deepEl.innerHTML;
         }
-        const matchesPlatform = !bodyDs.defaultPlatform || state.platform === bodyDs.defaultPlatform;
-        deepEl.style.display = matchesPlatform ? "" : "none";
-        if (matchesPlatform) {
-        const slug = (window.location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+        deepEl.style.display = "";
+        const platToSlug = {
+          steam: "/steam-revenue-calculator",
+          etsy: state.etsy.country === "UK" ? "/etsy-fee-calculator-uk" : "/etsy-fee-calculator",
+          roblox: "/roblox-devex-calculator",
+          gumroad: "/gumroad-fee-calculator",
+          whop: "/whop-fee-calculator",
+          patreon: "/patreon-fee-calculator",
+        };
+        const pageSlug = (window.location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+        const slug = platToSlug[state.platform] || pageSlug;
+        const isNativeStaticEn = state.lang === "en" && deepEl.dataset.origHtml && pageSlug === slug;
+        if (true) {
         const deepI18n = {
           "/steam-revenue-calculator": {
             zh: {
@@ -2954,8 +2963,92 @@
             },
           },
         };
-        if (state.lang === "en" || !deepI18n[slug] || !deepI18n[slug][state.lang]) {
+        const deepEn = {
+          "/steam-revenue-calculator": {
+            h2: "How Steam Net Payouts Are Actually Calculated in 2027",
+            p: "Global Steam payouts typically settle at 40% to 52% of nominal US list price before local income tax because regional pricing, tax-inclusive VAT, refunds, Valve's cut, and W-8BEN withholding compound.",
+            formula: "Net Bank Payout = [(List Gross × (1 - Regional Discount) × (1 - Promo)) - VAT - Refunds] × (1 - Valve Tier Cut) - (US Share × W-8BEN) - FX",
+            bullets: [
+              ["Regional Pricing Gap:", "Suggested prices in China, LATAM, and SEA are often 40%–55% below US list price."],
+              ["Tax-Inclusive VAT:", "EU, UK, JP, and AU store prices include 10%–22% VAT deducted before Valve's 70/30 split."],
+              ["W-8BEN Treaty Savings:", "Applies only to US buyer share (~35%), reducing withholding from 30% to 0%–15%."],
+            ],
+            ex: "Worked Example ($19.99 × 10,000 copies): $199,900 nominal list → ~$122,118 Adjusted Gross → ~$85,483 (0% treaty) or ~$82,491 (10% CN/KR treaty).",
+          },
+          "/etsy-fee-calculator": {
+            h2: "Complete Etsy Seller Fee Formula (Updated for 2027)",
+            p: "Etsy's 6.5% transaction fee applies to item price plus buyer shipping, while Etsy Payments applies to the total order including any buyer tax.",
+            formula: "Total Etsy Fees = ($0.20 × Qty) + 6.5% × (Item + Shipping) + Payment Processing%(Order + Tax) + Flat Fee + Regulatory Fee + Offsite Ads ($100 cap) + 2.5% FX",
+            bullets: [
+              ["Free Shipping Pricing:", "Roll shipping + 6.5% + payment processing + potential 12%/15% Offsite Ads into your item price."],
+              ["Target Profit Pricing:", "Switch to the Target Profit Pricing tab above to reverse-calculate your minimum listing price."],
+            ],
+            ex: "Worked Example ($45 item + $6 shipping, US seller): $51 total → $5.40 Etsy fees (10.6%) → $28.60 net profit after $12 COGS & $5 shipping label.",
+          },
+          "/etsy-fee-calculator-uk": {
+            h2: "UK Etsy Seller Fees Explained (+3% to 4.5% vs. US)",
+            p: "United Kingdom Etsy sellers pay 4% + fixed UK Etsy Payments, 0.48% UK Regulatory Operating Fee, and 20% VAT on seller fees (unless VAT-registered).",
+            formula: "UK Etsy Fees = $0.20 Listing + 6.5% Transaction + 4% (+ fixed) UK Payments + 0.48% UK Regulatory Fee + 20% VAT on Seller Fees",
+            bullets: [
+              ["UK Payment Processing:", "4% + fixed fee per order vs. 3% in the US."],
+              ["0.48% UK Regulatory Fee & 20% VAT:", "Automatically modeled when United Kingdom is selected."],
+            ],
+            ex: "Worked Example ($45 item + $6 shipping, UK seller): $6.89 total Etsy fees (13.5%, nearly 3% higher than an identical US order).",
+          },
+          "/roblox-devex-calculator": {
+            h2: "Roblox DevEx Rate Breakdown & Payout Math (2027)",
+            p: "Only earned Robux count toward the 30,000 Robux minimum cash-out threshold under Developer Exchange (DevEx).",
+            formula: "Net DevEx Payout (USD) = Earned Robux × DevEx Rate ($0.0038 std / $0.0035 legacy) × Team Split % × (1 - Tipalti/FX %)",
+            bullets: [
+              ["Standard vs. Legacy:", "100,000 Robux pays $380 at $0.0038 vs. $350 at legacy $0.0035 (+$30)."],
+              ["Team Splits:", "Enter your exact Group Payout share above to see personal USD take-home."],
+            ],
+            ex: "Worked Example (100,000 Earned Robux): $380.00 gross → $188.10 personal take-home with a 50% team split and 1% FX cost.",
+          },
+          "/gumroad-fee-calculator": {
+            h2: "Gumroad Direct vs. Gumroad Discover Fee Math (2027)",
+            p: "Direct sales charge 10% + $0.50 plus card processing (~2.9% + $0.30), while Gumroad Discover marketplace sales take a flat 30%.",
+            formula: "Direct Sale Net = Gross × (1 - Refund%) - (10% + $0.50) - (2.9% + $0.30) - Cross-Border FX%",
+            bullets: [
+              ["Small-Ticket Impact:", "On a $5 sale, $0.80 in fixed fees alone equals 16% before percentage cuts."],
+              ["Discover 30% Cut:", "Compare Direct vs. Discover in the dropdown above."],
+            ],
+            ex: "Worked Example ($29 × 100 sales = $2,900): Direct nets ~$2,445.90 (84.3%) vs. Discover ~$2,030.00 (70.0%)—a $415.90 gap.",
+          },
+          "/whop-fee-calculator": {
+            h2: "Understanding Whop's 2027 Fee Structure",
+            p: "Whop offers 0% base platform fee on Direct checkout links, plus payment processing (2.7% + $0.30 domestic) and optional international/tax/affiliate splits.",
+            formula: "Whop Net = Gross - Platform Fee (0% Direct / 3% Marketplace) - Card Processing (2.7% + $0.30) - Intl/Tax Add-ons - Affiliate%",
+            bullets: [
+              ["International Buyers:", "Cross-border cards add +1.5% processing (toggle in Advanced mode)."],
+              ["Affiliate Programs:", "Model creator affiliate splits directly above before launching."],
+            ],
+            ex: "Worked Example ($49 × 100 members = $4,900): Direct nets $4,737.70 (96.7%) vs. Marketplace $4,590.70 (93.7%).",
+          },
+          "/patreon-fee-calculator": {
+            h2: "Patreon Platform Tiers & Apple iOS 30% Fee Impact (2027)",
+            p: "Your effective Patreon take-home depends on average tier price (to dilute the $0.30 fixed processing fee) and web vs. Apple iOS sign-ups.",
+            formula: "Monthly Net = (Tier Price × Members) - Platform Tier (5%–11%) - Payment Processing (2.9% + $0.30/member) - Apple iOS 30% (if enabled) - FX",
+            bullets: [
+              ["Encourage Web Sign-Ups:", "Subscribing via web browser avoids Apple's 30% App Store in-app commission completely."],
+              ["Compare Creator Platforms:", "Test your same member count on Whop or Gumroad tabs above."],
+            ],
+            ex: "Worked Example ($10 × 200 members = $2,000/mo): Web nets $1,682/mo (84.1%) vs. ~$1,082/mo (54.1%) via Apple iOS without markup.",
+          },
+        };
+        if (isNativeStaticEn) {
           deepEl.innerHTML = deepEl.dataset.origHtml;
+        } else if (state.lang === "en" || !deepI18n[slug] || !deepI18n[slug][state.lang]) {
+          const dEn = deepEn[slug];
+          if (dEn) {
+            deepEl.innerHTML = `
+              <h2>${escapeHtml(dEn.h2)}</h2>
+              <p>${escapeHtml(dEn.p)}</p>
+              <div class="formula-box">${escapeHtml(dEn.formula)}</div>
+              <ul>${dEn.bullets.map(b => `<li><strong>${escapeHtml(b[0])}</strong> ${escapeHtml(b[1])}</li>`).join("")}</ul>
+              <div class="worked-example">${escapeHtml(dEn.ex)}</div>
+            `;
+          }
         } else {
           const d = deepI18n[slug][state.lang];
           const exZh = {

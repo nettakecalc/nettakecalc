@@ -1378,7 +1378,23 @@
       const L = t();
       const c = PLATFORM_CONFIG.etsy.countries.find(x => x.code === e.country) || PLATFORM_CONFIG.etsy.countries[0];
       const qty = Math.max(1, Math.round(e.qty));
-      const orderSub = e.price + e.shipBuyer;
+      const offRate = e.offsite === "15" ? 0.15 : (e.offsite === "12" ? 0.12 : 0);
+
+      // Reverse pricing solver (for 1 order, solving required item price for targetProfit)
+      const pctLoad = PLATFORM_CONFIG.etsy.transactionRate + c.regPct + (1 + e.buyerTax / 100) * c.procPct + offRate + (e.conv ? PLATFORM_CONFIG.etsy.currencyConvRate : 0);
+      const vatMult = e.vatOnFees ? (1 + c.vatOnFees) : 1;
+      const effPct = pctLoad * vatMult;
+      const fixedPerOrder = (PLATFORM_CONFIG.etsy.listingFeeUsd + c.procFlat) * vatMult;
+      let reqItem = e.price;
+      let reqPriceText = "";
+      if (effPct < 0.95) {
+        const reqTotal = (e.targetProfit + e.cost + e.shipLabel + fixedPerOrder) / (1 - effPct);
+        reqItem = Math.max(0, Number((reqTotal - e.shipBuyer).toFixed(2)));
+        reqPriceText = `${L.etsyTargetHint} ${fmtUsd(reqItem)}`;
+      }
+
+      const activePrice = e.calcMode === "reverse" ? reqItem : e.price;
+      const orderSub = activePrice + e.shipBuyer;
       const rev = orderSub * qty;
       const cogs = (e.cost + e.shipLabel) * qty;
 
@@ -1388,7 +1404,6 @@
       const proc = (taxBaseOrder * c.procPct + c.procFlat) * qty;
       const regFee = orderSub * c.regPct * qty;
 
-      const offRate = e.offsite === "15" ? 0.15 : (e.offsite === "12" ? 0.12 : 0);
       const offPerOrder = Math.min(PLATFORM_CONFIG.etsy.offsiteCapUsd, orderSub * offRate);
       const offsite = offPerOrder * qty;
 
@@ -1400,20 +1415,8 @@
       const totalFees = etsyFeesSubtotal + ads;
       const net = rev - cogs - totalFees - vatOnFees;
 
-      // Reverse pricing helper (for 1 order, solving required item price for targetProfit)
-      const pctLoad = PLATFORM_CONFIG.etsy.transactionRate + c.regPct + (1 + e.buyerTax / 100) * c.procPct + offRate + (e.conv ? PLATFORM_CONFIG.etsy.currencyConvRate : 0);
-      const vatMult = e.vatOnFees ? (1 + c.vatOnFees) : 1;
-      const effPct = pctLoad * vatMult;
-      const fixedPerOrder = (PLATFORM_CONFIG.etsy.listingFeeUsd + c.procFlat) * vatMult;
-      let reqPriceText = "";
-      if (effPct < 0.95) {
-        const reqTotal = (e.targetProfit + e.cost + e.shipLabel + fixedPerOrder) / (1 - effPct);
-        const reqItem = Math.max(0, reqTotal - e.shipBuyer);
-        reqPriceText = `${L.etsyTargetHint} ${fmtUsd(reqItem)}`;
-      }
-
       const rows = [
-        { label: L.wfOrderRev, note: `${qty} × ($${e.price.toFixed(2)} + $${e.shipBuyer.toFixed(2)})`, amt: rev, pct: 1, cls: "wf-sub" },
+        { label: L.wfOrderRev, note: `${qty} × ($${activePrice.toFixed(2)} + $${e.shipBuyer.toFixed(2)})`, amt: rev, pct: 1, cls: "wf-sub" },
         { label: L.wfCogs, amt: -cogs, pct: rev ? -cogs / rev : 0, cls: "wf-neg" },
         { label: L.wfListing, amt: -listing, pct: rev ? -listing / rev : 0, cls: "wf-fee" },
         { label: L.wfTrans, amt: -trans, pct: rev ? -trans / rev : 0, cls: "wf-fee" },
@@ -2005,10 +2008,11 @@
               <div class="form-field full">
                 <label class="checkbox-row"><input type="checkbox" id="inp-etsy-vatf" ${e.vatOnFees ? "checked" : ""}> ${escapeHtml(L.etsyVatOnFees)}</label>
               </div>
+              ${!isRev ? `
               <div class="form-field full">
                 <label class="field-label" for="inp-etsy-target">${escapeHtml(L.etsyTargetProfit)}</label>
                 <input type="number" id="inp-etsy-target" min="0" max="10000" step="1" value="${e.targetProfit}">
-              </div>
+              </div>` : ""}
             </div>
           </div>` : ""}
         `;

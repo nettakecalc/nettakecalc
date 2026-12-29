@@ -1909,9 +1909,18 @@
         }
       } else if (state.platform === "etsy") {
         const e = state.etsy;
-        const countryOpts = PLATFORM_CONFIG.etsy.countries.map(c =>
-          `<option value="${c.code}" ${e.country === c.code ? "selected" : ""}>${escapeHtml(c.name)} (${(c.procPct*100).toFixed(1)}% + $${c.procFlat.toFixed(2)}${c.regPct ? `, Reg ${(c.regPct*100).toFixed(2)}%` : ""})</option>`
-        ).join("");
+        const countryNamesI18n = {
+          zh: { US: "美国", UK: "英国", CA: "加拿大", DE: "德国", FR: "法国", IT: "意大利", ES: "西班牙", AT: "奥地利", AU: "澳大利亚", NZ: "新西兰", IN: "印度", TR: "土耳其" },
+          ja: { US: "アメリカ", UK: "イギリス", CA: "カナダ", DE: "ドイツ", FR: "フランス", IT: "イタリア", ES: "スペイン", AT: "オーストリア", AU: "オーストラリア", NZ: "ニュージーランド", IN: "インド", TR: "トルコ" },
+          de: { US: "USA", UK: "Vereinigtes Königreich", CA: "Kanada", DE: "Deutschland", FR: "Frankreich", IT: "Italien", ES: "Spanien", AT: "Österreich", AU: "Australien", NZ: "Neuseeland", IN: "Indien", TR: "Türkei" },
+          es: { US: "Estados Unidos", UK: "Reino Unido", CA: "Canadá", DE: "Alemania", FR: "Francia", IT: "Italia", ES: "España", AT: "Austria", AU: "Australia", NZ: "Nueva Zelanda", IN: "India", TR: "Turquía" },
+          fr: { US: "États-Unis", UK: "Royaume-Uni", CA: "Canada", DE: "Allemagne", FR: "France", IT: "Italie", ES: "Espagne", AT: "Autriche", AU: "Australie", NZ: "Nouvelle-Zélande", IN: "Inde", TR: "Turquie" },
+        };
+        const regLbl = ({ en: "Reg", zh: "监管费", ja: "規制費", de: "Reg.", es: "Reg.", fr: "Rég." })[state.lang] || "Reg";
+        const countryOpts = PLATFORM_CONFIG.etsy.countries.map(c => {
+          const locName = (countryNamesI18n[state.lang] && countryNamesI18n[state.lang][c.code]) || c.name;
+          return `<option value="${c.code}" ${e.country === c.code ? "selected" : ""}>${escapeHtml(locName)} (${(c.procPct*100).toFixed(1)}% + $${c.procFlat.toFixed(2)}${c.regPct ? `, ${regLbl} ${(c.regPct*100).toFixed(2)}%` : ""})</option>`;
+        }).join("");
         box.innerHTML = `
           <div class="form-grid">
             <div class="form-field">
@@ -3152,4 +3161,33 @@
 
     hydrateFromUrl();
     renderAll();
+
+    // Auto-detect visitor language from Cloudflare edge IP (/api/geo) when user has not explicitly chosen a language
+    (function applyIpLanguageIfUnset() {
+      const q = new URLSearchParams(window.location.search);
+      if (q.has("l")) return;
+      try {
+        if (localStorage.getItem("nt_lang")) return;
+        const cachedGeo = sessionStorage.getItem("nt_geo_lang");
+        if (cachedGeo && I18N[cachedGeo]) {
+          if (state.lang !== cachedGeo) {
+            state.lang = cachedGeo;
+            renderAll();
+          }
+          return;
+        }
+      } catch {}
+      fetch("/api/geo", { headers: { "Accept": "application/json" } })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (data && data.ok && data.lang && I18N[data.lang]) {
+            try { sessionStorage.setItem("nt_geo_lang", data.lang); } catch {}
+            if (state.lang !== data.lang) {
+              state.lang = data.lang;
+              renderAll();
+            }
+          }
+        })
+        .catch(() => {});
+    })();
   })();

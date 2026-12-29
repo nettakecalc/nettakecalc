@@ -1133,3 +1133,203 @@
       font-size: 12px;
       color: var(--subtle);
     }
+
+    /* =========================================================================
+       MINIMAL SPLIT-CARD THEME (INSPIRED BY CHECKOUT PAGE)
+       ========================================================================= */
+    body {
+      background: #FAFBFC;
+    }
+    .site-header {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #EEF2F6;
+    }
+    .main-wrap {
+      max-width: 1140px;
+      padding: 32px 20px 88px;
+    }
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0F172A;
+    }
+    .platform-bar {
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .platform-tab {
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13.5px;
+      border-color: #E2E8F0;
+      background: #FFFFFF;
+    }
+    .platform-tab.active {
+      background: #0F172A;
+      border-color: #0F172A;
+      box-shadow: none;
+    }
+
+    /* Unified Left-White / Right-Light-Gray Split Card */
+    .workspace {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 0;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 18px 38px -24px rgba(15, 23, 42, 0.14);
+      align-items: stretch;
+    }
+    .workspace > .card {
+      background: #FFFFFF;
+      border: none;
+      box-shadow: none;
+      border-radius: 18px 0 0 18px;
+      padding: 28px 32px;
+    }
+    .workspace > .card.result-sticky {
+      background: #F8FAFC;
+      border-left: 1px solid #E5E7EB;
+      border-radius: 0 18px 18px 0;
+      padding: 28px 32px;
+      top: 72px;
+      align-self: start;
+    }
+    .card-head {
+      border-bottom: 1px solid #EEF2F6;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Refined Inputs */
+    input[type="number"],
+    input[type="text"],
+    .form-field select {
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 15px;
+      background: #FFFFFF;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    .form-field select:focus {
+      border-color: #0F172A;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Hero KPI Number + Plain-English Summary + Compact 2-Col Secondary Row */
+    .kpi-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .kpi-box.primary {
+      grid-column: 1 / -1;
+      background: transparent;
+      border: none;
+      padding: 2px 0 10px;
+      border-radius: 0;
+    }
+    .kpi-box.primary .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-bottom: 6px;
+    }
+    .kpi-box.primary .kpi-val {
+      font-size: clamp(36px, 4.2vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: #0F172A;
+    }
+    .kpi-box.primary .kpi-sub {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .kpi-box.primary .kpi-sub strong {
+      color: #0F172A;
+    }
+    .kpi-box:not(.primary) {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .kpi-box:not(.primary) .kpi-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    /* Sleek Thin Proportion Bar */
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      gap: 2px;
+    }
+    .bar-seg {
+      border-radius: 999px;
+    }
+    .seg-net { background: #0F172A; }
+    .seg-cost { background: #94A3B8; }
+    .seg-fee { background: #475569; }
+    .seg-tax { background: #CBD5E1; }
+    .bar-legend {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    /* Clean Waterfall Rows */
+    .waterfall td {
+      padding: 9px 0;
+      border-bottom: 1px solid #EEF2F6;
+      font-size: 13.5px;
+    }
+    .waterfall tr.wf-final td {
+      border-top: 1.5px solid #CBD5E1;
+      border-bottom: none;
+      padding-top: 12px;
+      font-size: 15px;
+      color: #0F172A;
+    }
+
+    /* Share Button in Result Card: Crisp Dark SaaS Pill */
+    #res-copy-share-btn {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+      padding: 7px 14px;
+      border-radius: 8px;
+    }
+    #res-copy-share-btn:hover {
+      background: #1E293B;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .workspace > .card {
+        border-radius: 18px 18px 0 0;
+        padding: 22px 20px;
+      }
+      .workspace > .card.result-sticky {
+        border-left: none;
+        border-top: 1px solid #E5E7EB;
+        border-radius: 0 0 18px 18px;
+        padding: 22px 20px;
+      }
+    }

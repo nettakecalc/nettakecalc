@@ -2260,7 +2260,19 @@
       const totalDeduct = Math.max(0, gross - res.net);
 
       document.getElementById("kpi-net-val").textContent = fmtUsd(res.net);
-      document.getElementById("kpi-net-sub").textContent = res.perUnitText;
+      const keepStr = fmtPct(keepRatio);
+      const dedStr = fmtPct(gross > 0 ? totalDeduct / gross : 0);
+      const summaryByLang = {
+        en: `You keep <strong>${keepStr}</strong> of ${fmtUsd(gross)} after ${fmtUsd(totalDeduct)} (${dedStr}) in fees &amp; costs${res.perUnitText ? " · " + escapeHtml(res.perUnitText) : ""}.`,
+        zh: `在 ${fmtUsd(gross)} 总额中扣除 ${fmtUsd(totalDeduct)}（${dedStr}）后，您实际净留 <strong>${keepStr}</strong>${res.perUnitText ? " · " + escapeHtml(res.perUnitText) : ""}。`,
+        ja: `総額 ${fmtUsd(gross)} から ${fmtUsd(totalDeduct)}（${dedStr}）を差し引き、実質手取りは <strong>${keepStr}</strong> です${res.perUnitText ? " · " + escapeHtml(res.perUnitText) : ""}。`,
+        de: `Nach ${fmtUsd(totalDeduct)} (${dedStr}) Abzügen behalten Sie <strong>${keepStr}</strong> von ${fmtUsd(gross)}${res.perUnitText ? " · " + escapeHtml(res.perUnitText) : ""}.`,
+        es: `Tras descontar ${fmtUsd(totalDeduct)} (${dedStr}), conservas <strong>${keepStr}</strong> de ${fmtUsd(gross)}${res.perUnitText ? " · " + escapeHtml(res.perUnitText) : ""}.`,
+        fr: `Après ${fmtUsd(totalDeduct)} (${dedStr}) de frais et coûts, vous conservez <strong>${keepStr}</strong> sur ${fmtUsd(gross)}${res.perUnitText ? " · " + escapeHtml(res.perUnitText) : ""}.`,
+      };
+      document.getElementById("kpi-net-sub").innerHTML = gross > 0
+        ? (summaryByLang[state.lang] || summaryByLang.en)
+        : escapeHtml(res.perUnitText || "");
       document.getElementById("kpi-keep-val").textContent = fmtPct(keepRatio);
       document.getElementById("kpi-keep-sub").textContent = L.ofGross;
       document.getElementById("kpi-deduct-val").textContent = fmtUsd(totalDeduct);

@@ -387,7 +387,7 @@
       },
       zh: {
         heroTitle: "算清扣除抽成、税费与汇损后，你真正到手多少钱。",
-        heroSubtitle: "专为 Steam、Etsy、Roblox DevEx、Gumroad、Whop 与 Patreon 打造的 2027 跨境净收入瀑布流计算器——精准覆盖地区定价、VAT、W-8BEN 预提税与各国监管运营费。",
+        heroSubtitle: "专为 Steam、Amazon FBA、TikTok Shop、Etsy、Upwork、Stripe 等 17 大出海平台打造的 2027 净收入瀑布流计算器——精准覆盖地区定价、VAT、W-8BEN 预提税与跨境汇损。",
         verifiedLabel: "费率核验日期 " + LAST_VERIFIED,
         shareBtn: "分享链接",
         shareCopied: "已复制带当前测算参数的分享链接！",
@@ -536,7 +536,7 @@
       },
       ja: {
         heroTitle: "手数料・税金・為替コスト控除後の「本当の手取り額」を算出。",
-        heroSubtitle: "Steam、Etsy、Roblox DevEx、Gumroad、Whop、Patreon に対応した 2027 年版ネット収益計算ツール。地域別価格、VAT、W-8BEN 源泉税、規制運営費まで一目で可視化。",
+        heroSubtitle: "Steam、Amazon FBA、TikTok Shop、Etsy、Upwork、Stripe など 17 プラットフォーム対応の 2027 年版手取り収益計算ツール。地域別価格、VAT、W-8BEN、為替コストを正確に試算。",
         verifiedLabel: "料率確認日 " + LAST_VERIFIED,
         shareBtn: "URLを共有",
         shareCopied: "計算結果の共有リンクをコピーしました！",
@@ -685,7 +685,7 @@
       },
       de: {
         heroTitle: "Sehen Sie, was nach Gebühren, Steuern & Wechselkurs wirklich übrig bleibt.",
-        heroSubtitle: "Transparente Netto-Auszahlungsrechner für Steam, Etsy, Roblox DevEx, Gumroad, Whop & Patreon (Stand 2027) inkl. regionaler Preise, MwSt., W-8BEN & regulatorischer Gebühren.",
+        heroSubtitle: "Transparente Netto-Auszahlungsrechner für 17 Plattformen — Steam, Amazon FBA, TikTok Shop, Etsy, Upwork, Stripe & mehr inkl. MwSt., W-8BEN und FX.",
         verifiedLabel: "Geprüft am " + LAST_VERIFIED,
         shareBtn: "Link teilen",
         shareCopied: "Link mit aktuellen Eingaben kopiert!",
@@ -834,7 +834,7 @@
       },
       es: {
         heroTitle: "Descubre cuánto conservas realmente tras comisiones e impuestos.",
-        heroSubtitle: "Calculadoras de pago neto real para Steam, Etsy, Roblox DevEx, Gumroad, Whop y Patreon (2027) con precios regionales, IVA, retención W-8BEN y pérdida cambiaria.",
+        heroSubtitle: "Calculadoras de pago neto real para 17 plataformas — Steam, Amazon FBA, TikTok Shop, Etsy, Upwork, Stripe y más, incluyendo IVA, W-8BEN y FX.",
         verifiedLabel: "Tarifas verificadas " + LAST_VERIFIED,
         shareBtn: "Compartir enlace",
         shareCopied: "¡Enlace con tu cálculo copiado!",
@@ -983,7 +983,7 @@
       },
       fr: {
         heroTitle: "Découvrez ce que vous gardez vraiment après commissions et taxes.",
-        heroSubtitle: "Calculateurs de revenu net réel pour Steam, Etsy, Roblox DevEx, Gumroad, Whop & Patreon (2027) incluant prix régionaux, TVA, retenue W-8BEN, frais réglementaires et change.",
+        heroSubtitle: "Calculateurs de revenu net réel pour 17 plateformes — Steam, Amazon FBA, TikTok Shop, Etsy, Upwork, Stripe et plus, incluant TVA, W-8BEN et change FX.",
         verifiedLabel: "Tarifs vérifiés le " + LAST_VERIFIED,
         shareBtn: "Partager",
         shareCopied: "Lien de partage avec vos paramètres copié !",

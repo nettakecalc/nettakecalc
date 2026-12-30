@@ -137,19 +137,19 @@
       },
       tiktok: {
         regions: {
-          us_std: { pct: 0.06, currency: "$", label: "US — Standard Categories (6% referral)" },
-          us_reduced: { pct: 0.05, currency: "$", label: "US — Pre-Owned / Fine Jewelry (5% referral)" },
-          uk_std: { pct: 0.09, currency: "$", label: "UK — Standard Categories (9% commission)" },
+          us_std: { pct: 0.06, currency: "$", label: { en: "US — Standard Categories (6% referral)", zh: "美国站 — 标准类目（6% 平台佣金）", ja: "米国 — 標準カテゴリー（6% 手数料）", de: "USA — Standardkategorien (6% Gebühr)", es: "EE.UU. — Categorías estándar (6% comisión)", fr: "États-Unis — Catégories standard (6%)" } },
+          us_reduced: { pct: 0.05, currency: "$", label: { en: "US — Pre-Owned / Fine Jewelry (5% referral)", zh: "美国站 — 二手 / 精选珠宝类目（5% 佣金）", ja: "米国 — 中古・ジュエリー（5% 手数料）", de: "USA — Gebraucht / Schmuck (5% Gebühr)", es: "EE.UU. — Segunda mano / Joyería (5%)", fr: "États-Unis — Occasion / Bijoux (5%)" } },
+          uk_std: { pct: 0.09, currency: "$", label: { en: "UK — Standard Categories (9% commission)", zh: "英国站 — 标准类目（9% 平台佣金）", ja: "英国 — 標準カテゴリー（9% 手数料）", de: "UK — Standardkategorien (9% Gebühr)", es: "Reino Unido — Estándar (9% comisión)", fr: "Royaume-Uni — Standard (9%)" } },
         },
       },
       upwork: {
         defaultFeePct: 10,
         connectUsd: 0.15,
         withdrawals: {
-          ach: { fee: 0, label: "US Direct Deposit / ACH ($0)" },
-          local: { fee: 0.99, label: "Direct to Local Bank ($0.99)" },
-          paypal: { fee: 2.00, label: "PayPal / Payoneer ($2.00)" },
-          wire: { fee: 50.00, label: "USD Wire Transfer ($50.00)" },
+          ach: { fee: 0, label: { en: "US Direct Deposit / ACH ($0)", zh: "美国银行直接存款 / ACH（$0）", ja: "米国銀行直接振込 / ACH（$0）", de: "US-Direktüberweisung / ACH (0 $)", es: "Depósito directo EE.UU. / ACH ($0)", fr: "Virement direct US / ACH (0 $)" } },
+          local: { fee: 0.99, label: { en: "Direct to Local Bank ($0.99)", zh: "提现至本地银行（$0.99）", ja: "現地銀行への直接出金（$0.99）", de: "Direkt auf lokale Bank (0,99 $)", es: "Directo a banco local ($0.99)", fr: "Direct vers banque locale (0,99 $)" } },
+          paypal: { fee: 2.00, label: { en: "PayPal / Payoneer ($2.00)", zh: "PayPal / Payoneer 提现（$2.00）", ja: "PayPal / Payoneer 出金（$2.00）", de: "PayPal / Payoneer (2,00 $)", es: "PayPal / Payoneer ($2.00)", fr: "PayPal / Payoneer (2,00 $)" } },
+          wire: { fee: 50.00, label: { en: "USD Wire Transfer ($50.00)", zh: "美元国际电汇 Wire（$50.00）", ja: "米ドル国際電信送金（$50.00）", de: "USD-Auslandsüberweisung (50,00 $)", es: "Transferencia bancaria USD ($50.00)", fr: "Virement international USD (50,00 $)" } },
         },
       },
       fiverr: {
@@ -158,9 +158,9 @@
         smallOrderThreshold: 100,
         smallOrderFee: 3.00,
         withdrawals: {
-          paypal: { fee: 0, label: "PayPal ($0 withdrawal)" },
-          direct: { fee: 1.00, label: "US Direct Deposit ($1.00)" },
-          payoneer: { fee: 3.00, label: "Bank Transfer / Payoneer ($3.00)" },
+          paypal: { fee: 0, label: { en: "PayPal ($0 withdrawal)", zh: "PayPal 提现（$0 手续费）", ja: "PayPal 出金（$0）", de: "PayPal (0 $ Auszahlung)", es: "PayPal ($0 retiro)", fr: "PayPal (0 $ retrait)" } },
+          direct: { fee: 1.00, label: { en: "US Direct Deposit ($1.00)", zh: "美国银行直接存款（$1.00）", ja: "米国銀行直接振込（$1.00）", de: "US-Direktüberweisung (1,00 $)", es: "Depósito directo EE.UU. ($1.00)", fr: "Virement direct US (1,00 $)" } },
+          payoneer: { fee: 3.00, label: { en: "Bank Transfer / Payoneer ($3.00)", zh: "银行转账 / Payoneer（$3.00）", ja: "銀行振込 / Payoneer（$3.00）", de: "Banküberweisung / Payoneer (3,00 $)", es: "Transferencia / Payoneer ($3.00)", fr: "Virement / Payoneer (3,00 $)" } },
         },
       },
       youtube: {
@@ -169,13 +169,13 @@
       },
       stripePaypal: {
         presets: {
-          stripe_us: { pct: 0.029, flat: 0.30, cap: Infinity, label: "Stripe — US Online Card / Wallets (2.9% + $0.30)" },
-          stripe_intl: { pct: 0.044, flat: 0.30, cap: Infinity, label: "Stripe — International Card (+1.5% → 4.4% + $0.30)" },
-          stripe_intl_fx: { pct: 0.054, flat: 0.30, cap: Infinity, label: "Stripe — Intl Card + Currency Conv. (5.4% + $0.30)" },
-          stripe_ach: { pct: 0.008, flat: 0.00, cap: 5.00, label: "Stripe — ACH Direct Debit (0.8%, $5.00 cap)" },
-          paypal_checkout: { pct: 0.0349, flat: 0.49, cap: Infinity, label: "PayPal — Checkout / Venmo US (3.49% + $0.49)" },
-          paypal_card: { pct: 0.0299, flat: 0.49, cap: Infinity, label: "PayPal — Standard Card / Invoice US (2.99% + $0.49)" },
-          paypal_intl: { pct: 0.0499, flat: 0.49, cap: Infinity, label: "PayPal — International Checkout (+1.5% → 4.99% + $0.49)" },
+          stripe_us: { pct: 0.029, flat: 0.30, cap: Infinity, label: { en: "Stripe — US Online Card / Wallets (2.9% + $0.30)", zh: "Stripe — 美国在线卡 / 电子钱包（2.9% + $0.30）", ja: "Stripe — 米国オンラインカード / ウォレット（2.9% + $0.30）", de: "Stripe — US-Onlinekarte / Wallets (2,9% + 0,30 $)", es: "Stripe — Tarjeta online EE.UU. / Wallets (2.9% + $0.30)", fr: "Stripe — Carte en ligne US / Wallets (2,9% + 0,30 $)" } },
+          stripe_intl: { pct: 0.044, flat: 0.30, cap: Infinity, label: { en: "Stripe — International Card (+1.5% → 4.4% + $0.30)", zh: "Stripe — 国际银行卡（+1.5% → 4.4% + $0.30）", ja: "Stripe — 国際カード（+1.5% → 4.4% + $0.30）", de: "Stripe — Internationale Karte (+1,5% → 4,4% + 0,30 $)", es: "Stripe — Tarjeta internacional (+1.5% → 4.4% + $0.30)", fr: "Stripe — Carte internationale (+1,5% → 4,4% + 0,30 $)" } },
+          stripe_intl_fx: { pct: 0.054, flat: 0.30, cap: Infinity, label: { en: "Stripe — Intl Card + Currency Conv. (5.4% + $0.30)", zh: "Stripe — 国际卡 + 货币转换（5.4% + $0.30）", ja: "Stripe — 国際カード＋通貨換算（5.4% + $0.30）", de: "Stripe — Intl. Karte + Währungsumrechnung (5,4% + 0,30 $)", es: "Stripe — Tarjeta intl. + Conversión (5.4% + $0.30)", fr: "Stripe — Carte intl. + Conversion (5,4% + 0,30 $)" } },
+          stripe_ach: { pct: 0.008, flat: 0.00, cap: 5.00, label: { en: "Stripe — ACH Direct Debit (0.8%, $5.00 cap)", zh: "Stripe — ACH 银行直接扣款（0.8%，$5.00 封顶）", ja: "Stripe — ACH 口座振替（0.8%、上限 $5.00）", de: "Stripe — ACH Lastschrift (0,8%, max. 5,00 $)", es: "Stripe — Débito directo ACH (0.8%, tope $5.00)", fr: "Stripe — Prélèvement ACH (0,8%, plafond 5,00 $)" } },
+          paypal_checkout: { pct: 0.0349, flat: 0.49, cap: Infinity, label: { en: "PayPal — Checkout / Venmo US (3.49% + $0.49)", zh: "PayPal — Checkout / Venmo 美区（3.49% + $0.49）", ja: "PayPal — Checkout / Venmo 米国（3.49% + $0.49）", de: "PayPal — Checkout / Venmo US (3,49% + 0,49 $)", es: "PayPal — Checkout / Venmo EE.UU. (3.49% + $0.49)", fr: "PayPal — Checkout / Venmo US (3,49% + 0,49 $)" } },
+          paypal_card: { pct: 0.0299, flat: 0.49, cap: Infinity, label: { en: "PayPal — Standard Card / Invoice US (2.99% + $0.49)", zh: "PayPal — 标准银行卡 / 账单美区（2.99% + $0.49）", ja: "PayPal — 標準カード / 請求書 米国（2.99% + $0.49）", de: "PayPal — Standardkarte / Rechnung US (2,99% + 0,49 $)", es: "PayPal — Tarjeta estándar / Factura EE.UU. (2.99% + $0.49)", fr: "PayPal — Carte standard / Facture US (2,99% + 0,49 $)" } },
+          paypal_intl: { pct: 0.0499, flat: 0.49, cap: Infinity, label: { en: "PayPal — International Checkout (+1.5% → 4.99% + $0.49)", zh: "PayPal — 国际收款 Checkout（+1.5% → 4.99% + $0.49）", ja: "PayPal — 国際決済 Checkout（+1.5% → 4.99% + $0.49）", de: "PayPal — International Checkout (+1,5% → 4,99% + 0,49 $)", es: "PayPal — Checkout internacional (+1.5% → 4.99% + $0.49)", fr: "PayPal — Checkout international (+1,5% → 4,99% + 0,49 $)" } },
         },
       },
     };
@@ -1854,6 +1854,7 @@
       },
     };
     function nt() { return NEW_I18N[state.lang] || NEW_I18N.en; }
+    function pickLbl(lbl) { return typeof lbl === "string" ? lbl : (lbl[state.lang] || lbl.en || ""); }
 
     function calcTikTok() {
       const tk = state.tiktok;
@@ -2740,7 +2741,7 @@
         const tk = state.tiktok;
         const N = nt();
         const regOpts = Object.entries(PLATFORM_CONFIG.tiktok.regions).map(([k, v]) =>
-          `<option value="${k}" ${tk.region === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+          `<option value="${k}" ${tk.region === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`
         ).join("");
         box.innerHTML = `
           <div class="form-grid">
@@ -2807,7 +2808,7 @@
         const u = state.upwork;
         const N = nt();
         const wdOpts = Object.entries(PLATFORM_CONFIG.upwork.withdrawals).map(([k, v]) =>
-          `<option value="${k}" ${u.withdrawal === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+          `<option value="${k}" ${u.withdrawal === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`
         ).join("");
         box.innerHTML = `
           <div class="form-grid">
@@ -2849,7 +2850,7 @@
         const f = state.fiverr;
         const N = nt();
         const wdOpts = Object.entries(PLATFORM_CONFIG.fiverr.withdrawals).map(([k, v]) =>
-          `<option value="${k}" ${f.withdrawal === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+          `<option value="${k}" ${f.withdrawal === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`
         ).join("");
         box.innerHTML = `
           <div class="form-grid">
@@ -2951,7 +2952,7 @@
         const sp = state.stripePaypal;
         const N = nt();
         const presetOpts = Object.entries(PLATFORM_CONFIG.stripePaypal.presets).map(([k, v]) =>
-          `<option value="${k}" ${sp.preset === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+          `<option value="${k}" ${sp.preset === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`
         ).join("");
         box.innerHTML = `
           <div class="form-grid">
@@ -3416,6 +3417,11 @@
           gumroad: "/gumroad-fee-calculator",
           whop: "/whop-fee-calculator",
           patreon: "/patreon-fee-calculator",
+          tiktok: "/tiktok-shop-fee-calculator",
+          upwork: "/upwork-fee-calculator",
+          fiverr: "/fiverr-fee-calculator",
+          youtube: "/youtube-money-calculator",
+          stripePaypal: "/stripe-paypal-fee-calculator",
         };
         const pageSlug = (window.location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
         const slug = platToSlug[state.platform] || pageSlug;
@@ -3844,7 +3850,294 @@
             ],
             ex: "Worked Example ($10 × 200 members = $2,000/mo): Web nets $1,682/mo (84.1%) vs. ~$1,082/mo (54.1%) via Apple iOS without markup.",
           },
+          "/tiktok-shop-fee-calculator": {
+            h2: "How TikTok Shop Seller Referral Fees Work in 2026–2027",
+            p: "TikTok Shop charges no monthly subscription fee — instead, sellers pay a per-order Referral Fee (6% US standard, 5% jewelry/pre-owned, or 9% UK) plus optional Creator Affiliate commissions.",
+            formula: "US Referral Fee = (Item Price - Seller Discount + Buyer Shipping) × 6% (or 5%) | Net = Revenue - Referral - Affiliate - COGS - Shipping - Ads - FX",
+            bullets: [
+              ["US vs. UK Rates:", "US standard categories pay 6% (5% pre-owned/fine jewelry); UK standard categories pay 9%."],
+              ["Creator Affiliate Commissions:", "Influencer affiliate rates (typically 10%–20%) are deducted separately on top of TikTok's referral fee."],
+            ],
+            ex: "Worked Example ($35 × 100 US orders = $3,500): After 6% referral (-$210), 10% affiliate (-$350), $9 COGS (-$900), $5.50 shipping (-$550), and 1.5% FX (-$44.10), net profit before ads is $1,445.90 (break-even ROAS 2.42x).",
+          },
+          "/upwork-fee-calculator": {
+            h2: "Upwork's 0%–15% Variable Service Fee Explained",
+            p: "Upwork replaced its legacy 20%/10%/5% tiers with a variable 0%–15% freelancer service fee locked per contract before you submit a proposal.",
+            formula: "Net Payout = Contract Gross - (Gross × Locked Fee %) - Connects ($0.15 ea) - Withdrawal Fee - FX%",
+            bullets: [
+              ["Locked Per Contract:", "Most contracts cluster around 10%, shown upfront and locked for the full contract duration."],
+              ["Overhead & Reverse Quotes:", "Factor in Connects ($0.15 each), withdrawal fees ($0 ACH to $50 Wire), and FX spread when quoting."],
+            ],
+            ex: "Worked Example ($1,000 at 10% locked fee): After -$100 fee, 12 Connects (-$1.80), and 1.5% FX (-$13.50), you net $884.70. Quote $1,130.06 to take home a full $1,000.",
+          },
+          "/fiverr-fee-calculator": {
+            h2: "Fiverr Seller vs. Buyer Fee Breakdown",
+            p: "Fiverr charges sellers a flat 20% commission on every completed order — including base gigs, Gig Extras, and client tips — with no volume discounts.",
+            formula: "Seller Net = (Gig Price + Extras & Tips) × 80% - Promoted Gigs Ads - Withdrawal Fee - FX%",
+            bullets: [
+              ["Buyer Service Fee:", "Clients separately pay 5.5% (+ $3 small-order fee under $100) on top of your listed price."],
+              ["14-Day Clearance:", "Standard funds clear in 14 days (7 days for eligible Level 1/2/Top Rated/Pro sellers)."],
+            ],
+            ex: "Worked Example (10 × $100 = $1,000): After 20% seller fee (-$200) and 2% FX (-$16), you net $784.00 ($78.40/order). Each client paid ~$105.50.",
+          },
+          "/youtube-money-calculator": {
+            h2: "YouTube Partner Program Revenue Share & W-8BEN Tax Math",
+            p: "Under YPP, creators keep 55% of net ad revenue on Long-Form Watch Page videos and 45% of their allocated Shorts Creator Pool share.",
+            formula: "Creator AdSense = (Views / 1,000) × RPM | US W-8BEN Tax = AdSense × US Audience % × Treaty Rate (0%–30%)",
+            bullets: [
+              ["Long-Form vs. Shorts RPM:", "Long-form RPM commonly spans $2–$12+, while Shorts RPM typically lands between $0.01 and $0.10 per 1,000 views."],
+              ["W-8BEN US-Only Withholding:", "Submitting Form W-8BEN limits US withholding to US-viewer earnings only (0% UK/CA/DE/JP, 10% CN)."],
+            ],
+            ex: "Worked Example (100,000 Long-Form views at $4.00 RPM): AdSense share is $400.00 (55% of ~$727.27 gross). With 35% US audience on a 10% treaty (-$14) and 1.5% FX (-$5.79), net is $380.21/mo.",
+          },
+          "/stripe-paypal-fee-calculator": {
+            h2: "Stripe vs. PayPal Official US Commercial Fee Comparison",
+            p: "Compare official US card, ACH, and international processing fees across Stripe and PayPal — plus exact reverse invoice amounts.",
+            formula: "Stripe US Card = 2.9% + $0.30 | Stripe ACH = min(0.8%, $5.00) | PayPal Checkout = 3.49% + $0.49",
+            bullets: [
+              ["International Surcharges:", "Both Stripe and PayPal add +1.5% for international cards plus currency conversion spread."],
+              ["High-Ticket ACH Savings:", "On a $2,000 US invoice, Stripe ACH ($5 cap) saves $65.29 compared to PayPal Checkout ($70.29)."],
+            ],
+            ex: "Worked Example (50 × $100 = $5,000): Stripe US Card nets $4,840.00 vs. PayPal Checkout $4,801.00 — Stripe saves $39.00.",
+          },
         };
+        Object.assign(deepI18n, {
+          "/tiktok-shop-fee-calculator": {
+            zh: {
+              h2: "2026–2027 年 TikTok Shop 卖家佣金与利润如何计算？",
+              p: "TikTok Shop 不收月租费，仅在订单成交时收取平台佣金（美区标准 6%、二手/精选珠宝 5%、英区标准 9%）。但实际做达人带货时，平台佣金与达人分销佣金叠加，很容易吞噬利润。",
+              formula: "美区平台佣金 = (商品售价 - 卖家折扣 + 买家运费) × 6%（或 5%）| 净利润 = 订单收入 - 平台佣金 - 达人佣金 - COGS - 物流 - 广告 - 汇损",
+              bullets: [
+                ["美区与英区费率差异：", "美区绝大多数类目为 6%（二手/精选珠宝 5%）；英区标准类目已统一为 9%。"],
+                ["达人分销佣金另计：", "你设置的达人带货佣金（常见 10%–20%）是在 TikTok 平台佣金之外额外扣除的。"],
+              ],
+            },
+            ja: {
+              h2: "TikTok Shop 販売手数料・利益の計算方法（2026–2027）",
+              p: "TikTok Shop は月額固定費なしで販売時のみ手数料（米国6%・一部5%、英国9%）が発生します。クリエイターアフィリエイト報酬は別途差し引かれます。",
+              formula: "米国手数料 = (商品価格 - 割引 + 購入者送料) × 6% | 純利益 = 売上 - 手数料 - アフィリエイト - 原価 - 配送 - 広告 - 為替",
+              bullets: [
+                ["米国・英国の料率：", "米国標準6%（中古・ジュエリー5%）、英国標準9%。"],
+                ["クリエイター報酬：", "アフィリエイト料率（10%〜20%）はプラットフォーム手数料とは別枠です。"],
+              ],
+            },
+            de: {
+              h2: "TikTok Shop Gebühren & Gewinnrechnung (2026–2027)",
+              p: "TikTok Shop erhebt keine Monatsgebühr, sondern pro Bestellung eine Vermittlungsgebühr (6% US, 5% Schmuck/Gebraucht, 9% UK) zuzüglich optionaler Creator-Affiliate-Provisionen.",
+              formula: "US-Gebühr = (Preis - Rabatt + Käuferversand) × 6% | Gewinn = Umsatz - Gebühr - Affiliate - COGS - Versand - Ads - FX",
+              bullets: [
+                ["US vs. UK Tarife:", "USA Standard 6% (5% Schmuck/Gebraucht), UK Standard 9%."],
+                ["Creator-Affiliate:", "Influencer-Provisionen (10%–20%) werden zusätzlich zur Plattformgebühr abgezogen."],
+              ],
+            },
+            es: {
+              h2: "Cómo funcionan las comisiones de TikTok Shop (2026–2027)",
+              p: "TikTok Shop no cobra mensualidad: aplica una comisión por pedido completado (6% EE.UU., 5% joyería/segunda mano, 9% UK) más la comisión opcional de creadores afiliados.",
+              formula: "Comisión EE.UU. = (Precio - Descuento + Envío comprador) × 6% | Neto = Ingresos - Comisión - Afiliados - COGS - Envío - Ads - FX",
+              bullets: [
+                ["Tarifas EE.UU. vs UK:", "EE.UU. 6% estándar (5% joyería/usados); Reino Unido 9% estándar."],
+                ["Afiliados aparte:", "La comisión de creadores (10%–20%) se descuenta encima de la comisión de TikTok."],
+              ],
+            },
+            fr: {
+              h2: "Comment fonctionnent les frais TikTok Shop (2026–2027)",
+              p: "TikTok Shop ne facture aucun abonnement mensuel : une commission s'applique par commande (6% US, 5% bijoux/occasion, 9% UK) en plus des commissions d'affiliation créateurs.",
+              formula: "Commission US = (Prix - Remise + Port acheteur) × 6% | Net = Revenu - Commission - Affiliation - COGS - Port - Pub - FX",
+              bullets: [
+                ["Tarifs US vs UK :", "6% standard aux États-Unis (5% bijoux/occasion), 9% standard au Royaume-Uni."],
+                ["Affiliation séparée :", "La commission créateur (10%–20%) s'ajoute aux frais de plateforme."],
+              ],
+            },
+          },
+          "/upwork-fee-calculator": {
+            zh: {
+              h2: "Upwork 最新 0%–15% 浮动服务费政策解析",
+              p: "Upwork 已取消旧版 20%/10%/5% 阶梯抽成，全面改为 0%–15% 浮动自由职业者服务费。绝大多数合同集中在 10% 左右，并在投标或接单前向你展示并锁定整份合同。",
+              formula: "净到手 = 合同总额 - (合同总额 × 锁定费率%) - Connects 成本 ($0.15/个) - 提现手续费 - 汇损%",
+              bullets: [
+                ["签合同时锁定费率：", "费率在提交 Proposal 时即已明示，合同生效后全程固定不变。"],
+                ["别漏算隐性成本：", "投标 Connects、提现费（ACH $0 / 本地银行 $0.99 / PayPal $2 / 电汇 $50）与汇损都会拉低实际时薪。"],
+              ],
+            },
+            ja: {
+              h2: "Upwork 0%–15% 変動サービス手数料の仕組み",
+              p: "Upwork は従来の段階制を廃止し、契約ごとに 0%〜15% の変動手数料（多くは約10%）を採用しています。提案提出前に料率が提示され、契約中は固定されます。",
+              formula: "手取り = 契約額 - (契約額 × 固定料率%) - Connects ($0.15/個) - 出金手数料 - 為替%",
+              bullets: [
+                ["契約ごとに固定：", "提案時に表示された手数料率が契約終了まで維持されます。"],
+                ["付随コスト：", "Connects 費用、出金手数料（ACH $0〜電信送金 $50）、為替スプレッドも考慮しましょう。"],
+              ],
+            },
+            de: {
+              h2: "Upworks variable Servicegebühr (0%–15%) erklärt",
+              p: "Upwork hat das alte Stufenmodell durch eine variable Gebühr von 0%–15% ersetzt (meist ~10%), die vor Angebotsabgabe angezeigt und für den Vertrag fixiert wird.",
+              formula: "Netto = Auftragswert - (Auftragswert × Gebühr%) - Connects (0,15 $) - Auszahlungsgebühr - FX%",
+              bullets: [
+                ["Pro Vertrag fixiert:", "Der exakte Satz wird vor dem Angebot angezeigt und bleibt vertraglich fest."],
+                ["Nebenkosten beachten:", "Connects, Auszahlungsgebühren (0 $ ACH bis 50 $ Wire) und Wechselkursverluste mitkalkulieren."],
+              ],
+            },
+            es: {
+              h2: "Comisión variable de Upwork (0%–15%) explicada",
+              p: "Upwork reemplazó sus antiguos niveles por una comisión variable de 0% a 15% (la mayoría ronda el 10%), visible antes de enviar tu propuesta y fija durante todo el contrato.",
+              formula: "Neto = Contrato - (Contrato × Tarifa%) - Connects ($0.15 c/u) - Tarifa de retiro - FX%",
+              bullets: [
+                ["Fija por contrato:", "La tarifa exacta se bloquea al aceptar el contrato y no cambia."],
+                ["Costos ocultos:", "Suma Connects, comisiones de retiro ($0 ACH a $50 Wire) y cambio de divisas."],
+              ],
+            },
+            fr: {
+              h2: "Frais variables Upwork (0%–15%) expliqués",
+              p: "Upwork applique désormais des frais freelances variables de 0% à 15% (souvent autour de 10%), affichés avant la proposition et verrouillés pour toute la durée du contrat.",
+              formula: "Net = Montant contrat - (Montant × Taux%) - Connects (0,15 $) - Frais de retrait - FX%",
+              bullets: [
+                ["Verrouillé par contrat :", "Le taux exact est indiqué avant soumission et reste fixe."],
+                ["Frais annexes :", "Intégrez les Connects, frais de retrait (0 $ ACH à 50 $ virement) et le change."],
+              ],
+            },
+          },
+          "/fiverr-fee-calculator": {
+            zh: {
+              h2: "Fiverr 卖家固定 20% 佣金与买家费用全拆解",
+              p: "Fiverr 对所有卖家统一收取固定 20% 佣金，涵盖基础 Gig 订单、加购项（Gig Extras）乃至客户打赏的小费，没有任何大额阶梯减免。",
+              formula: "卖家净到手 = (基础价格 + 加购/小费) × 80% - 站内广告 - 提现手续费 - 汇损%",
+              bullets: [
+                ["买家另付 5.5% 服务费：", "客户结账时需额外支付 5.5%（百美元以下另加约 $3 小额费），不从你 80% 中扣，但会影响客户下单门槛。"],
+                ["14 天结算期：", "普通卖家资金需等待 14 天清算才能提现（高等级或 Pro 卖家可缩短至 7 天）。"],
+              ],
+            },
+            ja: {
+              h2: "Fiverr 出品者 20% 手数料と購入者手数料の内訳",
+              p: "Fiverr は基本料金・追加オプション・チップを含むすべての売上に一律 20% の出品者手数料を課します（ボリューム割引なし）。",
+              formula: "出品者手取り = (Gig価格 + 追加/チップ) × 80% - 広告費 - 出金手数料 - 為替%",
+              bullets: [
+                ["購入者手数料 5.5%：", "購入者は別途 5.5%（少額注文は+$3）を支払います。"],
+                ["14日間の精算期間：", "標準出品者は完了後14日（上位レベル/Proは7日）で出金可能になります。"],
+              ],
+            },
+            de: {
+              h2: "Fiverr Verkäufer- (20%) & Käufergebühren im Überblick",
+              p: "Fiverr zieht Verkäufern pauschal 20% auf jeden Auftrag ab — inklusive Gig-Extras und Trinkgeldern, ohne Mengenrabatt.",
+              formula: "Netto = (Gig-Preis + Extras & Trinkgeld) × 80% - Promoted Gigs - Auszahlung - FX%",
+              bullets: [
+                ["Käufergebühr 5,5%:", "Kunden zahlen zusätzlich 5,5% (plus ~3 $ bei Bestellungen unter 100 $)."],
+                ["14 Tage Sperrfrist:", "Standard-Auszahlungen werden nach 14 Tagen (Top/Pro: 7 Tage) freigegeben."],
+              ],
+            },
+            es: {
+              h2: "Comisiones de Fiverr para vendedores (20%) y compradores",
+              p: "Fiverr cobra una comisión fija del 20% a los vendedores en cada pedido, incluyendo Gig Extras y propinas, sin descuentos por volumen.",
+              formula: "Neto vendedor = (Precio + Extras/Propinas) × 80% - Anuncios - Retiro - FX%",
+              bullets: [
+                ["Tarifa comprador 5.5%:", "El cliente paga 5.5% adicional (+ $3 en pedidos menores a $100)."],
+                ["Retención de 14 días:", "Los fondos se liberan en 14 días (7 días para niveles superiores o Pro)."],
+              ],
+            },
+            fr: {
+              h2: "Frais Fiverr vendeur (20%) et acheteur détaillés",
+              p: "Fiverr prélève une commission fixe de 20% sur chaque commande vendeur, y compris les Gig Extras et les pourboires, sans palier dégressif.",
+              formula: "Net vendeur = (Prix + Extras/Pourboires) × 80% - Publicité - Retrait - FX%",
+              bullets: [
+                ["Frais acheteur 5,5% :", "Le client paie 5,5% en plus (+ 3 $ sous 100 $)."],
+                ["Délai de 14 jours :", "Les fonds sont disponibles après 14 jours (7 jours pour vendeurs éligibles/Pro)."],
+              ],
+            },
+          },
+          "/youtube-money-calculator": {
+            zh: {
+              h2: "YouTube 合作伙伴计划分成与 W-8BEN 跨境税率解析",
+              p: "加入 YPP 后，长视频创作者可拿 55% 广告净收入，YouTube Shorts 短视频拿创作者池分配额的 45%。非美国创作者还会遇到美国观众 W-8BEN 预提税。",
+              formula: "创作者 AdSense 收入 = (播放量 / 1,000) × RPM | 美国预提税 = AdSense 收入 × 美国观众占比% × 协定税率 (0%–30%)",
+              bullets: [
+                ["长视频 vs Shorts RPM 差距大：", "长视频 RPM 常见 $2–$12+，而 Shorts 通常在每千次播放 $0.01–$0.10 之间。"],
+                ["W-8BEN 仅扣美国观众份额：", "提交 W-8BEN 后，中国大陆创作者仅对美国观众产生的收益按 10% 预扣（英/日/加/德为 0%）。"],
+              ],
+            },
+            ja: {
+              h2: "YouTube 収益分配（55% / 45%）と W-8BEN 源泉徴収",
+              p: "YPP では通常動画の広告収益の 55%、YouTube ショートのクリエイタープール配分の 45% がクリエイターに支払われます。",
+              formula: "AdSense 収益 = (再生回数 / 1,000) × RPM | 米国源泉税 = AdSense × 米国視聴者率% × 条約税率",
+              bullets: [
+                ["通常動画とショートのRPM差：", "通常動画は $2〜$12+、ショートは 1,000 再生あたり $0.01〜$0.10 が目安です。"],
+                ["W-8BEN 条約適用：", "日本居住者は日米租税条約により米国視聴者分の源泉徴収が 0% になります。"],
+              ],
+            },
+            de: {
+              h2: "YouTube YPP-Umsatzbeteiligung & W-8BEN Steuerlogik",
+              p: "Im YouTube-Partnerprogramm erhalten Creator 55% der Werbeeinnahmen bei Langformat-Videos und 45% aus dem Shorts-Creator-Pool.",
+              formula: "AdSense-Anteil = (Aufrufe / 1.000) × RPM | US-Steuer = AdSense × US-Anteil% × Abkommenssatz",
+              bullets: [
+                ["Langformat vs. Shorts RPM:", "Langformat liegt oft bei 2–12 $+ RPM, Shorts meist bei 0,01–0,10 $ pro 1.000 Aufrufe."],
+                ["W-8BEN Vorteil:", "Mit W-8BEN entfällt für Deutschland/UK/Kanada die US-Quellensteuer (0%)."],
+              ],
+            },
+            es: {
+              h2: "Reparto de ingresos en YouTube (55% / 45%) y W-8BEN",
+              p: "En YPP, los creadores reciben el 55% en videos largos y el 45% de su parte asignada del fondo de YouTube Shorts.",
+              formula: "AdSense creador = (Vistas / 1,000) × RPM | Retención EE.UU. = AdSense × % EE.UU. × Tratado",
+              bullets: [
+                ["RPM largos vs Shorts:", "Videos largos suelen rendir $2–$12+ RPM; Shorts rondan $0.01–$0.10 por cada 1,000 vistas."],
+                ["Solo audiencia EE.UU.:", "Con el formulario W-8BEN, la retención fiscal se aplica únicamente a vistas de Estados Unidos."],
+              ],
+            },
+            fr: {
+              h2: "Partage des revenus YouTube (55% / 45%) et taxe W-8BEN",
+              p: "Dans le programme YPP, les créateurs perçoivent 55% sur les vidéos longues et 45% de leur part du pool YouTube Shorts.",
+              formula: "Revenu AdSense = (Vues / 1 000) × RPM | Retenue US = AdSense × % vues US × Convention",
+              bullets: [
+                ["RPM longues vs Shorts :", "Les vidéos longues rapportent souvent 2–12 $+ RPM contre 0,01–0,10 $ pour les Shorts."],
+                ["Retenue limitée aux vues US :", "Le formulaire W-8BEN limite la retenue fiscale aux seuls revenus issus des spectateurs américains."],
+              ],
+            },
+          },
+          "/stripe-paypal-fee-calculator": {
+            zh: {
+              h2: "Stripe vs. PayPal 官方美区商业收款费率对比",
+              p: "对于出海 SaaS、独立开发者与外贸收款，支付通道手续费会在每笔订单上持续复利。同金额下对比 Stripe、PayPal 与 ACH 扣款，往往一年能省下数千美元。",
+              formula: "Stripe 美区卡 = 2.9% + $0.30 | Stripe ACH = min(0.8%, $5.00 封顶) | PayPal Checkout = 3.49% + $0.49",
+              bullets: [
+                ["国际卡附加费：", "Stripe 与 PayPal 对国际卡均额外加收 +1.5%，若涉及跨币种结算还会叠加汇损。"],
+                ["大额账单优先用 ACH：", "一笔 $2,000 美区客户账单，用 PayPal Checkout 要扣 $70.29，换成 Stripe ACH 封顶仅 $5.00，单笔立省 $65.29。"],
+              ],
+            },
+            ja: {
+              h2: "Stripe vs PayPal 公式米国決済手数料の比較",
+              p: "SaaS や越境ECでは決済手数料の差が年間で大きなコストになります。カード・ACH・国際決済の公式料率を並べて比較できます。",
+              formula: "Stripe 米国カード = 2.9% + $0.30 | Stripe ACH = 0.8% (上限 $5) | PayPal Checkout = 3.49% + $0.49",
+              bullets: [
+                ["国際カード加算：", "Stripe・PayPal ともに国際カードは +1.5%（通貨換算時はさらに為替手数料）が加算されます。"],
+                ["高額請求は ACH：", "$2,000 の請求では Stripe ACH（上限 $5）が PayPal Checkout（$70.29）より $65.29 お得です。"],
+              ],
+            },
+            de: {
+              h2: "Stripe vs. PayPal: Offizielle US-Gebühren im Vergleich",
+              p: "Vergleichen Sie offizielle US-Karten-, ACH- und Auslandsgebühren von Stripe und PayPal inklusive exakter Rückrechnung.",
+              formula: "Stripe US-Karte = 2,9% + 0,30 $ | Stripe ACH = max. 5,00 $ (0,8%) | PayPal Checkout = 3,49% + 0,49 $",
+              bullets: [
+                ["Internationale Karten:", "Sowohl Stripe als auch PayPal berechnen +1,5% für internationale Karten plus Währungsumrechnung."],
+                ["Hohe Rechnungen per ACH:", "Bei 2.000 $ spart Stripe ACH (5 $ Deckel) genau 65,29 $ gegenüber PayPal Checkout."],
+              ],
+            },
+            es: {
+              h2: "Comparativa oficial de comisiones Stripe vs. PayPal (EE.UU.)",
+              p: "Compara tarifas oficiales de tarjetas, ACH y pagos internacionales en Stripe y PayPal con cálculo inverso exacto.",
+              formula: "Stripe Tarjeta = 2.9% + $0.30 | Stripe ACH = máx. $5.00 (0.8%) | PayPal Checkout = 3.49% + $0.49",
+              bullets: [
+                ["Tarjetas internacionales:", "Tanto Stripe como PayPal añaden +1.5% en tarjetas internacionales más conversión de divisa."],
+                ["Ahorro en facturas altas:", "En una factura de $2,000, Stripe ACH ($5 tope) ahorra $65.29 frente a PayPal Checkout."],
+              ],
+            },
+            fr: {
+              h2: "Comparatif officiel des frais Stripe vs. PayPal (US)",
+              p: "Comparez les frais cartes, ACH et internationaux de Stripe et PayPal ainsi que le montant exact à facturer en calcul inversé.",
+              formula: "Stripe Carte US = 2,9% + 0,30 $ | Stripe ACH = max 5,00 $ (0,8%) | PayPal Checkout = 3,49% + 0,49 $",
+              bullets: [
+                ["Cartes internationales :", "Stripe et PayPal ajoutent +1,5% sur les cartes internationales plus la conversion."],
+                ["Factures élevées en ACH :", "Sur 2 000 $, Stripe ACH (plafond 5 $) économise 65,29 $ par rapport à PayPal Checkout."],
+              ],
+            },
+          },
+        });
         if (isNativeStaticEn) {
           deepEl.innerHTML = deepEl.dataset.origHtml;
         } else if (state.lang === "en" || !deepI18n[slug] || !deepI18n[slug][state.lang]) {
@@ -3868,6 +4161,11 @@
             "/gumroad-fee-calculator": "真实算例（$29 数字商品 × 100 单 = $2,900）：直销扣 10%+$0.50（$340）与卡费（$114.10），实收约 $2,445.90（84.3%）；若走 Discover 发现页（30% = -$870），仅剩 $2,030.00（70.0%），相差 $415.90。",
             "/whop-fee-calculator": "真实算例（$49 会员 × 100 人 = $4,900/月）：直销 0% 平台费仅扣卡费 $162.30，实收 $4,737.70（96.7%）；市场渠道 3%（-$147）实收 $4,590.70（93.7%）。",
             "/patreon-fee-calculator": "真实算例（$10 档位 × 200 会员 = $2,000/月）：网页端订阅扣标准 10%（-$200）与支付费（-$118）实收 $1,682/月（84.1%）；若走苹果 iOS App 内订阅且未加价（-30%），将骤降至 $1,082/月（54.1%）。",
+            "/tiktok-shop-fee-calculator": "真实算例（$35 美区商品 × 100 单 = $3,500）：扣 6% 平台佣金（-$210）、10% 达人佣金（-$350）、$9 货本（-$900）、$5.50 物流（-$550）及 1.5% 汇损（-$44.10），广告前净利 $1,445.90（盈亏平衡 ROAS 2.42x）。",
+            "/upwork-fee-calculator": "真实算例（$1,000 固定合同，10% 锁定费率）：扣 Upwork 服务费 -$100、12 个 Connects（-$1.80）及 1.5% 汇损（-$13.50），实收 $884.70。若想净拿满 $1,000，需报价 $1,130.06。",
+            "/fiverr-fee-calculator": "真实算例（10 单 × $100 = $1,000）：Fiverr 固定抽 20%（-$200），PayPal 提现 $0、2% 汇损（-$16），实收 $784.00（每单 $78.40），客户实际结账约 $105.50/单。",
+            "/youtube-money-calculator": "真实算例（10 万长视频播放，$4.00 RPM）：创作者 AdSense 分成 $400.00（占总广告收入 $727.27 的 55%）；35% 美国观众按 10% 协定预扣 -$14.00、1.5% 汇损 -$5.79，月到手 $380.21（年约 $4,562）。",
+            "/stripe-paypal-fee-calculator": "真实算例（50 笔 × $100 = $5,000）：Stripe 美区卡扣 $160.00（实收 $4,840.00），PayPal Checkout 扣 $199.00（实收 $4,801.00）——同流水 Stripe 直接多省 $39.00。",
           };
           const exHtml = (state.lang === "zh" && exZh[slug]) ? `<div class="worked-example">${escapeHtml(exZh[slug])}</div>` : "";
           deepEl.innerHTML = `

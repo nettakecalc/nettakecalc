@@ -1511,6 +1511,8 @@
        FORMATFUSE-INSPIRED DARK / LIGHT STUDIO THEME & BENTO HUB (2027)
        ========================================================================= */
     body.theme-dark {
+      background: #0B0F19;
+      color: #F8FAFC;
       --bg: #0B0F19;
       --surface: #111827;
       --surface-alt: #161F31;
@@ -1530,6 +1532,16 @@
       --rose-soft: rgba(251, 113, 133, 0.12);
       --rose-border: rgba(251, 113, 133, 0.35);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 16px 36px -18px rgba(0, 0, 0, 0.65);
+    }
+    body.theme-dark .platform-tab-more {
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #CBD5E1;
+      background: rgba(17, 24, 39, 0.7);
+    }
+    body.theme-dark .platform-tab-more:hover {
+      border-color: #10B981;
+      color: #F8FAFC;
+      background: #161F31;
     }
     body.theme-dark .site-header {
       background: rgba(11, 15, 25, 0.86);

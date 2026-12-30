@@ -1394,6 +1394,10 @@
     .nav-dropdown.open .nav-menu {
       display: flex;
     }
+    .nav-dropdown:last-child .nav-menu {
+      left: auto;
+      right: 0;
+    }
     .nav-item {
       display: flex;
       flex-direction: column;

@@ -1695,10 +1695,170 @@
       };
     }
 
+    const NEW_I18N = {
+      en: {
+        allTools: "All 11 Tools ↓",
+        tkPrice: "Item Price (USD)", tkQty: "Monthly Orders", tkReg: "TikTok Shop Region & Category Rate",
+        tkCogs: "Product Cost / COGS ($)", tkAff: "Creator Affiliate Commission (%)",
+        tkDisc: "Seller Discount / Coupon ($)", tkBship: "Buyer-Paid Shipping ($)",
+        tkFulfill: "Your Shipping / FBT Cost ($)", tkAds: "Ad Spend per Order ($)",
+        tkWfGross: "Gross Order Value", tkWfDisc: "Seller Discount", tkWfRef: "TikTok Shop Referral Fee",
+        tkWfAff: "Creator Affiliate Commission", tkWfCogs: "Product Cost (COGS)",
+        tkWfFulfill: "Shipping & Fulfillment Cost", tkWfAds: "Ad Spend (Spark / Shop Ads)", tkWfNet: "Estimated Net Profit",
+        tkRoas: (roas, maxAd) => `Break-even ROAS: ${roas}x (max ad spend per order before loss: ${maxAd}).`,
+        upAmt: "Contract / Invoice Amount (USD)", upFee: "Upwork Variable Service Fee (0%–15%)",
+        upWd: "Withdrawal Method", upConn: "Connects Spent ($0.15 each)",
+        upWfGross: "Contract Gross Amount", upWfFee: "Upwork Variable Service Fee", upWfConn: "Connects Cost", upWfWd: "Withdrawal Fee",
+        upRev: (net, quote) => `Reverse Quote: To take home ${net} net, quote ${quote} (Upwork locks your 0%–15% variable contract fee when you submit a proposal).`,
+        fivPrice: "Gig Price (USD)", fivQty: "Completed Orders", fivExt: "Extras & Tips per Order ($)",
+        fivWd: "Withdrawal Method", fivAds: "Promoted Gigs Ad Spend ($)",
+        fivWfGross: "Gross Orders + Extras/Tips", fivWfFee: "Fiverr Seller Commission (Flat 20%)", fivWfAds: "Promoted Gigs Ad Spend",
+        fivCallout: (buyer, small, net, rev) => `Buyer Total Reference: Client pays ~${buyer}/order (incl. 5.5% buyer fee${small ? " + $3 small-order fee" : ""}). To net ${net} before withdrawal, list at ${rev}.`,
+        ytFmt: "Content Format & YPP Split", ytLong: "Long-Form Videos (55% Creator Share)", ytShorts: "YouTube Shorts (45% Shorts Creator Pool)",
+        ytViews: "Monthly Views", ytRpm: "Creator RPM ($ per 1,000 views)", ytTreaty: "W-8BEN Tax Treaty (US Viewers Only)", ytUs: "US Audience Share (%)",
+        ytWfGross: "Estimated Gross Ad Revenue (Pre-Split)", ytWfCut: "YouTube Platform Share", ytWfCreator: "Creator AdSense Share", ytWfW8: "US Viewer W-8BEN Withholding",
+        ytCallout: (yr) => `Projected annual net at this monthly pace: ${yr}/yr. Under YouTube Chapter 3 W-8BEN rules, US tax withholding applies only to earnings from US viewers.`,
+        spAmt: "Payment Amount (USD)", spQty: "Number of Transactions", spPreset: "Processor & Official Rate",
+        spWfGross: "Gross Charge Volume", spWfProc: "Processing Fee",
+        spCallout: (net, rev, qty, unit, diff) => `Reverse Charge: To net ${net} per payment, charge ${rev}. On ${qty} × ${unit}, Stripe US Card saves ${diff} vs PayPal Checkout.`,
+      },
+      zh: {
+        allTools: "全部 11 个工具 ↓",
+        tkPrice: "商品售价 (USD)", tkQty: "订单数量", tkReg: "站点与类目佣金档位",
+        tkCogs: "单件采购成本 (COGS)", tkAff: "达人分销佣金 (%)",
+        tkDisc: "卖家优惠券/折扣 ($)", tkBship: "买家支付运费 ($)",
+        tkFulfill: "实际物流/FBT 成本 ($)", tkAds: "单笔广告成本 ($)",
+        tkWfGross: "订单总金额（含买家运费）", tkWfDisc: "卖家优惠折扣", tkWfRef: "TikTok Shop 平台佣金",
+        tkWfAff: "达人分销佣金", tkWfCogs: "商品采购成本 (COGS)",
+        tkWfFulfill: "履约与物流成本 (FBT/自发货)", tkWfAds: "广告投放成本 (Ads)", tkWfNet: "预计净利润",
+        tkRoas: (roas, maxAd) => `盈亏平衡 ROAS：${roas}x（单笔盈亏平衡广告预算：${maxAd}）。`,
+        upAmt: "合同/账单金额 (USD)", upFee: "Upwork 浮动服务费率 (0%–15%)",
+        upWd: "提现方式", upConn: "消耗 Connects 数量 ($0.15/个)",
+        upWfGross: "合同总金额", upWfFee: "Upwork 浮动服务费", upWfConn: "Connects 投标成本", upWfWd: "提现手续费",
+        upRev: (net, quote) => `反推报价：若想实际净到手 ${net}，建议向客户报价 ${quote}（Upwork 现行 0%–15% 浮动费率在签合同时锁定）。`,
+        fivPrice: "服务定价 (Gig Price, USD)", fivQty: "订单数量", fivExt: "单笔加购/小费 (Extras & Tips)",
+        fivWd: "提现方式", fivAds: "Promoted Gigs 广告支出 ($)",
+        fivWfGross: "订单总金额（含加购与小费）", fivWfFee: "Fiverr 卖家佣金 (固定 20%)", fivWfAds: "Fiverr Promoted Gigs 广告",
+        fivCallout: (buyer, small, net, rev) => `买家实付参考：单笔约 ${buyer}（含 5.5% 买家服务费${small ? " + $3 小额费" : ""}）。若单笔想净收 ${net}，建议定价 ${rev}。`,
+        ytFmt: "视频类型与官方分成", ytLong: "长视频 Watch Page（创作者分成 55%）", ytShorts: "YouTube Shorts 短视频（创作者池 45%）",
+        ytViews: "月度播放量 (Views)", ytRpm: "千次播放净收入 RPM ($)", ytTreaty: "W-8BEN 税收协定（仅扣美国观众部分）", ytUs: "美国观众占比 (%)",
+        ytWfGross: "估算广告总收入（YouTube 分成前）", ytWfCut: "YouTube 平台抽成", ytWfCreator: "创作者 AdSense 分成", ytWfW8: "美国观众 W-8BEN 预提税",
+        ytCallout: (yr) => `按此播放量预估年收入：${yr}/年。非美国创作者提交 W-8BEN 后，仅对美国观众产生的收益按协定税率预扣（中国大陆 10%，英/日/加/德 0%）。`,
+        spAmt: "单笔收款金额 (USD)", spQty: "交易笔数", spPreset: "支付通道与官方费率",
+        spWfGross: "收款总金额", spWfProc: "支付通道手续费",
+        spCallout: (net, rev, qty, unit, diff) => `反推收费：单笔想净收 ${net}，应向客户收取 ${rev}。同金额 ${qty} × ${unit} 下，Stripe 美区卡比 PayPal Checkout 少扣 ${diff}。`,
+      },
+      ja: {
+        allTools: "全11ツール ↓",
+        tkPrice: "商品価格 (USD)", tkQty: "月間注文数", tkReg: "TikTok Shop 地域・カテゴリー料率",
+        tkCogs: "商品原価 / COGS ($)", tkAff: "アフィリエイト報酬 (%)",
+        tkDisc: "セラー割引 / クーポン ($)", tkBship: "購入者負担送料 ($)",
+        tkFulfill: "配送・FBT コスト ($)", tkAds: "注文あたり広告費 ($)",
+        tkWfGross: "注文総額", tkWfDisc: "セラー割引", tkWfRef: "TikTok Shop 手数料",
+        tkWfAff: "クリエイター報酬", tkWfCogs: "商品原価 (COGS)",
+        tkWfFulfill: "配送・フルフィルメント費", tkWfAds: "広告費 (Spark / Shop Ads)", tkWfNet: "推定純利益",
+        tkRoas: (roas, maxAd) => `損益分岐 ROAS：${roas}x（1注文あたりの広告費上限：${maxAd}）。`,
+        upAmt: "契約・請求金額 (USD)", upFee: "Upwork 変動サービス手数料 (0%–15%)",
+        upWd: "出金方法", upConn: "使用 Connects 数 ($0.15/個)",
+        upWfGross: "契約総額", upWfFee: "Upwork 変動手数料", upWfConn: "Connects 費用", upWfWd: "出金手数料",
+        upRev: (net, quote) => `逆算見積もり：手取り ${net} を確保するには ${quote} を提示してください（契約開始時に0%–15%の手数料が固定されます）。`,
+        fivPrice: "サービス価格 (USD)", fivQty: "完了注文数", fivExt: "オプション・チップ ($/件)",
+        fivWd: "出金方法", fivAds: "Promoted Gigs 広告費 ($)",
+        fivWfGross: "注文総額（オプション・チップ含む）", fivWfFee: "Fiverr 出品者手数料 (一律 20%)", fivWfAds: "Promoted Gigs 広告費",
+        fivCallout: (buyer, small, net, rev) => `購入者支払額の目安：約 ${buyer}/件（5.5%手数料${small ? " + $3少額手数料" : ""}含む）。出金前に ${net} を残すには ${rev} で出品してください。`,
+        ytFmt: "動画形式とYPP分配率", ytLong: "通常動画 Watch Page（クリエイター 55%）", ytShorts: "YouTube ショート（クリエイタープール 45%）",
+        ytViews: "月間再生回数", ytRpm: "クリエイター RPM（1,000再生あたり $）", ytTreaty: "W-8BEN 租税条約（米国視聴者分のみ）", ytUs: "米国視聴者比率 (%)",
+        ytWfGross: "推定総広告収益（分配前）", ytWfCut: "YouTube 取り分", ytWfCreator: "クリエイター AdSense 取り分", ytWfW8: "米国視聴者分 W-8BEN 源泉徴収",
+        ytCallout: (yr) => `このペースでの年間推定手取り：${yr}/年。W-8BEN 提出時は米国視聴者からの収益のみ源泉徴収対象となります。`,
+        spAmt: "1件あたり決済額 (USD)", spQty: "取引件数", spPreset: "決済手段と公式料率",
+        spWfGross: "総決済額", spWfProc: "決済手数料",
+        spCallout: (net, rev, qty, unit, diff) => `逆算請求額：1件あたり ${net} の手取りには ${rev} を請求。${qty} × ${unit} では Stripe が PayPal Checkout より ${diff} お得です。`,
+      },
+      de: {
+        allTools: "Alle 11 Tools ↓",
+        tkPrice: "Artikelpreis (USD)", tkQty: "Monatliche Bestellungen", tkReg: "TikTok Shop Region & Gebührensatz",
+        tkCogs: "Wareneinsatz / COGS ($)", tkAff: "Creator-Affiliate-Provision (%)",
+        tkDisc: "Händlerrabatt / Gutschein ($)", tkBship: "Käufer-Versandkosten ($)",
+        tkFulfill: "Versand- / FBT-Kosten ($)", tkAds: "Werbekosten pro Bestellung ($)",
+        tkWfGross: "Brutto-Bestellwert", tkWfDisc: "Händlerrabatt", tkWfRef: "TikTok Shop Vermittlungsgebühr",
+        tkWfAff: "Creator-Affiliate-Provision", tkWfCogs: "Wareneinsatz (COGS)",
+        tkWfFulfill: "Versand & Fulfillment", tkWfAds: "Werbeausgaben (Ads)", tkWfNet: "Geschätzter Nettogewinn",
+        tkRoas: (roas, maxAd) => `Break-even-ROAS: ${roas}x (max. Werbebudget pro Bestellung: ${maxAd}).`,
+        upAmt: "Auftrags- / Rechnungsbetrag (USD)", upFee: "Variable Upwork-Gebühr (0%–15%)",
+        upWd: "Auszahlungsmethode", upConn: "Verbrauchte Connects ($0,15/St.)",
+        upWfGross: "Brutto-Auftragswert", upWfFee: "Upwork Servicegebühr", upWfConn: "Connects-Kosten", upWfWd: "Auszahlungsgebühr",
+        upRev: (net, quote) => `Rückwärts-Kalkulation: Für ${net} netto sollten Sie ${quote} anbieten (Upwork fixiert die 0%–15% Gebühr pro Vertrag).`,
+        fivPrice: "Gig-Preis (USD)", fivQty: "Abgeschlossene Aufträge", fivExt: "Extras & Trinkgeld pro Auftrag ($)",
+        fivWd: "Auszahlungsmethode", fivAds: "Promoted Gigs Werbekosten ($)",
+        fivWfGross: "Brutto-Aufträge + Extras/Trinkgeld", fivWfFee: "Fiverr Verkäuferprovision (20% pauschal)", fivWfAds: "Promoted Gigs Werbung",
+        fivCallout: (buyer, small, net, rev) => `Käuferpreis-Hinweis: Kunde zahlt ca. ${buyer}/Auftrag (inkl. 5,5% Käufergebühr${small ? " + 3 $ Kleinbetrag" : ""}). Für ${net} netto listen Sie für ${rev}.`,
+        ytFmt: "Videoformat & YPP-Anteil", ytLong: "Langformat-Videos (55% Creator-Anteil)", ytShorts: "YouTube Shorts (45% Shorts-Pool)",
+        ytViews: "Monatliche Aufrufe", ytRpm: "Creator-RPM ($ pro 1.000 Aufrufe)", ytTreaty: "W-8BEN Steuerabkommen (nur US-Zuschauer)", ytUs: "US-Zuschaueranteil (%)",
+        ytWfGross: "Geschätzte Brutto-Werbeeinnahmen", ytWfCut: "YouTube Plattformanteil", ytWfCreator: "Creator AdSense-Anteil", ytWfW8: "US-Quellensteuer (W-8BEN)",
+        ytCallout: (yr) => `Hochgerechnetes Jahresnetto: ${yr}/Jahr. Mit W-8BEN gilt die US-Quellensteuer nur für Einnahmen von US-Zuschauern.`,
+        spAmt: "Zahlungsbetrag (USD)", spQty: "Anzahl Transaktionen", spPreset: "Zahlungsanbieter & Tarif",
+        spWfGross: "Brutto-Zahlungsvolumen", spWfProc: "Transaktionsgebühr",
+        spCallout: (net, rev, qty, unit, diff) => `Rückrechnung: Für ${net} netto pro Zahlung berechnen Sie ${rev}. Bei ${qty} × ${unit} spart Stripe US ${diff} gegenüber PayPal Checkout.`,
+      },
+      es: {
+        allTools: "Ver 11 herramientas ↓",
+        tkPrice: "Precio del producto (USD)", tkQty: "Pedidos mensuales", tkReg: "Región y comisión de TikTok Shop",
+        tkCogs: "Costo del producto / COGS ($)", tkAff: "Comisión de afiliados (%)",
+        tkDisc: "Descuento del vendedor ($)", tkBship: "Envío pagado por comprador ($)",
+        tkFulfill: "Tu costo de envío / FBT ($)", tkAds: "Gasto en anuncios por pedido ($)",
+        tkWfGross: "Valor bruto del pedido", tkWfDisc: "Descuento del vendedor", tkWfRef: "Comisión de TikTok Shop",
+        tkWfAff: "Comisión de creadores afiliados", tkWfCogs: "Costo del producto (COGS)",
+        tkWfFulfill: "Costo de envío y logística", tkWfAds: "Gasto en anuncios (Ads)", tkWfNet: "Beneficio neto estimado",
+        tkRoas: (roas, maxAd) => `ROAS de equilibrio: ${roas}x (gasto publicitario máx. por pedido: ${maxAd}).`,
+        upAmt: "Monto del contrato (USD)", upFee: "Comisión variable Upwork (0%–15%)",
+        upWd: "Método de retiro", upConn: "Connects gastados ($0.15 c/u)",
+        upWfGross: "Monto bruto del contrato", upWfFee: "Comisión variable Upwork", upWfConn: "Costo de Connects", upWfWd: "Tarifa de retiro",
+        upRev: (net, quote) => `Cotización inversa: Para recibir ${net} netos, cotiza ${quote} (Upwork fija la tarifa 0%–15% al enviar la propuesta).`,
+        fivPrice: "Precio del Gig (USD)", fivQty: "Pedidos completados", fivExt: "Extras y propinas por pedido ($)",
+        fivWd: "Método de retiro", fivAds: "Gasto en Promoted Gigs ($)",
+        fivWfGross: "Pedidos brutos + Extras/Propinas", fivWfFee: "Comisión Fiverr vendedor (20% fija)", fivWfAds: "Anuncios Promoted Gigs",
+        fivCallout: (buyer, small, net, rev) => `Referencia comprador: El cliente paga ~${buyer}/pedido (incl. 5.5% tarifa${small ? " + $3 pedido pequeño" : ""}). Para ganar ${net} netos, publica a ${rev}.`,
+        ytFmt: "Formato y reparto YPP", ytLong: "Videos largos (55% creador)", ytShorts: "YouTube Shorts (45% fondo Shorts)",
+        ytViews: "Vistas mensuales", ytRpm: "RPM del creador ($ por 1,000 vistas)", ytTreaty: "Tratado fiscal W-8BEN (solo audiencia EE.UU.)", ytUs: "Porcentaje audiencia EE.UU. (%)",
+        ytWfGross: "Ingresos publicitarios brutos", ytWfCut: "Parte de YouTube", ytWfCreator: "Parte AdSense del creador", ytWfW8: "Retención W-8BEN (audiencia EE.UU.)",
+        ytCallout: (yr) => `Ingreso neto anual estimado: ${yr}/año. Con W-8BEN, la retención de EE.UU. aplica solo a vistas de Estados Unidos.`,
+        spAmt: "Monto del pago (USD)", spQty: "Número de transacciones", spPreset: "Procesador y tarifa oficial",
+        spWfGross: "Volumen bruto cobrado", spWfProc: "Comisión de procesamiento",
+        spCallout: (net, rev, qty, unit, diff) => `Cobro inverso: Para recibir ${net} netos por pago, cobra ${rev}. En ${qty} × ${unit}, Stripe US ahorra ${diff} frente a PayPal Checkout.`,
+      },
+      fr: {
+        allTools: "Les 11 outils ↓",
+        tkPrice: "Prix du produit (USD)", tkQty: "Commandes mensuelles", tkReg: "Région et commission TikTok Shop",
+        tkCogs: "Coût produit / COGS ($)", tkAff: "Commission créateur affilié (%)",
+        tkDisc: "Remise vendeur / Coupon ($)", tkBship: "Frais de port acheteur ($)",
+        tkFulfill: "Votre coût d'expédition / FBT ($)", tkAds: "Budget pub par commande ($)",
+        tkWfGross: "Valeur brute de commande", tkWfDisc: "Remise vendeur", tkWfRef: "Commission TikTok Shop",
+        tkWfAff: "Commission créateur affilié", tkWfCogs: "Coût produit (COGS)",
+        tkWfFulfill: "Expédition & logistique", tkWfAds: "Dépenses publicitaires", tkWfNet: "Bénéfice net estimé",
+        tkRoas: (roas, maxAd) => `ROAS seuil de rentabilité : ${roas}x (budget pub max par commande : ${maxAd}).`,
+        upAmt: "Montant du contrat (USD)", upFee: "Frais variables Upwork (0%–15%)",
+        upWd: "Méthode de retrait", upConn: "Connects utilisés (0,15 $/unité)",
+        upWfGross: "Montant brut du contrat", upWfFee: "Frais variables Upwork", upWfConn: "Coût des Connects", upWfWd: "Frais de retrait",
+        upRev: (net, quote) => `Devis inversé : Pour toucher ${net} nets, facturez ${quote} (Upwork verrouille le taux 0%–15% par contrat).`,
+        fivPrice: "Prix du Gig (USD)", fivQty: "Commandes terminées", fivExt: "Extras et pourboires par commande ($)",
+        fivWd: "Méthode de retrait", fivAds: "Budget Promoted Gigs ($)",
+        fivWfGross: "Commandes brutes + Extras/Pourboires", fivWfFee: "Commission vendeur Fiverr (20% fixe)", fivWfAds: "Publicité Promoted Gigs",
+        fivCallout: (buyer, small, net, rev) => `Total acheteur estimé : ~${buyer}/commande (incl. 5,5% frais${small ? " + 3 $ petite commande" : ""}). Pour ${net} nets, affichez ${rev}.`,
+        ytFmt: "Format vidéo et partage YPP", ytLong: "Vidéos longues (55% créateur)", ytShorts: "YouTube Shorts (45% pool Shorts)",
+        ytViews: "Vues mensuelles", ytRpm: "RPM créateur ($ pour 1 000 vues)", ytTreaty: "Convention fiscale W-8BEN (vues US)", ytUs: "Part d'audience US (%)",
+        ytWfGross: "Revenus pub bruts estimés", ytWfCut: "Part YouTube", ytWfCreator: "Part AdSense créateur", ytWfW8: "Retenue W-8BEN (vues US)",
+        ytCallout: (yr) => `Revenu net annuel estimé : ${yr}/an. Avec le formulaire W-8BEN, la retenue US s'applique uniquement aux vues américaines.`,
+        spAmt: "Montant du paiement (USD)", spQty: "Nombre de transactions", spPreset: "Processeur et tarif officiel",
+        spWfGross: "Volume brut encaissé", spWfProc: "Frais de traitement",
+        spCallout: (net, rev, qty, unit, diff) => `Calcul inversé : Pour toucher ${net} nets, facturez ${rev}. Sur ${qty} × ${unit}, Stripe US économise ${diff} vs PayPal Checkout.`,
+      },
+    };
+    function nt() { return NEW_I18N[state.lang] || NEW_I18N.en; }
+
     function calcTikTok() {
       const tk = state.tiktok;
       const L = t();
-      const isZh = state.lang === "zh";
+      const N = nt();
       const reg = PLATFORM_CONFIG.tiktok.regions[tk.region] || PLATFORM_CONFIG.tiktok.regions.us_std;
       const qty = Math.max(1, Math.round(tk.qty));
       const itemNet = Math.max(0, tk.price - tk.sellerDiscount);
@@ -1715,26 +1875,24 @@
       const net = feeBase - referralFee - affiliateFee - cogsTotal - fulfillTotal - adTotal - fxAmt;
 
       const rows = [
-        { label: isZh ? "订单总金额（含买家运费）" : "Gross Order Value", note: `${qty} × $${(tk.price + tk.buyerShip).toFixed(2)}`, amt: orderGross, pct: 1, cls: "wf-sub" },
+        { label: N.tkWfGross, note: `${qty} × $${(tk.price + tk.buyerShip).toFixed(2)}`, amt: orderGross, pct: 1, cls: "wf-sub" },
       ];
-      if (discountTotal > 0) rows.push({ label: isZh ? "卖家优惠折扣" : "Seller Discount", amt: -discountTotal, pct: orderGross ? -discountTotal / orderGross : 0, cls: "wf-neg" });
-      rows.push({ label: `${isZh ? "TikTok Shop 平台佣金" : "TikTok Shop Referral Fee"} (${(reg.pct * 100).toFixed(0)}%)`, amt: -referralFee, pct: orderGross ? -referralFee / orderGross : 0, cls: "wf-fee" });
-      if (affiliateFee > 0) rows.push({ label: `${isZh ? "达人分销佣金" : "Creator Affiliate Commission"} (${tk.affiliatePct}%)`, amt: -affiliateFee, pct: orderGross ? -affiliateFee / orderGross : 0, cls: "wf-fee" });
-      if (cogsTotal > 0) rows.push({ label: isZh ? "商品采购成本 (COGS)" : "Product Cost (COGS)", amt: -cogsTotal, pct: orderGross ? -cogsTotal / orderGross : 0, cls: "wf-neg" });
-      if (fulfillTotal > 0) rows.push({ label: isZh ? "履约与物流成本 (FBT/自发货)" : "Shipping & Fulfillment Cost", amt: -fulfillTotal, pct: orderGross ? -fulfillTotal / orderGross : 0, cls: "wf-neg" });
-      if (adTotal > 0) rows.push({ label: isZh ? "广告投放成本 (Ads)" : "Ad Spend (Spark / Shop Ads)", amt: -adTotal, pct: orderGross ? -adTotal / orderGross : 0, cls: "wf-neg" });
+      if (discountTotal > 0) rows.push({ label: N.tkWfDisc, amt: -discountTotal, pct: orderGross ? -discountTotal / orderGross : 0, cls: "wf-neg" });
+      rows.push({ label: `${N.tkWfRef} (${(reg.pct * 100).toFixed(0)}%)`, amt: -referralFee, pct: orderGross ? -referralFee / orderGross : 0, cls: "wf-fee" });
+      if (affiliateFee > 0) rows.push({ label: `${N.tkWfAff} (${tk.affiliatePct}%)`, amt: -affiliateFee, pct: orderGross ? -affiliateFee / orderGross : 0, cls: "wf-fee" });
+      if (cogsTotal > 0) rows.push({ label: N.tkWfCogs, amt: -cogsTotal, pct: orderGross ? -cogsTotal / orderGross : 0, cls: "wf-neg" });
+      if (fulfillTotal > 0) rows.push({ label: N.tkWfFulfill, amt: -fulfillTotal, pct: orderGross ? -fulfillTotal / orderGross : 0, cls: "wf-neg" });
+      if (adTotal > 0) rows.push({ label: N.tkWfAds, amt: -adTotal, pct: orderGross ? -adTotal / orderGross : 0, cls: "wf-neg" });
       if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${tk.fx}%)`, amt: -fxAmt, pct: orderGross ? -fxAmt / orderGross : 0, cls: "wf-neg" });
-      rows.push({ label: isZh ? "预计净利润" : "Estimated Net Profit", amt: net, pct: orderGross ? net / orderGross : 0, cls: "wf-final" });
+      rows.push({ label: N.tkWfNet, amt: net, pct: orderGross ? net / orderGross : 0, cls: "wf-final" });
 
       const marginPreAds = feeBase - referralFee - affiliateFee - cogsTotal - fulfillTotal - fxAmt;
       const beRoas = marginPreAds > 0 ? (feeBase / marginPreAds) : 0;
       const callouts = [];
       if (beRoas > 0) {
         callouts.push({
-          type: net < 0 ? "warn" : "info",
-          text: isZh
-            ? `盈亏平衡 ROAS：${beRoas.toFixed(2)}x（单笔盈亏平衡广告预算：${fmtUsd(marginPreAds / qty)}）。`
-            : `Break-even ROAS: ${beRoas.toFixed(2)}x (max ad spend per order before loss: ${fmtUsd(marginPreAds / qty)}).`,
+          type: net < 0 ? "amber" : "emerald",
+          text: N.tkRoas(beRoas.toFixed(2), fmtUsd(marginPreAds / qty)),
         });
       }
 
@@ -1753,7 +1911,7 @@
     function calcUpwork() {
       const u = state.upwork;
       const L = t();
-      const isZh = state.lang === "zh";
+      const N = nt();
       const gross = Math.max(0, u.amount);
       const feeRate = clampNum(u.feePct, 0, 15, 10) / 100;
       const svcFee = gross * feeRate;
@@ -1765,11 +1923,11 @@
       const net = Math.max(0, gross - svcFee - connectsCost - wdFee - fxAmt);
 
       const rows = [
-        { label: isZh ? "合同总金额" : "Contract Gross Amount", amt: gross, pct: 1, cls: "wf-sub" },
-        { label: `${isZh ? "Upwork 浮动服务费" : "Upwork Variable Service Fee"} (${(feeRate * 100).toFixed(1)}%)`, amt: -svcFee, pct: gross ? -svcFee / gross : 0, cls: "wf-fee" },
+        { label: N.upWfGross, amt: gross, pct: 1, cls: "wf-sub" },
+        { label: `${N.upWfFee} (${(feeRate * 100).toFixed(1)}%)`, amt: -svcFee, pct: gross ? -svcFee / gross : 0, cls: "wf-fee" },
       ];
-      if (connectsCost > 0) rows.push({ label: `${isZh ? "Connects 投标成本" : "Connects Cost"} (${u.connects} × $0.15)`, amt: -connectsCost, pct: gross ? -connectsCost / gross : 0, cls: "wf-neg" });
-      if (wdFee > 0) rows.push({ label: isZh ? "提现手续费" : "Withdrawal Fee", amt: -wdFee, pct: gross ? -wdFee / gross : 0, cls: "wf-fee" });
+      if (connectsCost > 0) rows.push({ label: `${N.upWfConn} (${u.connects} × $0.15)`, amt: -connectsCost, pct: gross ? -connectsCost / gross : 0, cls: "wf-neg" });
+      if (wdFee > 0) rows.push({ label: N.upWfWd, amt: -wdFee, pct: gross ? -wdFee / gross : 0, cls: "wf-fee" });
       if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${u.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
       rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
 
@@ -1778,10 +1936,8 @@
       const callouts = [];
       if (gross > 0) {
         callouts.push({
-          type: "info",
-          text: isZh
-            ? `反推报价：若想实际净到手 ${fmtUsd(gross)}，建议向客户报价 ${fmtUsd(reverseQuote)}（Upwork 现行 0%–15% 浮动费率在签合同时锁定）。`
-            : `Reverse Quote: To take home ${fmtUsd(gross)} net, quote ${fmtUsd(reverseQuote)} (Upwork locks your 0%–15% variable contract fee when you submit a proposal).`,
+          type: "emerald",
+          text: N.upRev(fmtUsd(gross), fmtUsd(reverseQuote)),
         });
       }
 
@@ -1800,7 +1956,7 @@
     function calcFiverr() {
       const f = state.fiverr;
       const L = t();
-      const isZh = state.lang === "zh";
+      const N = nt();
       const cfg = PLATFORM_CONFIG.fiverr;
       const qty = Math.max(1, Math.round(f.qty));
       const orderUnit = Math.max(0, f.price) + Math.max(0, f.extras);
@@ -1818,21 +1974,19 @@
       const reversePrice = orderUnit > 0 ? (orderUnit / (1 - cfg.sellerPct)) : 0;
 
       const rows = [
-        { label: isZh ? "订单总金额（含加购与小费）" : "Gross Orders + Extras/Tips", note: `${qty} × $${orderUnit.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
-        { label: isZh ? "Fiverr 卖家佣金 (固定 20%)" : "Fiverr Seller Commission (Flat 20%)", amt: -sellerFee, pct: gross ? -sellerFee / gross : 0, cls: "wf-fee" },
+        { label: N.fivWfGross, note: `${qty} × $${orderUnit.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+        { label: N.fivWfFee, amt: -sellerFee, pct: gross ? -sellerFee / gross : 0, cls: "wf-fee" },
       ];
-      if (adsTotal > 0) rows.push({ label: isZh ? "Fiverr Promoted Gigs 广告" : "Promoted Gigs Ad Spend", amt: -adsTotal, pct: gross ? -adsTotal / gross : 0, cls: "wf-neg" });
-      if (wdFee > 0) rows.push({ label: isZh ? "提现手续费" : "Withdrawal Fee", amt: -wdFee, pct: gross ? -wdFee / gross : 0, cls: "wf-fee" });
+      if (adsTotal > 0) rows.push({ label: N.fivWfAds, amt: -adsTotal, pct: gross ? -adsTotal / gross : 0, cls: "wf-neg" });
+      if (wdFee > 0) rows.push({ label: N.upWfWd, amt: -wdFee, pct: gross ? -wdFee / gross : 0, cls: "wf-fee" });
       if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${f.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
       rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
 
       const callouts = [];
       if (orderUnit > 0) {
         callouts.push({
-          type: "info",
-          text: isZh
-            ? `买家实付参考：单笔约 ${fmtUsd(buyerPaysUnit)}（含 5.5% 买家服务费${buyerSmallFee > 0 ? " + $3 小额费" : ""}）。若单笔想净收 ${fmtUsd(orderUnit)}，建议定价 ${fmtUsd(reversePrice)}。`
-            : `Buyer Total Reference: Client pays ~${fmtUsd(buyerPaysUnit)}/order (incl. 5.5% buyer fee${buyerSmallFee > 0 ? " + $3 small-order fee" : ""}). To net ${fmtUsd(orderUnit)} before withdrawal, list at ${fmtUsd(reversePrice)}.`,
+          type: "emerald",
+          text: N.fivCallout(fmtUsd(buyerPaysUnit), buyerSmallFee > 0, fmtUsd(orderUnit), fmtUsd(reversePrice)),
         });
       }
 
@@ -1851,7 +2005,7 @@
     function calcYouTube() {
       const y = state.youtube;
       const L = t();
-      const isZh = state.lang === "zh";
+      const N = nt();
       const isShorts = y.format === "shorts";
       const creatorShare = isShorts ? PLATFORM_CONFIG.youtube.shortsShare : PLATFORM_CONFIG.youtube.longFormShare;
       const ytCutRatio = 1 - creatorShare;
@@ -1868,19 +2022,17 @@
       const net = Math.max(0, preFx - fxAmt);
 
       const rows = [
-        { label: isZh ? "估算广告总收入（YouTube 分成前）" : "Estimated Gross Ad Revenue (Pre-Split)", note: `${views.toLocaleString()} views · $${rpm.toFixed(2)} RPM`, amt: grossAdRev, pct: 1, cls: "wf-sub" },
-        { label: `${isZh ? "YouTube 平台抽成" : "YouTube Platform Share"} (${(ytCutRatio * 100).toFixed(0)}%)`, amt: -ytCut, pct: grossAdRev ? -ytCut / grossAdRev : 0, cls: "wf-fee" },
-        { label: `${isZh ? "创作者 AdSense 分成" : "Creator AdSense Share"} (${(creatorShare * 100).toFixed(0)}%)`, amt: creatorAdSense, pct: grossAdRev ? creatorAdSense / grossAdRev : 0, cls: "wf-sub" },
+        { label: N.ytWfGross, note: `${views.toLocaleString()} views · $${rpm.toFixed(2)} RPM`, amt: grossAdRev, pct: 1, cls: "wf-sub" },
+        { label: `${N.ytWfCut} (${(ytCutRatio * 100).toFixed(0)}%)`, amt: -ytCut, pct: grossAdRev ? -ytCut / grossAdRev : 0, cls: "wf-fee" },
+        { label: `${N.ytWfCreator} (${(creatorShare * 100).toFixed(0)}%)`, amt: creatorAdSense, pct: grossAdRev ? creatorAdSense / grossAdRev : 0, cls: "wf-sub" },
       ];
-      if (w8Amt > 0) rows.push({ label: `${isZh ? "美国观众 W-8BEN 预提税" : "US Viewer W-8BEN Withholding"} (${(treatyObj.rate * 100).toFixed(0)}% × ${y.usShare}%)`, amt: -w8Amt, pct: grossAdRev ? -w8Amt / grossAdRev : 0, cls: "wf-neg" });
+      if (w8Amt > 0) rows.push({ label: `${N.ytWfW8} (${(treatyObj.rate * 100).toFixed(0)}% × ${y.usShare}%)`, amt: -w8Amt, pct: grossAdRev ? -w8Amt / grossAdRev : 0, cls: "wf-neg" });
       if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${y.fx}%)`, amt: -fxAmt, pct: grossAdRev ? -fxAmt / grossAdRev : 0, cls: "wf-neg" });
       rows.push({ label: L.wfNet, amt: net, pct: grossAdRev ? net / grossAdRev : 0, cls: "wf-final" });
 
       const callouts = [{
-        type: "info",
-        text: isZh
-          ? `按此播放量预估年收入：${fmtUsd(net * 12)}/年。非美国创作者提交 W-8BEN 后，仅对美国观众产生的收益按协定税率预扣（中国大陆 10%，英/日/加/德 0%）。`
-          : `Projected annual net at this monthly pace: ${fmtUsd(net * 12)}/yr. Under YouTube Chapter 3 W-8BEN rules, US tax withholding applies only to earnings from US viewers.`,
+        type: "emerald",
+        text: N.ytCallout(fmtUsd(net * 12)),
       }];
 
       return {
@@ -1898,7 +2050,7 @@
     function calcStripePaypal() {
       const sp = state.stripePaypal;
       const L = t();
-      const isZh = state.lang === "zh";
+      const N = nt();
       const presets = PLATFORM_CONFIG.stripePaypal.presets;
       const pr = presets[sp.preset] || presets.stripe_us;
       const qty = Math.max(1, Math.round(sp.qty));
@@ -1912,11 +2064,19 @@
 
       const stripeUsUnitFee = unitAmt > 0 ? (unitAmt * 0.029 + 0.30) : 0;
       const paypalUsUnitFee = unitAmt > 0 ? (unitAmt * 0.0349 + 0.49) : 0;
-      const reverseUnit = unitAmt > 0 && pr.pct < 1 ? ((unitAmt + pr.flat) / (1 - pr.pct)) : unitAmt;
+      const fxFactor = Math.max(0.01, 1 - sp.fx / 100);
+      const targetPreFx = unitAmt / fxFactor;
+      let reverseUnit = unitAmt;
+      if (unitAmt > 0 && pr.pct < 1) {
+        const uncapped = (targetPreFx + pr.flat) / (1 - pr.pct);
+        reverseUnit = (pr.cap < Infinity && uncapped * pr.pct + pr.flat >= pr.cap)
+          ? (targetPreFx + pr.cap)
+          : uncapped;
+      }
 
       const rows = [
-        { label: isZh ? "收款总金额" : "Gross Charge Volume", note: `${qty} × $${unitAmt.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
-        { label: `${isZh ? "支付通道手续费" : "Processing Fee"} (${(pr.pct * 100).toFixed(2)}%${pr.flat > 0 ? ` + $${pr.flat.toFixed(2)}` : ""}${pr.cap < Infinity ? `, $${pr.cap} cap` : ""})`, amt: -procTotal, pct: gross ? -procTotal / gross : 0, cls: "wf-fee" },
+        { label: N.spWfGross, note: `${qty} × $${unitAmt.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+        { label: `${N.spWfProc} (${(pr.pct * 100).toFixed(2)}%${pr.flat > 0 ? ` + $${pr.flat.toFixed(2)}` : ""}${pr.cap < Infinity ? `, $${pr.cap} cap` : ""})`, amt: -procTotal, pct: gross ? -procTotal / gross : 0, cls: "wf-fee" },
       ];
       if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${sp.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
       rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
@@ -1925,10 +2085,8 @@
       if (unitAmt > 0) {
         const diff = (paypalUsUnitFee - stripeUsUnitFee) * qty;
         callouts.push({
-          type: "info",
-          text: isZh
-            ? `反推收费：单笔想净收 ${fmtUsd(unitAmt)}，应向客户收取 ${fmtUsd(reverseUnit)}。同金额下 Stripe 美区卡比 PayPal Checkout 少扣 ${fmtUsd(diff)}。`
-            : `Reverse Charge: To net ${fmtUsd(unitAmt)} per payment, charge ${fmtUsd(reverseUnit)}. On ${qty} × ${fmtUsd(unitAmt)}, Stripe US Card saves ${fmtUsd(diff)} vs PayPal Checkout.`,
+          type: "emerald",
+          text: N.spCallout(fmtUsd(unitAmt), fmtUsd(reverseUnit), qty, fmtUsd(unitAmt), fmtUsd(diff)),
         });
       }
 
@@ -2121,7 +2279,7 @@
         const activePlat = PLATFORMS.find(p => p.id === state.platform);
         if (activePlat) visible = [...visible.slice(0, 5), activePlat];
       }
-      const moreLabel = state.lang === "zh" ? `全部 ${PLATFORMS.length} 个工具 ↓` : `All ${PLATFORMS.length} Tools ↓`;
+      const moreLabel = nt().allTools;
       bar.innerHTML = visible.map(p => `
         <button type="button" class="platform-tab ${state.platform === p.id ? "active" : ""}" data-plat="${p.id}">
           <span>${escapeHtml(p.label)}</span>
@@ -2580,30 +2738,30 @@
         }
       } else if (state.platform === "tiktok") {
         const tk = state.tiktok;
-        const isZh = state.lang === "zh";
+        const N = nt();
         const regOpts = Object.entries(PLATFORM_CONFIG.tiktok.regions).map(([k, v]) =>
           `<option value="${k}" ${tk.region === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
         ).join("");
         box.innerHTML = `
           <div class="form-grid">
             <div class="form-field">
-              <label class="field-label" for="inp-tk-price">${isZh ? "商品售价 (USD)" : "Item Price (USD)"}</label>
+              <label class="field-label" for="inp-tk-price">${escapeHtml(N.tkPrice)}</label>
               <input type="number" id="inp-tk-price" min="0" max="50000" step="0.5" value="${tk.price}">
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-tk-qty">${isZh ? "订单数量" : "Monthly Orders"}</label>
+              <label class="field-label" for="inp-tk-qty">${escapeHtml(N.tkQty)}</label>
               <input type="number" id="inp-tk-qty" min="1" max="1000000" step="10" value="${tk.qty}">
             </div>
             <div class="form-field full">
-              <label class="field-label" for="inp-tk-region">${isZh ? "站点与类目佣金档位" : "TikTok Shop Region & Category Rate"}</label>
+              <label class="field-label" for="inp-tk-region">${escapeHtml(N.tkReg)}</label>
               <select id="inp-tk-region">${regOpts}</select>
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-tk-cogs">${isZh ? "单件采购成本 (COGS)" : "Product Cost / COGS ($)"}</label>
+              <label class="field-label" for="inp-tk-cogs">${escapeHtml(N.tkCogs)}</label>
               <input type="number" id="inp-tk-cogs" min="0" max="50000" step="0.5" value="${tk.cogs}">
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-tk-aff">${isZh ? "达人分销佣金 (%)" : "Creator Affiliate Commission (%)"}</label>
+              <label class="field-label" for="inp-tk-aff">${escapeHtml(N.tkAff)}</label>
               <input type="number" id="inp-tk-aff" min="0" max="60" step="1" value="${tk.affiliatePct}">
             </div>
           </div>
@@ -2611,19 +2769,19 @@
           <div class="advanced-panel">
             <div class="form-grid">
               <div class="form-field">
-                <label class="field-label" for="inp-tk-disc">${isZh ? "卖家优惠券/折扣 ($)" : "Seller Discount / Coupon ($)"}</label>
+                <label class="field-label" for="inp-tk-disc">${escapeHtml(N.tkDisc)}</label>
                 <input type="number" id="inp-tk-disc" min="0" max="5000" step="0.5" value="${tk.sellerDiscount}">
               </div>
               <div class="form-field">
-                <label class="field-label" for="inp-tk-bship">${isZh ? "买家支付运费 ($)" : "Buyer-Paid Shipping ($)"}</label>
+                <label class="field-label" for="inp-tk-bship">${escapeHtml(N.tkBship)}</label>
                 <input type="number" id="inp-tk-bship" min="0" max="500" step="0.5" value="${tk.buyerShip}">
               </div>
               <div class="form-field">
-                <label class="field-label" for="inp-tk-fulfill">${isZh ? "实际物流/FBT 成本 ($)" : "Your Shipping / FBT Cost ($)"}</label>
+                <label class="field-label" for="inp-tk-fulfill">${escapeHtml(N.tkFulfill)}</label>
                 <input type="number" id="inp-tk-fulfill" min="0" max="500" step="0.5" value="${tk.fulfillCost}">
               </div>
               <div class="form-field">
-                <label class="field-label" for="inp-tk-ads">${isZh ? "单笔广告成本 ($)" : "Ad Spend per Order ($)"}</label>
+                <label class="field-label" for="inp-tk-ads">${escapeHtml(N.tkAds)}</label>
                 <input type="number" id="inp-tk-ads" min="0" max="5000" step="0.5" value="${tk.adSpend}">
               </div>
               <div class="form-field">
@@ -2647,22 +2805,22 @@
         }
       } else if (state.platform === "upwork") {
         const u = state.upwork;
-        const isZh = state.lang === "zh";
+        const N = nt();
         const wdOpts = Object.entries(PLATFORM_CONFIG.upwork.withdrawals).map(([k, v]) =>
           `<option value="${k}" ${u.withdrawal === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
         ).join("");
         box.innerHTML = `
           <div class="form-grid">
             <div class="form-field">
-              <label class="field-label" for="inp-up-amt">${isZh ? "合同/账单金额 (USD)" : "Contract / Invoice Amount (USD)"}</label>
+              <label class="field-label" for="inp-up-amt">${escapeHtml(N.upAmt)}</label>
               <input type="number" id="inp-up-amt" min="0" max="500000" step="50" value="${u.amount}">
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-up-fee">${isZh ? "Upwork 服务费率 (0%–15% 浮动)" : "Upwork Variable Service Fee (0%–15%)"}</label>
+              <label class="field-label" for="inp-up-fee">${escapeHtml(N.upFee)}</label>
               <input type="number" id="inp-up-fee" min="0" max="15" step="0.5" value="${u.feePct}">
             </div>
             <div class="form-field full">
-              <label class="field-label" for="inp-up-wd">${isZh ? "提现方式" : "Withdrawal Method"}</label>
+              <label class="field-label" for="inp-up-wd">${escapeHtml(N.upWd)}</label>
               <select id="inp-up-wd">${wdOpts}</select>
             </div>
           </div>
@@ -2670,7 +2828,7 @@
           <div class="advanced-panel">
             <div class="form-grid">
               <div class="form-field">
-                <label class="field-label" for="inp-up-conn">${isZh ? "消耗 Connects 数量 ($0.15/个)" : "Connects Spent ($0.15 each)"}</label>
+                <label class="field-label" for="inp-up-conn">${escapeHtml(N.upConn)}</label>
                 <input type="number" id="inp-up-conn" min="0" max="500" step="1" value="${u.connects}">
               </div>
               <div class="form-field">
@@ -2689,26 +2847,26 @@
         }
       } else if (state.platform === "fiverr") {
         const f = state.fiverr;
-        const isZh = state.lang === "zh";
+        const N = nt();
         const wdOpts = Object.entries(PLATFORM_CONFIG.fiverr.withdrawals).map(([k, v]) =>
           `<option value="${k}" ${f.withdrawal === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
         ).join("");
         box.innerHTML = `
           <div class="form-grid">
             <div class="form-field">
-              <label class="field-label" for="inp-fiv-price">${isZh ? "服务定价 (Gig Price, USD)" : "Gig Price (USD)"}</label>
+              <label class="field-label" for="inp-fiv-price">${escapeHtml(N.fivPrice)}</label>
               <input type="number" id="inp-fiv-price" min="5" max="20000" step="5" value="${f.price}">
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-fiv-qty">${isZh ? "订单数量" : "Completed Orders"}</label>
+              <label class="field-label" for="inp-fiv-qty">${escapeHtml(N.fivQty)}</label>
               <input type="number" id="inp-fiv-qty" min="1" max="10000" step="1" value="${f.qty}">
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-fiv-ext">${isZh ? "单笔加购/小费 (Extras & Tips)" : "Extras & Tips per Order ($)"}</label>
+              <label class="field-label" for="inp-fiv-ext">${escapeHtml(N.fivExt)}</label>
               <input type="number" id="inp-fiv-ext" min="0" max="10000" step="5" value="${f.extras}">
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-fiv-wd">${isZh ? "提现方式" : "Withdrawal Method"}</label>
+              <label class="field-label" for="inp-fiv-wd">${escapeHtml(N.fivWd)}</label>
               <select id="inp-fiv-wd">${wdOpts}</select>
             </div>
           </div>
@@ -2716,7 +2874,7 @@
           <div class="advanced-panel">
             <div class="form-grid">
               <div class="form-field">
-                <label class="field-label" for="inp-fiv-ads">${isZh ? "Promoted Gigs 广告支出 ($)" : "Promoted Gigs Ad Spend ($)"}</label>
+                <label class="field-label" for="inp-fiv-ads">${escapeHtml(N.fivAds)}</label>
                 <input type="number" id="inp-fiv-ads" min="0" max="50000" step="5" value="${f.ads}">
               </div>
               <div class="form-field">
@@ -2736,29 +2894,29 @@
         }
       } else if (state.platform === "youtube") {
         const y = state.youtube;
-        const isZh = state.lang === "zh";
+        const N = nt();
         const treatyOpts = PLATFORM_CONFIG.steam.treaties.map(tr =>
           `<option value="${tr.id}" ${y.treaty === tr.id ? "selected" : ""}>${escapeHtml(tr.label[state.lang] || tr.label.en)}</option>`
         ).join("");
         box.innerHTML = `
           <div class="form-grid">
             <div class="form-field full">
-              <label class="field-label" for="inp-yt-fmt">${isZh ? "视频类型与官方分成" : "Content Format & YPP Split"}</label>
+              <label class="field-label" for="inp-yt-fmt">${escapeHtml(N.ytFmt)}</label>
               <select id="inp-yt-fmt">
-                <option value="long" ${y.format === "long" ? "selected" : ""}>${isZh ? "长视频 Watch Page（创作者分成 55%）" : "Long-Form Videos (55% Creator Share)"}</option>
-                <option value="shorts" ${y.format === "shorts" ? "selected" : ""}>${isZh ? "YouTube Shorts 短视频（创作者池 45%）" : "YouTube Shorts (45% Shorts Creator Pool)"}</option>
+                <option value="long" ${y.format === "long" ? "selected" : ""}>${escapeHtml(N.ytLong)}</option>
+                <option value="shorts" ${y.format === "shorts" ? "selected" : ""}>${escapeHtml(N.ytShorts)}</option>
               </select>
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-yt-views">${isZh ? "月度播放量 (Views)" : "Monthly Views"}</label>
+              <label class="field-label" for="inp-yt-views">${escapeHtml(N.ytViews)}</label>
               <input type="number" id="inp-yt-views" min="0" max="500000000" step="10000" value="${y.views}">
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-yt-rpm">${isZh ? "千次播放净收入 RPM ($)" : "Creator RPM ($ per 1,000 views)"}</label>
+              <label class="field-label" for="inp-yt-rpm">${escapeHtml(N.ytRpm)}</label>
               <input type="number" id="inp-yt-rpm" min="0.01" max="100" step="0.1" value="${y.rpm}">
             </div>
             <div class="form-field full">
-              <label class="field-label" for="inp-yt-treaty">${isZh ? "W-8BEN 税收协定（仅扣美国观众部分）" : "W-8BEN Tax Treaty (US Viewers Only)"}</label>
+              <label class="field-label" for="inp-yt-treaty">${escapeHtml(N.ytTreaty)}</label>
               <select id="inp-yt-treaty">${treatyOpts}</select>
             </div>
           </div>
@@ -2766,7 +2924,7 @@
           <div class="advanced-panel">
             <div class="form-grid">
               <div class="form-field">
-                <label class="field-label" for="inp-yt-us">${isZh ? "美国观众占比 (%)" : "US Audience Share (%)"}</label>
+                <label class="field-label" for="inp-yt-us">${escapeHtml(N.ytUs)}</label>
                 <input type="number" id="inp-yt-us" min="0" max="100" step="5" value="${y.usShare}">
               </div>
               <div class="form-field">
@@ -2791,22 +2949,22 @@
         }
       } else if (state.platform === "stripePaypal") {
         const sp = state.stripePaypal;
-        const isZh = state.lang === "zh";
+        const N = nt();
         const presetOpts = Object.entries(PLATFORM_CONFIG.stripePaypal.presets).map(([k, v]) =>
           `<option value="${k}" ${sp.preset === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
         ).join("");
         box.innerHTML = `
           <div class="form-grid">
             <div class="form-field">
-              <label class="field-label" for="inp-sp-amt">${isZh ? "单笔收款金额 (USD)" : "Payment Amount (USD)"}</label>
+              <label class="field-label" for="inp-sp-amt">${escapeHtml(N.spAmt)}</label>
               <input type="number" id="inp-sp-amt" min="0" max="500000" step="5" value="${sp.amount}">
             </div>
             <div class="form-field">
-              <label class="field-label" for="inp-sp-qty">${isZh ? "交易笔数" : "Number of Transactions"}</label>
+              <label class="field-label" for="inp-sp-qty">${escapeHtml(N.spQty)}</label>
               <input type="number" id="inp-sp-qty" min="1" max="1000000" step="1" value="${sp.qty}">
             </div>
             <div class="form-field full">
-              <label class="field-label" for="inp-sp-preset">${isZh ? "支付通道与官方费率" : "Processor & Official Rate"}</label>
+              <label class="field-label" for="inp-sp-preset">${escapeHtml(N.spPreset)}</label>
               <select id="inp-sp-preset">${presetOpts}</select>
             </div>
           </div>
@@ -3130,6 +3288,11 @@
           ["Gumroad", "直販 10%+$0.50 / Discover 30%", "2.9% + $0.30（直販）", "Discover 30% 手数料、返金、海外為替コスト"],
           ["Whop", "直販 0% / マーケット 3%", "2.7% + $0.30", "国際カード +1.5%、税務アドオン +0.5%、アフィリエイト報酬率"],
           ["Patreon", "標準 10%（旧 8% / 創設 5%）", "2.9% + $0.30", "iOS アプリ内課金を有効にした場合の Apple 30% 手数料"],
+          ["TikTok Shop", "米国 6%（一部5%）/ 英国 9%", "販売手数料に含む", "クリエイターアフィリエイト（5–30%）、FBT配送、広告費、為替コスト"],
+          ["Upwork", "0%–15% 変動手数料（契約時固定）", "$0 ACH / $0.99 銀行 / $2 PayPal", "多くは約10%；Connects（$0.15/個）、為替コスト"],
+          ["Fiverr", "一律 20% 出品者手数料", "$0 PayPal / $1–$3 銀行", "基本料金・オプション・チップに適用；購入者は別途 5.5% 負担"],
+          ["YouTube", "通常動画 45% / ショート 55% 控除", "AdSense 銀行振込", "クリエイター取り分 55%（通常）/ 45%（ショート）；米国視聴者分 W-8BEN"],
+          ["Stripe & PayPal", "プラットフォーム手数料 0%", "Stripe 2.9%+$0.30 / PayPal 3.49%+$0.49", "国際カード +1.5%、Stripe ACH 0.8%（上限$5）、為替手数料"],
         ],
         de: [
           ["Steam", "30% (<10 Mio. $) / 25% / 20%", "Im Valve-Anteil enthalten", "Regionalpreise, enthaltene MwSt., Rückerstattungen, W-8BEN (0–30% US-Anteil), 100 $ Gebühr"],
@@ -3138,6 +3301,11 @@
           ["Gumroad", "10% + 0,50 $ Direkt / 30% Discover", "2,9% + 0,30 $ (Direkt)", "30% Discover-Gebühr, Rückerstattungen, Fremdwährungsgebühren"],
           ["Whop", "0% Direkt / 3% Marktplatz", "2,7% + 0,30 $", "+1,5% internationale Karten, +0,5% Steuer-Add-on, Affiliate-%"],
           ["Patreon", "10% Standard (8% Alt / 5% Gründer)", "2,9% + 0,30 $", "30% Apple iOS In-App-Gebühr falls aktiviert"],
+          ["TikTok Shop", "6% US (5% Schmuck) / 9% UK", "In Vermittlungsgebühr enthalten", "Creator-Affiliate (5–30%), FBT-Versand, Ads, FX"],
+          ["Upwork", "0%–15% variabel (pro Vertrag fix)", "0 $ ACH / 0,99 $ Bank / 2 $ PayPal", "Meist ~10%; Connects (0,15 $/St.), Fremdwährung"],
+          ["Fiverr", "20% pauschale Verkäuferprovision", "0 $ PayPal / 1–3 $ Bank", "Gilt für Gigs, Extras & Trinkgeld; Käufer zahlen 5,5% extra"],
+          ["YouTube", "45% Langformat / 55% Shorts Abzug", "AdSense Banküberweisung", "Creator erhält 55% bzw. 45%; US-W-8BEN nur auf US-Aufrufe"],
+          ["Stripe & PayPal", "0% Plattformgebühr (nur Zahlung)", "Stripe 2,9%+0,30 $ / PayPal 3,49%+0,49 $", "+1,5% internationale Karten, ACH 0,8% (max. 5 $), FX"],
         ],
         es: [
           ["Steam", "30% (<$10M) / 25% / 20%", "Incluido en el corte de Valve", "Precios regionales, IVA incluido, reembolsos, W-8BEN (0–30% parte EE.UU.), tarifa $100"],
@@ -3146,6 +3314,11 @@
           ["Gumroad", "10% + $0.50 Directo / 30% Discover", "2.9% + $0.30 (Directo)", "30% comisión Discover, reembolsos, cambio de divisas"],
           ["Whop", "0% Directo / 3% Marketplace", "2.7% + $0.30", "+1.5% tarjetas internacionales, +0.5% impuestos, % de afiliados"],
           ["Patreon", "10% Estándar (8% Legado / 5% Fundadores)", "2.9% + $0.30", "30% comisión Apple iOS si las compras in-app están activas"],
+          ["TikTok Shop", "6% EE.UU. (5% joyería) / 9% UK", "Incluido en la comisión", "Afiliados (5–30%), envío FBT, anuncios, FX"],
+          ["Upwork", "0%–15% variable (fijo por contrato)", "$0 ACH / $0.99 Banco / $2 PayPal", "Mayoría ~10%; Connects ($0.15 c/u), FX"],
+          ["Fiverr", "20% comisión fija de vendedor", "$0 PayPal / $1–$3 Banco", "Aplica a gigs, extras y propinas; comprador paga 5.5% aparte"],
+          ["YouTube", "45% Videos largos / 55% Shorts", "AdSense Transferencia", "Creador recibe 55% / 45%; W-8BEN solo sobre vistas de EE.UU."],
+          ["Stripe & PayPal", "0% comisión de plataforma", "Stripe 2.9%+$0.30 / PayPal 3.49%+$0.49", "+1.5% tarjeta internacional, ACH 0.8% (tope $5), FX"],
         ],
         fr: [
           ["Steam", "30% (<10 M$) / 25% / 20%", "Inclus dans la part Valve", "Prix régionaux, TVA incluse, remboursements, W-8BEN (0–30% part US), frais 100 $"],
@@ -3154,6 +3327,11 @@
           ["Gumroad", "10% + 0,50 $ Direct / 30% Discover", "2,9% + 0,30 $ (Direct)", "Commission Discover 30%, remboursements, frais de change"],
           ["Whop", "0% Direct / 3% Marketplace", "2,7% + 0,30 $", "+1,5% cartes internationales, +0,5% option fiscale, % affiliation"],
           ["Patreon", "10% Standard (8% Ancien / 5% Fondateurs)", "2,9% + 0,30 $", "Commission Apple iOS 30% si les achats intégrés sont activés"],
+          ["TikTok Shop", "6% US (5% bijoux) / 9% UK", "Inclus dans la commission", "Affiliés (5–30%), expédition FBT, pub, FX"],
+          ["Upwork", "0%–15% variable (fixé par contrat)", "0 $ ACH / 0,99 $ Banque / 2 $ PayPal", "Souvent ~10%; Connects (0,15 $), frais FX"],
+          ["Fiverr", "20% commission vendeur fixe", "0 $ PayPal / 1–3 $ Banque", "Sur gigs, extras et pourboires ; l'acheteur paie 5,5% à part"],
+          ["YouTube", "45% Vidéos longues / 55% Shorts", "Virement AdSense", "Créateur garde 55% / 45% ; W-8BEN uniquement sur vues US"],
+          ["Stripe & PayPal", "0% frais de plateforme", "Stripe 2,9%+0,30 $ / PayPal 3,49%+0,49 $", "+1,5% carte internationale, ACH 0,8% (plafond 5 $), FX"],
         ],
       };
       const refRows = refRowsByLang[state.lang] || refRowsByLang.en;
@@ -3703,92 +3881,160 @@
         }
       }
 
-      // Dedicated Platform Calculators Directory (Localized across all 6 languages)
+      // Header Nav & Categorized Platform Directory (Localized across all 6 languages)
       const dirEl = document.querySelector(".calc-directory");
+      const dirI18n = {
+        en: {
+          heading: "All Platform & Fee Calculators (2027)",
+          searchPh: "Search platforms (TikTok, Upwork, Stripe...)",
+          empty: "No matching calculators found. Try “Steam”, “TikTok”, “Upwork”, or “Stripe”.",
+          navTriggers: ["Gaming & Creators", "E-commerce", "Freelance & Payments"],
+          groups: ["Gaming & Creators", "E-commerce & Social Shops", "Freelance, Digital Products & Payments"],
+          items: {
+            "/steam-revenue-calculator": ["Steam Revenue Calculator", "URL estimator, Boxleiter, VAT & W-8BEN"],
+            "/roblox-devex-calculator": ["Roblox DevEx Calculator", "$0.0038 vs $0.0035 rate & team split"],
+            "/youtube-money-calculator": ["YouTube Money & RPM Calculator", "55% Long-Form, 45% Shorts & US W-8BEN"],
+            "/patreon-fee-calculator": ["Patreon Fee Calculator", "10% Standard & 30% Apple iOS fee"],
+            "/tiktok-shop-fee-calculator": ["TikTok Shop Fee Calculator", "6% US / 9% UK referral, affiliate & ROAS"],
+            "/etsy-fee-calculator": ["Etsy Fee Calculator (2027)", "Listing, 6.5% cut, Offsite Ads & FX"],
+            "/etsy-fee-calculator-uk": ["Etsy Fee Calculator UK", "0.48% UK regulatory fee & 20% VAT"],
+            "/upwork-fee-calculator": ["Upwork Fee Calculator", "0%–15% variable fee, Connects & reverse quote"],
+            "/fiverr-fee-calculator": ["Fiverr Fee Calculator", "20% flat seller cut & 5.5% buyer fee reference"],
+            "/stripe-paypal-fee-calculator": ["Stripe & PayPal Fee Calculator", "2.9%+$0.30 vs 3.49%+$0.49, ACH & reverse charge"],
+            "/gumroad-fee-calculator": ["Gumroad Fee Calculator", "10%+$0.50 Direct vs 30% Discover cut"],
+            "/whop-fee-calculator": ["Whop Fee Calculator", "0% Direct vs 3% Marketplace fees"],
+          },
+        },
+        zh: {
+          heading: "全站平台与费率计算器总览（2027）",
+          searchPh: "搜索平台（TikTok、Upwork、Stripe...）",
+          empty: "未找到匹配的计算器，试试搜索「Steam」「TikTok」「Upwork」或「Stripe」。",
+          navTriggers: ["游戏与创作者", "跨境电商", "自由职业与收款"],
+          groups: ["游戏与内容创作者", "跨境电商与社交小店", "自由职业、数字商品与支付通道"],
+          items: {
+            "/steam-revenue-calculator": ["Steam 收入与净利计算器", "链接估算、Boxleiter 乘数、VAT 与 W-8BEN"],
+            "/roblox-devex-calculator": ["Roblox DevEx 提现计算器", "$0.0038 与 $0.0035 汇率对比及团队分成"],
+            "/youtube-money-calculator": ["YouTube 收入与 RPM 计算器", "长视频 55%、Shorts 45% 与美国 W-8BEN 税"],
+            "/patreon-fee-calculator": ["Patreon 创作者分成计算器", "标准 10% 与苹果 iOS 30% 抽成模拟"],
+            "/tiktok-shop-fee-calculator": ["TikTok Shop 费用与利润计算器", "美区 6% / 英区 9%、达人佣金与平衡 ROAS"],
+            "/etsy-fee-calculator": ["Etsy 费率与利润计算器", "刊登费、6.5% 抽成、站外广告与汇损"],
+            "/etsy-fee-calculator-uk": ["Etsy 英国卖家专用计算器", "0.48% 英国监管费、4% 支付费与 20% VAT"],
+            "/upwork-fee-calculator": ["Upwork 自由职业费用计算器", "0%–15% 浮动费率、Connects 与反推报价"],
+            "/fiverr-fee-calculator": ["Fiverr 卖家佣金计算器", "固定 20% 抽成与 5.5% 买家实付参考"],
+            "/stripe-paypal-fee-calculator": ["Stripe & PayPal 手续费计算器", "2.9%+$0.30 对比 3.49%+$0.49、ACH 与反推收费"],
+            "/gumroad-fee-calculator": ["Gumroad 抽成计算器", "直销 10%+$0.50 与发现页 30% 对比"],
+            "/whop-fee-calculator": ["Whop 费率计算器", "直销 0% 与市场 3% 费用拆解"],
+          },
+        },
+        ja: {
+          heading: "全プラットフォーム手数料計算ツール（2027）",
+          searchPh: "プラットフォーム検索（TikTok, Upwork, Stripe...）",
+          empty: "該当するツールが見つかりません。",
+          navTriggers: ["ゲーム・クリエイター", "EC・ショップ", "フリーランス・決済"],
+          groups: ["ゲーム・クリエイター", "EC・ソーシャルショップ", "フリーランス・デジタル販売・決済"],
+          items: {
+            "/steam-revenue-calculator": ["Steam 収益・手取り計算", "URL推定・Boxleiter・VAT・W-8BEN対応"],
+            "/roblox-devex-calculator": ["Roblox DevEx 換金計算", "$0.0038 vs $0.0035比較・チーム分配"],
+            "/youtube-money-calculator": ["YouTube 収益・RPM 計算", "通常動画55%・ショート45%・米国W-8BEN"],
+            "/patreon-fee-calculator": ["Patreon 手数料計算", "標準10%・Apple iOS 30%手数料対応"],
+            "/tiktok-shop-fee-calculator": ["TikTok Shop 手数料・利益計算", "米国6% / 英国9%・アフィリエイト・ROAS"],
+            "/etsy-fee-calculator": ["Etsy 手数料・利益計算", "出品料・6.5%手数料・オフサイト広告・為替"],
+            "/etsy-fee-calculator-uk": ["Etsy 英国セラー計算", "0.48%規制費・4%決済手数料・20% VAT"],
+            "/upwork-fee-calculator": ["Upwork 手数料計算", "0%–15%変動手数料・Connects・逆算見積"],
+            "/fiverr-fee-calculator": ["Fiverr 出品者手数料計算", "一律20%手数料・購入者5.5%目安"],
+            "/stripe-paypal-fee-calculator": ["Stripe・PayPal 手数料比較", "2.9%+$0.30 vs 3.49%+$0.49・ACH・逆算"],
+            "/gumroad-fee-calculator": ["Gumroad 手数料計算", "直販10%+$0.50 vs Discover 30%"],
+            "/whop-fee-calculator": ["Whop 手数料計算", "直販0% vs マーケット3%比較"],
+          },
+        },
+        de: {
+          heading: "Alle Plattform- & Gebührenrechner (2027)",
+          searchPh: "Plattform suchen (TikTok, Upwork, Stripe...)",
+          empty: "Keine passenden Rechner gefunden.",
+          navTriggers: ["Gaming & Creator", "E-Commerce", "Freelance & Zahlungen"],
+          groups: ["Gaming & Creator", "E-Commerce & Social Shops", "Freelance, Digitalprodukte & Zahlungen"],
+          items: {
+            "/steam-revenue-calculator": ["Steam-Umsatzrechner", "URL-Schätzer, Boxleiter, MwSt. & W-8BEN"],
+            "/roblox-devex-calculator": ["Roblox DevEx Rechner", "0,0038 $ vs. 0,0035 $ Kurs & Team-Split"],
+            "/youtube-money-calculator": ["YouTube RPM & Einnahmen", "55% Langformat, 45% Shorts & US W-8BEN"],
+            "/patreon-fee-calculator": ["Patreon-Gebührenrechner", "10 % Standard & 30 % Apple iOS"],
+            "/tiktok-shop-fee-calculator": ["TikTok Shop Gebührenrechner", "6 % US / 9 % UK, Affiliate & Break-even ROAS"],
+            "/etsy-fee-calculator": ["Etsy-Gebührenrechner (2027)", "Einstellgebühr, 6,5 %, Offsite Ads & FX"],
+            "/etsy-fee-calculator-uk": ["Etsy-Gebührenrechner UK", "0,48 % UK-Gebühr & 20 % MwSt."],
+            "/upwork-fee-calculator": ["Upwork-Gebührenrechner", "0%–15% variabel, Connects & Rückrechnung"],
+            "/fiverr-fee-calculator": ["Fiverr-Gebührenrechner", "20 % pauschal & 5,5 % Käufergebühr"],
+            "/stripe-paypal-fee-calculator": ["Stripe & PayPal Rechner", "2,9%+0,30 $ vs. 3,49%+0,49 $, ACH & Netto"],
+            "/gumroad-fee-calculator": ["Gumroad-Gebührenrechner", "10 %+0,50 $ Direkt vs. 30 % Discover"],
+            "/whop-fee-calculator": ["Whop-Gebührenrechner", "0 % Direkt vs. 3 % Marktplatz"],
+          },
+        },
+        es: {
+          heading: "Todas las Calculadoras de Comisiones (2027)",
+          searchPh: "Buscar plataforma (TikTok, Upwork, Stripe...)",
+          empty: "No se encontraron calculadoras coincidentes.",
+          navTriggers: ["Juegos y Creadores", "E-commerce", "Freelance y Pagos"],
+          groups: ["Juegos y Creadores", "E-commerce y Tiendas Sociales", "Freelance, Productos Digitales y Pagos"],
+          items: {
+            "/steam-revenue-calculator": ["Calculadora de Ingresos Steam", "URL, Boxleiter, IVA y retención W-8BEN"],
+            "/roblox-devex-calculator": ["Calculadora Roblox DevEx", "Tasa $0.0038 vs $0.0035 y reparto"],
+            "/youtube-money-calculator": ["Calculadora YouTube y RPM", "55% largos, 45% Shorts y W-8BEN EE.UU."],
+            "/patreon-fee-calculator": ["Calculadora Patreon", "10 % Estándar y 30 % Apple iOS"],
+            "/tiktok-shop-fee-calculator": ["Calculadora TikTok Shop", "6 % EE.UU. / 9 % UK, afiliados y ROAS"],
+            "/etsy-fee-calculator": ["Calculadora Etsy (2027)", "Publicación, 6.5 %, Offsite Ads y FX"],
+            "/etsy-fee-calculator-uk": ["Calculadora Etsy UK", "0.48 % tarifa UK y 20 % IVA"],
+            "/upwork-fee-calculator": ["Calculadora Upwork", "0%–15% variable, Connects y cotización inversa"],
+            "/fiverr-fee-calculator": ["Calculadora Fiverr", "20 % vendedor fijo y 5.5 % comprador"],
+            "/stripe-paypal-fee-calculator": ["Calculadora Stripe y PayPal", "2.9%+$0.30 vs 3.49%+$0.49, ACH e inverso"],
+            "/gumroad-fee-calculator": ["Calculadora Gumroad", "10 %+$0.50 Directo vs 30 % Discover"],
+            "/whop-fee-calculator": ["Calculadora Whop", "0 % Directo vs 3 % Marketplace"],
+          },
+        },
+        fr: {
+          heading: "Tous les Calculateurs de Frais (2027)",
+          searchPh: "Rechercher (TikTok, Upwork, Stripe...)",
+          empty: "Aucun calculateur trouvé.",
+          navTriggers: ["Jeux & Créateurs", "E-commerce", "Freelance & Paiements"],
+          groups: ["Jeux & Créateurs", "E-commerce & Boutiques Sociales", "Freelance, Produits Numériques & Paiements"],
+          items: {
+            "/steam-revenue-calculator": ["Calculateur Revenus Steam", "Lien URL, Boxleiter, TVA et W-8BEN"],
+            "/roblox-devex-calculator": ["Calculateur Roblox DevEx", "Taux 0,0038 $ vs 0,0035 $ et partage"],
+            "/youtube-money-calculator": ["Calculateur YouTube & RPM", "55% longues, 45% Shorts et W-8BEN US"],
+            "/patreon-fee-calculator": ["Calculateur Frais Patreon", "10 % Standard et 30 % Apple iOS"],
+            "/tiktok-shop-fee-calculator": ["Calculateur TikTok Shop", "6 % US / 9 % UK, affiliés et ROAS"],
+            "/etsy-fee-calculator": ["Calculateur Frais Etsy (2027)", "Mise en ligne, 6,5 %, Offsite Ads et FX"],
+            "/etsy-fee-calculator-uk": ["Calculateur Frais Etsy UK", "0,48 % frais UK et 20 % TVA"],
+            "/upwork-fee-calculator": ["Calculateur Frais Upwork", "0%–15% variable, Connects et devis inversé"],
+            "/fiverr-fee-calculator": ["Calculateur Frais Fiverr", "20 % vendeur fixe et 5,5 % acheteur"],
+            "/stripe-paypal-fee-calculator": ["Calculateur Stripe & PayPal", "2,9%+0,30 $ vs 3,49%+0,49 $, ACH et inversé"],
+            "/gumroad-fee-calculator": ["Calculateur Frais Gumroad", "10 %+0,50 $ Direct vs 30 % Discover"],
+            "/whop-fee-calculator": ["Calculateur Frais Whop", "0 % Direct vs 3 % Marketplace"],
+          },
+        },
+      };
+      const dPack = dirI18n[state.lang] || dirI18n.en;
+      const navTriggers = document.querySelectorAll(".header-nav .nav-trigger");
+      navTriggers.forEach((btn, idx) => {
+        if (dPack.navTriggers[idx]) {
+          btn.innerHTML = `${escapeHtml(dPack.navTriggers[idx])} <span class="nav-chevron" aria-hidden="true">&#9662;</span>`;
+        }
+      });
+      document.querySelectorAll(".header-nav .nav-item").forEach(a => {
+        const href = a.getAttribute("href");
+        const pair = dPack.items[href];
+        if (pair) {
+          a.innerHTML = `${escapeHtml(pair[0])} <span class="nav-item-sub">${escapeHtml(pair[1])}</span>`;
+        }
+      });
       if (dirEl) {
-        const dirI18n = {
-          en: {
-            heading: "Dedicated Platform & Regional Calculators (2027)",
-            items: {
-              "/": ["All-in-One Calculator", "Compare all 6 creator & seller platforms"],
-              "/steam-revenue-calculator": ["Steam Revenue Calculator", "URL estimator, Boxleiter, VAT & W-8BEN"],
-              "/etsy-fee-calculator": ["Etsy Fee Calculator (2027)", "Listing, 6.5% cut, Offsite Ads & FX"],
-              "/etsy-fee-calculator-uk": ["Etsy Fee Calculator UK", "0.48% UK regulatory fee & 20% VAT"],
-              "/roblox-devex-calculator": ["Roblox DevEx Calculator", "$0.0038 vs $0.0035 rate & team split"],
-              "/gumroad-fee-calculator": ["Gumroad Fee Calculator", "10% Direct vs 30% Discover cut"],
-              "/whop-fee-calculator": ["Whop Fee Calculator", "0% Direct vs 3% Marketplace fees"],
-              "/patreon-fee-calculator": ["Patreon Fee Calculator", "10% Standard & 30% Apple iOS fee"],
-            },
-          },
-          zh: {
-            heading: "各平台与地区专属计算器入口（2027）",
-            items: {
-              "/": ["全平台综合计算器", "一站对比 6 大出海平台净收入"],
-              "/steam-revenue-calculator": ["Steam 收入与净利计算器", "链接估算、Boxleiter 乘数、VAT 与 W-8BEN"],
-              "/etsy-fee-calculator": ["Etsy 费率与利润计算器", "刊登费、6.5% 抽成、站外广告与汇损"],
-              "/etsy-fee-calculator-uk": ["Etsy 英国卖家专用计算器", "0.48% 英国监管费、4% 支付费与 20% VAT"],
-              "/roblox-devex-calculator": ["Roblox DevEx 提现计算器", "$0.0038 与 $0.0035 汇率对比及团队分成"],
-              "/gumroad-fee-calculator": ["Gumroad 抽成计算器", "直销 10% 与发现页 30% 对比"],
-              "/whop-fee-calculator": ["Whop 费率计算器", "直销 0% 与市场 3% 费用拆解"],
-              "/patreon-fee-calculator": ["Patreon 创作者分成计算器", "标准 10% 与苹果 iOS 30% 抽成模拟"],
-            },
-          },
-          ja: {
-            heading: "プラットフォーム・地域別専用計算ツール（2027）",
-            items: {
-              "/": ["全プラットフォーム総合計算", "6大プラットフォームの手取りを一括比較"],
-              "/steam-revenue-calculator": ["Steam 収益・手取り計算ツール", "URL推定・Boxleiter・VAT・W-8BEN対応"],
-              "/etsy-fee-calculator": ["Etsy 手数料・利益計算ツール", "出品料・6.5%手数料・オフサイト広告・為替"],
-              "/etsy-fee-calculator-uk": ["Etsy 英国セラー専用計算ツール", "0.48%規制費・4%決済手数料・20% VAT"],
-              "/roblox-devex-calculator": ["Roblox DevEx 換金計算ツール", "$0.0038 vs $0.0035比較・チーム分配"],
-              "/gumroad-fee-calculator": ["Gumroad 手数料計算ツール", "直販10% vs Discover 30%比較"],
-              "/whop-fee-calculator": ["Whop 手数料計算ツール", "直販0% vs マーケット3%比較"],
-              "/patreon-fee-calculator": ["Patreon 手数料計算ツール", "標準10%・Apple iOS 30%手数料対応"],
-            },
-          },
-          de: {
-            heading: "Plattform- & Länder-Rechner im Überblick (2027)",
-            items: {
-              "/": ["All-in-One-Rechner", "Alle 6 Plattformen direkt vergleichen"],
-              "/steam-revenue-calculator": ["Steam-Umsatz- & Netto-Rechner", "URL-Schätzer, Boxleiter, MwSt. & W-8BEN"],
-              "/etsy-fee-calculator": ["Etsy-Gebührenrechner (2027)", "Einstellgebühr, 6,5 %, Offsite Ads & FX"],
-              "/etsy-fee-calculator-uk": ["Etsy-Gebührenrechner UK", "0,48 % UK-Regulierungsgebühr & 20 % MwSt."],
-              "/roblox-devex-calculator": ["Roblox DevEx Rechner", "0,0038 $ vs. 0,0035 $ Kurs & Team-Split"],
-              "/gumroad-fee-calculator": ["Gumroad-Gebührenrechner", "10 % Direkt vs. 30 % Discover"],
-              "/whop-fee-calculator": ["Whop-Gebührenrechner", "0 % Direkt vs. 3 % Marktplatz"],
-              "/patreon-fee-calculator": ["Patreon-Gebührenrechner", "10 % Standard & 30 % Apple iOS"],
-            },
-          },
-          es: {
-            heading: "Calculadoras por Plataforma y Región (2027)",
-            items: {
-              "/": ["Calculadora Todo en Uno", "Compara las 6 plataformas en un lugar"],
-              "/steam-revenue-calculator": ["Calculadora de Ingresos Steam", "URL, Boxleiter, IVA y retención W-8BEN"],
-              "/etsy-fee-calculator": ["Calculadora de Comisiones Etsy", "Publicación, 6.5 %, Offsite Ads y FX"],
-              "/etsy-fee-calculator-uk": ["Calculadora Etsy Reino Unido", "0.48 % tarifa regulatoria UK y 20 % IVA"],
-              "/roblox-devex-calculator": ["Calculadora Roblox DevEx", "Tasa $0.0038 vs $0.0035 y reparto"],
-              "/gumroad-fee-calculator": ["Calculadora de Comisiones Gumroad", "10 % Directo vs 30 % Discover"],
-              "/whop-fee-calculator": ["Calculadora de Comisiones Whop", "0 % Directo vs 3 % Marketplace"],
-              "/patreon-fee-calculator": ["Calculadora de Comisiones Patreon", "10 % Estándar y 30 % Apple iOS"],
-            },
-          },
-          fr: {
-            heading: "Calculateurs par Plateforme et Région (2027)",
-            items: {
-              "/": ["Calculateur Tout-en-Un", "Comparez les 6 plateformes en un clic"],
-              "/steam-revenue-calculator": ["Calculateur de Revenus Steam", "Lien URL, Boxleiter, TVA et W-8BEN"],
-              "/etsy-fee-calculator": ["Calculateur de Frais Etsy (2027)", "Mise en ligne, 6,5 %, Offsite Ads et FX"],
-              "/etsy-fee-calculator-uk": ["Calculateur de Frais Etsy UK", "0,48 % frais réglementaires UK et 20 % TVA"],
-              "/roblox-devex-calculator": ["Calculateur Roblox DevEx", "Taux 0,0038 $ vs 0,0035 $ et partage"],
-              "/gumroad-fee-calculator": ["Calculateur de Frais Gumroad", "10 % Direct vs 30 % Discover"],
-              "/whop-fee-calculator": ["Calculateur de Frais Whop", "0 % Direct vs 3 % Marketplace"],
-              "/patreon-fee-calculator": ["Calculateur de Frais Patreon", "10 % Standard et 30 % Apple iOS"],
-            },
-          },
-        };
-        const dPack = dirI18n[state.lang] || dirI18n.en;
         const h2 = dirEl.querySelector("h2");
         if (h2) h2.textContent = dPack.heading;
+        const sInp = document.getElementById("dir-search");
+        if (sInp) sInp.placeholder = dPack.searchPh;
+        const eEl = document.getElementById("dir-empty");
+        if (eEl) eEl.textContent = dPack.empty;
+        dirEl.querySelectorAll(".dir-group-title").forEach((el, idx) => {
+          if (dPack.groups[idx]) el.textContent = dPack.groups[idx];
+        });
         dirEl.querySelectorAll(".calc-dir-link").forEach(a => {
           const href = a.getAttribute("href");
           const pair = dPack.items[href];

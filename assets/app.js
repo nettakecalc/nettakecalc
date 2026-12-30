@@ -4,7 +4,7 @@
     // =========================================================================
     // 1. CENTRALIZED VERIFIED FEE CONFIGURATION (LAST VERIFIED: 2026-12-28)
     // =========================================================================
-    const LAST_VERIFIED = "2026-12-28";
+    const LAST_VERIFIED = "2026-12-30";
 
     // =========================================================================
     // 1B. MONETIZATION & AFFILIATE CONFIG (SAFE DEFAULTS: ALL OFF UNTIL CONFIGURED)
@@ -134,6 +134,49 @@
         cardPct: 0.029,
         cardFlat: 0.30,
         iosCutPct: 0.30,
+      },
+      tiktok: {
+        regions: {
+          us_std: { pct: 0.06, currency: "$", label: "US — Standard Categories (6% referral)" },
+          us_reduced: { pct: 0.05, currency: "$", label: "US — Pre-Owned / Fine Jewelry (5% referral)" },
+          uk_std: { pct: 0.09, currency: "$", label: "UK — Standard Categories (9% commission)" },
+        },
+      },
+      upwork: {
+        defaultFeePct: 10,
+        connectUsd: 0.15,
+        withdrawals: {
+          ach: { fee: 0, label: "US Direct Deposit / ACH ($0)" },
+          local: { fee: 0.99, label: "Direct to Local Bank ($0.99)" },
+          paypal: { fee: 2.00, label: "PayPal / Payoneer ($2.00)" },
+          wire: { fee: 50.00, label: "USD Wire Transfer ($50.00)" },
+        },
+      },
+      fiverr: {
+        sellerPct: 0.20,
+        buyerPct: 0.055,
+        smallOrderThreshold: 100,
+        smallOrderFee: 3.00,
+        withdrawals: {
+          paypal: { fee: 0, label: "PayPal ($0 withdrawal)" },
+          direct: { fee: 1.00, label: "US Direct Deposit ($1.00)" },
+          payoneer: { fee: 3.00, label: "Bank Transfer / Payoneer ($3.00)" },
+        },
+      },
+      youtube: {
+        longFormShare: 0.55,
+        shortsShare: 0.45,
+      },
+      stripePaypal: {
+        presets: {
+          stripe_us: { pct: 0.029, flat: 0.30, cap: Infinity, label: "Stripe — US Online Card / Wallets (2.9% + $0.30)" },
+          stripe_intl: { pct: 0.044, flat: 0.30, cap: Infinity, label: "Stripe — International Card (+1.5% → 4.4% + $0.30)" },
+          stripe_intl_fx: { pct: 0.054, flat: 0.30, cap: Infinity, label: "Stripe — Intl Card + Currency Conv. (5.4% + $0.30)" },
+          stripe_ach: { pct: 0.008, flat: 0.00, cap: 5.00, label: "Stripe — ACH Direct Debit (0.8%, $5.00 cap)" },
+          paypal_checkout: { pct: 0.0349, flat: 0.49, cap: Infinity, label: "PayPal — Checkout / Venmo US (3.49% + $0.49)" },
+          paypal_card: { pct: 0.0299, flat: 0.49, cap: Infinity, label: "PayPal — Standard Card / Invoice US (2.99% + $0.49)" },
+          paypal_intl: { pct: 0.0499, flat: 0.49, cap: Infinity, label: "PayPal — International Checkout (+1.5% → 4.99% + $0.49)" },
+        },
       },
     };
 
@@ -1090,12 +1133,17 @@
     };
 
     const PLATFORMS = [
-      { id: "steam", label: "Steam", tag: "URL" },
-      { id: "etsy", label: "Etsy", tag: "2027" },
-      { id: "roblox", label: "Roblox DevEx", tag: "" },
-      { id: "gumroad", label: "Gumroad", tag: "" },
-      { id: "whop", label: "Whop", tag: "0%" },
-      { id: "patreon", label: "Patreon", tag: "" },
+      { id: "steam", label: "Steam", tag: "URL", featured: true },
+      { id: "tiktok", label: "TikTok Shop", tag: "6%", featured: true },
+      { id: "etsy", label: "Etsy", tag: "2027", featured: true },
+      { id: "roblox", label: "Roblox DevEx", tag: "", featured: true },
+      { id: "upwork", label: "Upwork", tag: "0-15%", featured: true },
+      { id: "stripePaypal", label: "Stripe / PayPal", tag: "", featured: true },
+      { id: "fiverr", label: "Fiverr", tag: "20%", featured: false },
+      { id: "youtube", label: "YouTube", tag: "RPM", featured: false },
+      { id: "gumroad", label: "Gumroad", tag: "", featured: false },
+      { id: "whop", label: "Whop", tag: "0%", featured: false },
+      { id: "patreon", label: "Patreon", tag: "", featured: false },
     ];
 
     // =========================================================================
@@ -1176,6 +1224,47 @@
           plan: "standard",
           ios: false,
           fx: 1.0,
+        },
+        tiktok: {
+          price: 35,
+          qty: 100,
+          region: "us_std",
+          cogs: 9,
+          affiliatePct: 10,
+          sellerDiscount: 0,
+          buyerShip: 0,
+          fulfillCost: 5.5,
+          adSpend: 0,
+          fx: 1.5,
+        },
+        upwork: {
+          amount: 1000,
+          feePct: 10,
+          withdrawal: "ach",
+          connects: 12,
+          fx: 1.5,
+        },
+        fiverr: {
+          price: 100,
+          qty: 10,
+          extras: 0,
+          withdrawal: "paypal",
+          ads: 0,
+          fx: 2.0,
+        },
+        youtube: {
+          format: "long",
+          views: 100000,
+          rpm: 4.0,
+          usShare: 35,
+          treaty: "us",
+          fx: 1.5,
+        },
+        stripePaypal: {
+          amount: 100,
+          qty: 50,
+          preset: "stripe_us",
+          fx: 0,
         },
       };
     }
@@ -1606,6 +1695,255 @@
       };
     }
 
+    function calcTikTok() {
+      const tk = state.tiktok;
+      const L = t();
+      const isZh = state.lang === "zh";
+      const reg = PLATFORM_CONFIG.tiktok.regions[tk.region] || PLATFORM_CONFIG.tiktok.regions.us_std;
+      const qty = Math.max(1, Math.round(tk.qty));
+      const itemNet = Math.max(0, tk.price - tk.sellerDiscount);
+      const orderGross = (tk.price + tk.buyerShip) * qty;
+      const discountTotal = Math.min(tk.price, tk.sellerDiscount) * qty;
+      const feeBase = (itemNet + tk.buyerShip) * qty;
+      const referralFee = feeBase * reg.pct;
+      const affiliateFee = (itemNet * qty) * (tk.affiliatePct / 100);
+      const cogsTotal = tk.cogs * qty;
+      const fulfillTotal = tk.fulfillCost * qty;
+      const adTotal = tk.adSpend * qty;
+      const preFx = Math.max(0, feeBase - referralFee - affiliateFee);
+      const fxAmt = preFx * (tk.fx / 100);
+      const net = feeBase - referralFee - affiliateFee - cogsTotal - fulfillTotal - adTotal - fxAmt;
+
+      const rows = [
+        { label: isZh ? "订单总金额（含买家运费）" : "Gross Order Value", note: `${qty} × $${(tk.price + tk.buyerShip).toFixed(2)}`, amt: orderGross, pct: 1, cls: "wf-sub" },
+      ];
+      if (discountTotal > 0) rows.push({ label: isZh ? "卖家优惠折扣" : "Seller Discount", amt: -discountTotal, pct: orderGross ? -discountTotal / orderGross : 0, cls: "wf-neg" });
+      rows.push({ label: `${isZh ? "TikTok Shop 平台佣金" : "TikTok Shop Referral Fee"} (${(reg.pct * 100).toFixed(0)}%)`, amt: -referralFee, pct: orderGross ? -referralFee / orderGross : 0, cls: "wf-fee" });
+      if (affiliateFee > 0) rows.push({ label: `${isZh ? "达人分销佣金" : "Creator Affiliate Commission"} (${tk.affiliatePct}%)`, amt: -affiliateFee, pct: orderGross ? -affiliateFee / orderGross : 0, cls: "wf-fee" });
+      if (cogsTotal > 0) rows.push({ label: isZh ? "商品采购成本 (COGS)" : "Product Cost (COGS)", amt: -cogsTotal, pct: orderGross ? -cogsTotal / orderGross : 0, cls: "wf-neg" });
+      if (fulfillTotal > 0) rows.push({ label: isZh ? "履约与物流成本 (FBT/自发货)" : "Shipping & Fulfillment Cost", amt: -fulfillTotal, pct: orderGross ? -fulfillTotal / orderGross : 0, cls: "wf-neg" });
+      if (adTotal > 0) rows.push({ label: isZh ? "广告投放成本 (Ads)" : "Ad Spend (Spark / Shop Ads)", amt: -adTotal, pct: orderGross ? -adTotal / orderGross : 0, cls: "wf-neg" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${tk.fx}%)`, amt: -fxAmt, pct: orderGross ? -fxAmt / orderGross : 0, cls: "wf-neg" });
+      rows.push({ label: isZh ? "预计净利润" : "Estimated Net Profit", amt: net, pct: orderGross ? net / orderGross : 0, cls: "wf-final" });
+
+      const marginPreAds = feeBase - referralFee - affiliateFee - cogsTotal - fulfillTotal - fxAmt;
+      const beRoas = marginPreAds > 0 ? (feeBase / marginPreAds) : 0;
+      const callouts = [];
+      if (beRoas > 0) {
+        callouts.push({
+          type: net < 0 ? "warn" : "info",
+          text: isZh
+            ? `盈亏平衡 ROAS：${beRoas.toFixed(2)}x（单笔盈亏平衡广告预算：${fmtUsd(marginPreAds / qty)}）。`
+            : `Break-even ROAS: ${beRoas.toFixed(2)}x (max ad spend per order before loss: ${fmtUsd(marginPreAds / qty)}).`,
+        });
+      }
+
+      return {
+        gross: orderGross,
+        net,
+        costs: cogsTotal + fulfillTotal + adTotal,
+        fees: referralFee + affiliateFee,
+        taxes: discountTotal + fxAmt,
+        perUnitText: `${fmtUsd(net / qty)} ${L.perUnit}`,
+        rows,
+        callouts,
+      };
+    }
+
+    function calcUpwork() {
+      const u = state.upwork;
+      const L = t();
+      const isZh = state.lang === "zh";
+      const gross = Math.max(0, u.amount);
+      const feeRate = clampNum(u.feePct, 0, 15, 10) / 100;
+      const svcFee = gross * feeRate;
+      const connectsCost = Math.max(0, u.connects) * PLATFORM_CONFIG.upwork.connectUsd;
+      const wdObj = PLATFORM_CONFIG.upwork.withdrawals[u.withdrawal] || PLATFORM_CONFIG.upwork.withdrawals.ach;
+      const wdFee = gross > 0 ? wdObj.fee : 0;
+      const preFx = Math.max(0, gross - svcFee - wdFee);
+      const fxAmt = preFx * (u.fx / 100);
+      const net = Math.max(0, gross - svcFee - connectsCost - wdFee - fxAmt);
+
+      const rows = [
+        { label: isZh ? "合同总金额" : "Contract Gross Amount", amt: gross, pct: 1, cls: "wf-sub" },
+        { label: `${isZh ? "Upwork 浮动服务费" : "Upwork Variable Service Fee"} (${(feeRate * 100).toFixed(1)}%)`, amt: -svcFee, pct: gross ? -svcFee / gross : 0, cls: "wf-fee" },
+      ];
+      if (connectsCost > 0) rows.push({ label: `${isZh ? "Connects 投标成本" : "Connects Cost"} (${u.connects} × $0.15)`, amt: -connectsCost, pct: gross ? -connectsCost / gross : 0, cls: "wf-neg" });
+      if (wdFee > 0) rows.push({ label: isZh ? "提现手续费" : "Withdrawal Fee", amt: -wdFee, pct: gross ? -wdFee / gross : 0, cls: "wf-fee" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${u.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      const denom = (1 - feeRate) * (1 - u.fx / 100);
+      const reverseQuote = denom > 0 ? ((gross + connectsCost + wdFee * (1 - u.fx / 100)) / denom) : gross;
+      const callouts = [];
+      if (gross > 0) {
+        callouts.push({
+          type: "info",
+          text: isZh
+            ? `反推报价：若想实际净到手 ${fmtUsd(gross)}，建议向客户报价 ${fmtUsd(reverseQuote)}（Upwork 现行 0%–15% 浮动费率在签合同时锁定）。`
+            : `Reverse Quote: To take home ${fmtUsd(gross)} net, quote ${fmtUsd(reverseQuote)} (Upwork locks your 0%–15% variable contract fee when you submit a proposal).`,
+        });
+      }
+
+      return {
+        gross,
+        net,
+        costs: connectsCost,
+        fees: svcFee + wdFee,
+        taxes: fxAmt,
+        perUnitText: "",
+        rows,
+        callouts,
+      };
+    }
+
+    function calcFiverr() {
+      const f = state.fiverr;
+      const L = t();
+      const isZh = state.lang === "zh";
+      const cfg = PLATFORM_CONFIG.fiverr;
+      const qty = Math.max(1, Math.round(f.qty));
+      const orderUnit = Math.max(0, f.price) + Math.max(0, f.extras);
+      const gross = orderUnit * qty;
+      const sellerFee = gross * cfg.sellerPct;
+      const wdObj = cfg.withdrawals[f.withdrawal] || cfg.withdrawals.paypal;
+      const wdFee = gross > 0 ? wdObj.fee : 0;
+      const preFx = Math.max(0, gross - sellerFee - wdFee);
+      const fxAmt = preFx * (f.fx / 100);
+      const adsTotal = Math.max(0, f.ads);
+      const net = Math.max(0, gross - sellerFee - adsTotal - wdFee - fxAmt);
+
+      const buyerSmallFee = orderUnit > 0 && orderUnit < cfg.smallOrderThreshold ? cfg.smallOrderFee : 0;
+      const buyerPaysUnit = orderUnit * (1 + cfg.buyerPct) + buyerSmallFee;
+      const reversePrice = orderUnit > 0 ? (orderUnit / (1 - cfg.sellerPct)) : 0;
+
+      const rows = [
+        { label: isZh ? "订单总金额（含加购与小费）" : "Gross Orders + Extras/Tips", note: `${qty} × $${orderUnit.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+        { label: isZh ? "Fiverr 卖家佣金 (固定 20%)" : "Fiverr Seller Commission (Flat 20%)", amt: -sellerFee, pct: gross ? -sellerFee / gross : 0, cls: "wf-fee" },
+      ];
+      if (adsTotal > 0) rows.push({ label: isZh ? "Fiverr Promoted Gigs 广告" : "Promoted Gigs Ad Spend", amt: -adsTotal, pct: gross ? -adsTotal / gross : 0, cls: "wf-neg" });
+      if (wdFee > 0) rows.push({ label: isZh ? "提现手续费" : "Withdrawal Fee", amt: -wdFee, pct: gross ? -wdFee / gross : 0, cls: "wf-fee" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${f.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      const callouts = [];
+      if (orderUnit > 0) {
+        callouts.push({
+          type: "info",
+          text: isZh
+            ? `买家实付参考：单笔约 ${fmtUsd(buyerPaysUnit)}（含 5.5% 买家服务费${buyerSmallFee > 0 ? " + $3 小额费" : ""}）。若单笔想净收 ${fmtUsd(orderUnit)}，建议定价 ${fmtUsd(reversePrice)}。`
+            : `Buyer Total Reference: Client pays ~${fmtUsd(buyerPaysUnit)}/order (incl. 5.5% buyer fee${buyerSmallFee > 0 ? " + $3 small-order fee" : ""}). To net ${fmtUsd(orderUnit)} before withdrawal, list at ${fmtUsd(reversePrice)}.`,
+        });
+      }
+
+      return {
+        gross,
+        net,
+        costs: adsTotal,
+        fees: sellerFee + wdFee,
+        taxes: fxAmt,
+        perUnitText: `${fmtUsd(net / qty)} ${L.perUnit}`,
+        rows,
+        callouts,
+      };
+    }
+
+    function calcYouTube() {
+      const y = state.youtube;
+      const L = t();
+      const isZh = state.lang === "zh";
+      const isShorts = y.format === "shorts";
+      const creatorShare = isShorts ? PLATFORM_CONFIG.youtube.shortsShare : PLATFORM_CONFIG.youtube.longFormShare;
+      const ytCutRatio = 1 - creatorShare;
+      const views = Math.max(0, y.views);
+      const rpm = Math.max(0, y.rpm);
+      const creatorAdSense = (views / 1000) * rpm;
+      const grossAdRev = creatorShare > 0 ? (creatorAdSense / creatorShare) : 0;
+      const ytCut = grossAdRev - creatorAdSense;
+      const treatyObj = PLATFORM_CONFIG.steam.treaties.find(x => x.id === y.treaty) || PLATFORM_CONFIG.steam.treaties[0];
+      const usShare = clampNum(y.usShare, 0, 100, 35) / 100;
+      const w8Amt = creatorAdSense * usShare * treatyObj.rate;
+      const preFx = Math.max(0, creatorAdSense - w8Amt);
+      const fxAmt = preFx * (y.fx / 100);
+      const net = Math.max(0, preFx - fxAmt);
+
+      const rows = [
+        { label: isZh ? "估算广告总收入（YouTube 分成前）" : "Estimated Gross Ad Revenue (Pre-Split)", note: `${views.toLocaleString()} views · $${rpm.toFixed(2)} RPM`, amt: grossAdRev, pct: 1, cls: "wf-sub" },
+        { label: `${isZh ? "YouTube 平台抽成" : "YouTube Platform Share"} (${(ytCutRatio * 100).toFixed(0)}%)`, amt: -ytCut, pct: grossAdRev ? -ytCut / grossAdRev : 0, cls: "wf-fee" },
+        { label: `${isZh ? "创作者 AdSense 分成" : "Creator AdSense Share"} (${(creatorShare * 100).toFixed(0)}%)`, amt: creatorAdSense, pct: grossAdRev ? creatorAdSense / grossAdRev : 0, cls: "wf-sub" },
+      ];
+      if (w8Amt > 0) rows.push({ label: `${isZh ? "美国观众 W-8BEN 预提税" : "US Viewer W-8BEN Withholding"} (${(treatyObj.rate * 100).toFixed(0)}% × ${y.usShare}%)`, amt: -w8Amt, pct: grossAdRev ? -w8Amt / grossAdRev : 0, cls: "wf-neg" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${y.fx}%)`, amt: -fxAmt, pct: grossAdRev ? -fxAmt / grossAdRev : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: grossAdRev ? net / grossAdRev : 0, cls: "wf-final" });
+
+      const callouts = [{
+        type: "info",
+        text: isZh
+          ? `按此播放量预估年收入：${fmtUsd(net * 12)}/年。非美国创作者提交 W-8BEN 后，仅对美国观众产生的收益按协定税率预扣（中国大陆 10%，英/日/加/德 0%）。`
+          : `Projected annual net at this monthly pace: ${fmtUsd(net * 12)}/yr. Under YouTube Chapter 3 W-8BEN rules, US tax withholding applies only to earnings from US viewers.`,
+      }];
+
+      return {
+        gross: grossAdRev,
+        net,
+        costs: 0,
+        fees: ytCut,
+        taxes: w8Amt + fxAmt,
+        perUnitText: views > 0 ? `$${(net / (views / 1000)).toFixed(2)} net / 1K views` : "",
+        rows,
+        callouts,
+      };
+    }
+
+    function calcStripePaypal() {
+      const sp = state.stripePaypal;
+      const L = t();
+      const isZh = state.lang === "zh";
+      const presets = PLATFORM_CONFIG.stripePaypal.presets;
+      const pr = presets[sp.preset] || presets.stripe_us;
+      const qty = Math.max(1, Math.round(sp.qty));
+      const unitAmt = Math.max(0, sp.amount);
+      const gross = unitAmt * qty;
+      const perTxFee = unitAmt > 0 ? Math.min(pr.cap, unitAmt * pr.pct + pr.flat) : 0;
+      const procTotal = perTxFee * qty;
+      const preFx = Math.max(0, gross - procTotal);
+      const fxAmt = preFx * (sp.fx / 100);
+      const net = Math.max(0, preFx - fxAmt);
+
+      const stripeUsUnitFee = unitAmt > 0 ? (unitAmt * 0.029 + 0.30) : 0;
+      const paypalUsUnitFee = unitAmt > 0 ? (unitAmt * 0.0349 + 0.49) : 0;
+      const reverseUnit = unitAmt > 0 && pr.pct < 1 ? ((unitAmt + pr.flat) / (1 - pr.pct)) : unitAmt;
+
+      const rows = [
+        { label: isZh ? "收款总金额" : "Gross Charge Volume", note: `${qty} × $${unitAmt.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+        { label: `${isZh ? "支付通道手续费" : "Processing Fee"} (${(pr.pct * 100).toFixed(2)}%${pr.flat > 0 ? ` + $${pr.flat.toFixed(2)}` : ""}${pr.cap < Infinity ? `, $${pr.cap} cap` : ""})`, amt: -procTotal, pct: gross ? -procTotal / gross : 0, cls: "wf-fee" },
+      ];
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${sp.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      const callouts = [];
+      if (unitAmt > 0) {
+        const diff = (paypalUsUnitFee - stripeUsUnitFee) * qty;
+        callouts.push({
+          type: "info",
+          text: isZh
+            ? `反推收费：单笔想净收 ${fmtUsd(unitAmt)}，应向客户收取 ${fmtUsd(reverseUnit)}。同金额下 Stripe 美区卡比 PayPal Checkout 少扣 ${fmtUsd(diff)}。`
+            : `Reverse Charge: To net ${fmtUsd(unitAmt)} per payment, charge ${fmtUsd(reverseUnit)}. On ${qty} × ${fmtUsd(unitAmt)}, Stripe US Card saves ${fmtUsd(diff)} vs PayPal Checkout.`,
+        });
+      }
+
+      return {
+        gross,
+        net,
+        costs: 0,
+        fees: procTotal,
+        taxes: fxAmt,
+        perUnitText: `${fmtUsd(net / qty)} ${L.perUnit}`,
+        rows,
+        callouts,
+      };
+    }
+
     // =========================================================================
     // 7. STEAM STORE URL IMPORTER (LIVE /api/steam + BUILT-IN DEMOS)
     // =========================================================================
@@ -1777,12 +2115,19 @@
     // =========================================================================
     function renderPlatformTabs() {
       const bar = document.getElementById("platform-bar");
-      bar.innerHTML = PLATFORMS.map(p => `
+      const featured = PLATFORMS.filter(p => p.featured);
+      let visible = featured.slice(0, 6);
+      if (!visible.some(p => p.id === state.platform)) {
+        const activePlat = PLATFORMS.find(p => p.id === state.platform);
+        if (activePlat) visible = [...visible.slice(0, 5), activePlat];
+      }
+      const moreLabel = state.lang === "zh" ? `全部 ${PLATFORMS.length} 个工具 ↓` : `All ${PLATFORMS.length} Tools ↓`;
+      bar.innerHTML = visible.map(p => `
         <button type="button" class="platform-tab ${state.platform === p.id ? "active" : ""}" data-plat="${p.id}">
           <span>${escapeHtml(p.label)}</span>
           ${p.tag ? `<span class="tab-tag">${escapeHtml(p.tag)}</span>` : ""}
         </button>
-      `).join("");
+      `).join("") + `<button type="button" class="platform-tab-more" id="platform-more-btn">${escapeHtml(moreLabel)}</button>`;
 
       bar.querySelectorAll(".platform-tab").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1790,6 +2135,13 @@
           renderAll();
         });
       });
+      const moreBtn = document.getElementById("platform-more-btn");
+      if (moreBtn) {
+        moreBtn.addEventListener("click", () => {
+          const dir = document.getElementById("all-calculators") || document.querySelector(".calc-directory");
+          if (dir) dir.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
     }
 
     function renderInputs() {
@@ -2226,6 +2578,254 @@
           bindCheck("inp-pat-ios", c => { state.patreon.ios = c; });
           bindInput("inp-pat-fx", v => { state.patreon.fx = clampNum(v, 0, 10, 0); });
         }
+      } else if (state.platform === "tiktok") {
+        const tk = state.tiktok;
+        const isZh = state.lang === "zh";
+        const regOpts = Object.entries(PLATFORM_CONFIG.tiktok.regions).map(([k, v]) =>
+          `<option value="${k}" ${tk.region === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+        ).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="inp-tk-price">${isZh ? "商品售价 (USD)" : "Item Price (USD)"}</label>
+              <input type="number" id="inp-tk-price" min="0" max="50000" step="0.5" value="${tk.price}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-tk-qty">${isZh ? "订单数量" : "Monthly Orders"}</label>
+              <input type="number" id="inp-tk-qty" min="1" max="1000000" step="10" value="${tk.qty}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-tk-region">${isZh ? "站点与类目佣金档位" : "TikTok Shop Region & Category Rate"}</label>
+              <select id="inp-tk-region">${regOpts}</select>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-tk-cogs">${isZh ? "单件采购成本 (COGS)" : "Product Cost / COGS ($)"}</label>
+              <input type="number" id="inp-tk-cogs" min="0" max="50000" step="0.5" value="${tk.cogs}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-tk-aff">${isZh ? "达人分销佣金 (%)" : "Creator Affiliate Commission (%)"}</label>
+              <input type="number" id="inp-tk-aff" min="0" max="60" step="1" value="${tk.affiliatePct}">
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="inp-tk-disc">${isZh ? "卖家优惠券/折扣 ($)" : "Seller Discount / Coupon ($)"}</label>
+                <input type="number" id="inp-tk-disc" min="0" max="5000" step="0.5" value="${tk.sellerDiscount}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-tk-bship">${isZh ? "买家支付运费 ($)" : "Buyer-Paid Shipping ($)"}</label>
+                <input type="number" id="inp-tk-bship" min="0" max="500" step="0.5" value="${tk.buyerShip}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-tk-fulfill">${isZh ? "实际物流/FBT 成本 ($)" : "Your Shipping / FBT Cost ($)"}</label>
+                <input type="number" id="inp-tk-fulfill" min="0" max="500" step="0.5" value="${tk.fulfillCost}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-tk-ads">${isZh ? "单笔广告成本 ($)" : "Ad Spend per Order ($)"}</label>
+                <input type="number" id="inp-tk-ads" min="0" max="5000" step="0.5" value="${tk.adSpend}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-tk-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-tk-fx" min="0" max="10" step="0.1" value="${tk.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-tk-price", v => { state.tiktok.price = clampNum(v, 0, 50000, 35); });
+        bindInput("inp-tk-qty", v => { state.tiktok.qty = Math.round(clampNum(v, 1, 1000000, 1)); });
+        bindInput("inp-tk-region", v => { state.tiktok.region = v; }, "change");
+        bindInput("inp-tk-cogs", v => { state.tiktok.cogs = clampNum(v, 0, 50000, 0); });
+        bindInput("inp-tk-aff", v => { state.tiktok.affiliatePct = clampNum(v, 0, 60, 0); });
+        if (adv) {
+          bindInput("inp-tk-disc", v => { state.tiktok.sellerDiscount = clampNum(v, 0, 5000, 0); });
+          bindInput("inp-tk-bship", v => { state.tiktok.buyerShip = clampNum(v, 0, 500, 0); });
+          bindInput("inp-tk-fulfill", v => { state.tiktok.fulfillCost = clampNum(v, 0, 500, 0); });
+          bindInput("inp-tk-ads", v => { state.tiktok.adSpend = clampNum(v, 0, 5000, 0); });
+          bindInput("inp-tk-fx", v => { state.tiktok.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "upwork") {
+        const u = state.upwork;
+        const isZh = state.lang === "zh";
+        const wdOpts = Object.entries(PLATFORM_CONFIG.upwork.withdrawals).map(([k, v]) =>
+          `<option value="${k}" ${u.withdrawal === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+        ).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="inp-up-amt">${isZh ? "合同/账单金额 (USD)" : "Contract / Invoice Amount (USD)"}</label>
+              <input type="number" id="inp-up-amt" min="0" max="500000" step="50" value="${u.amount}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-up-fee">${isZh ? "Upwork 服务费率 (0%–15% 浮动)" : "Upwork Variable Service Fee (0%–15%)"}</label>
+              <input type="number" id="inp-up-fee" min="0" max="15" step="0.5" value="${u.feePct}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-up-wd">${isZh ? "提现方式" : "Withdrawal Method"}</label>
+              <select id="inp-up-wd">${wdOpts}</select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="inp-up-conn">${isZh ? "消耗 Connects 数量 ($0.15/个)" : "Connects Spent ($0.15 each)"}</label>
+                <input type="number" id="inp-up-conn" min="0" max="500" step="1" value="${u.connects}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-up-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-up-fx" min="0" max="10" step="0.1" value="${u.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-up-amt", v => { state.upwork.amount = clampNum(v, 0, 500000, 1000); });
+        bindInput("inp-up-fee", v => { state.upwork.feePct = clampNum(v, 0, 15, 10); });
+        bindInput("inp-up-wd", v => { state.upwork.withdrawal = v; }, "change");
+        if (adv) {
+          bindInput("inp-up-conn", v => { state.upwork.connects = Math.round(clampNum(v, 0, 500, 0)); });
+          bindInput("inp-up-fx", v => { state.upwork.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "fiverr") {
+        const f = state.fiverr;
+        const isZh = state.lang === "zh";
+        const wdOpts = Object.entries(PLATFORM_CONFIG.fiverr.withdrawals).map(([k, v]) =>
+          `<option value="${k}" ${f.withdrawal === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+        ).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="inp-fiv-price">${isZh ? "服务定价 (Gig Price, USD)" : "Gig Price (USD)"}</label>
+              <input type="number" id="inp-fiv-price" min="5" max="20000" step="5" value="${f.price}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-fiv-qty">${isZh ? "订单数量" : "Completed Orders"}</label>
+              <input type="number" id="inp-fiv-qty" min="1" max="10000" step="1" value="${f.qty}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-fiv-ext">${isZh ? "单笔加购/小费 (Extras & Tips)" : "Extras & Tips per Order ($)"}</label>
+              <input type="number" id="inp-fiv-ext" min="0" max="10000" step="5" value="${f.extras}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-fiv-wd">${isZh ? "提现方式" : "Withdrawal Method"}</label>
+              <select id="inp-fiv-wd">${wdOpts}</select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="inp-fiv-ads">${isZh ? "Promoted Gigs 广告支出 ($)" : "Promoted Gigs Ad Spend ($)"}</label>
+                <input type="number" id="inp-fiv-ads" min="0" max="50000" step="5" value="${f.ads}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-fiv-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-fiv-fx" min="0" max="10" step="0.1" value="${f.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-fiv-price", v => { state.fiverr.price = clampNum(v, 0, 20000, 100); });
+        bindInput("inp-fiv-qty", v => { state.fiverr.qty = Math.round(clampNum(v, 1, 10000, 1)); });
+        bindInput("inp-fiv-ext", v => { state.fiverr.extras = clampNum(v, 0, 10000, 0); });
+        bindInput("inp-fiv-wd", v => { state.fiverr.withdrawal = v; }, "change");
+        if (adv) {
+          bindInput("inp-fiv-ads", v => { state.fiverr.ads = clampNum(v, 0, 50000, 0); });
+          bindInput("inp-fiv-fx", v => { state.fiverr.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "youtube") {
+        const y = state.youtube;
+        const isZh = state.lang === "zh";
+        const treatyOpts = PLATFORM_CONFIG.steam.treaties.map(tr =>
+          `<option value="${tr.id}" ${y.treaty === tr.id ? "selected" : ""}>${escapeHtml(tr.label[state.lang] || tr.label.en)}</option>`
+        ).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field full">
+              <label class="field-label" for="inp-yt-fmt">${isZh ? "视频类型与官方分成" : "Content Format & YPP Split"}</label>
+              <select id="inp-yt-fmt">
+                <option value="long" ${y.format === "long" ? "selected" : ""}>${isZh ? "长视频 Watch Page（创作者分成 55%）" : "Long-Form Videos (55% Creator Share)"}</option>
+                <option value="shorts" ${y.format === "shorts" ? "selected" : ""}>${isZh ? "YouTube Shorts 短视频（创作者池 45%）" : "YouTube Shorts (45% Shorts Creator Pool)"}</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-yt-views">${isZh ? "月度播放量 (Views)" : "Monthly Views"}</label>
+              <input type="number" id="inp-yt-views" min="0" max="500000000" step="10000" value="${y.views}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-yt-rpm">${isZh ? "千次播放净收入 RPM ($)" : "Creator RPM ($ per 1,000 views)"}</label>
+              <input type="number" id="inp-yt-rpm" min="0.01" max="100" step="0.1" value="${y.rpm}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-yt-treaty">${isZh ? "W-8BEN 税收协定（仅扣美国观众部分）" : "W-8BEN Tax Treaty (US Viewers Only)"}</label>
+              <select id="inp-yt-treaty">${treatyOpts}</select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="inp-yt-us">${isZh ? "美国观众占比 (%)" : "US Audience Share (%)"}</label>
+                <input type="number" id="inp-yt-us" min="0" max="100" step="5" value="${y.usShare}">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="inp-yt-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-yt-fx" min="0" max="10" step="0.1" value="${y.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-yt-fmt", v => {
+          state.youtube.format = v;
+          if (v === "shorts" && state.youtube.rpm >= 1) state.youtube.rpm = 0.06;
+          if (v === "long" && state.youtube.rpm < 0.5) state.youtube.rpm = 4.0;
+          renderInputs();
+        }, "change");
+        bindInput("inp-yt-views", v => { state.youtube.views = Math.round(clampNum(v, 0, 500000000, 0)); });
+        bindInput("inp-yt-rpm", v => { state.youtube.rpm = clampNum(v, 0, 100, 4.0); });
+        bindInput("inp-yt-treaty", v => { state.youtube.treaty = v; }, "change");
+        if (adv) {
+          bindInput("inp-yt-us", v => { state.youtube.usShare = clampNum(v, 0, 100, 35); });
+          bindInput("inp-yt-fx", v => { state.youtube.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "stripePaypal") {
+        const sp = state.stripePaypal;
+        const isZh = state.lang === "zh";
+        const presetOpts = Object.entries(PLATFORM_CONFIG.stripePaypal.presets).map(([k, v]) =>
+          `<option value="${k}" ${sp.preset === k ? "selected" : ""}>${escapeHtml(v.label)}</option>`
+        ).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="inp-sp-amt">${isZh ? "单笔收款金额 (USD)" : "Payment Amount (USD)"}</label>
+              <input type="number" id="inp-sp-amt" min="0" max="500000" step="5" value="${sp.amount}">
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="inp-sp-qty">${isZh ? "交易笔数" : "Number of Transactions"}</label>
+              <input type="number" id="inp-sp-qty" min="1" max="1000000" step="1" value="${sp.qty}">
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="inp-sp-preset">${isZh ? "支付通道与官方费率" : "Processor & Official Rate"}</label>
+              <select id="inp-sp-preset">${presetOpts}</select>
+            </div>
+          </div>
+          ${adv ? `
+          <div class="advanced-panel">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="inp-sp-fx">${escapeHtml(L.fxSpread)}</label>
+                <input type="number" id="inp-sp-fx" min="0" max="10" step="0.1" value="${sp.fx}">
+              </div>
+            </div>
+          </div>` : ""}
+        `;
+        bindInput("inp-sp-amt", v => { state.stripePaypal.amount = clampNum(v, 0, 500000, 100); });
+        bindInput("inp-sp-qty", v => { state.stripePaypal.qty = Math.round(clampNum(v, 1, 1000000, 1)); });
+        bindInput("inp-sp-preset", v => { state.stripePaypal.preset = v; }, "change");
+        if (adv) {
+          bindInput("inp-sp-fx", v => { state.stripePaypal.fx = clampNum(v, 0, 10, 0); });
+        }
       }
     }
 
@@ -2253,6 +2853,11 @@
       if (state.platform === "roblox") return calcRoblox();
       if (state.platform === "gumroad") return calcGumroad();
       if (state.platform === "whop") return calcWhop();
+      if (state.platform === "tiktok") return calcTikTok();
+      if (state.platform === "upwork") return calcUpwork();
+      if (state.platform === "fiverr") return calcFiverr();
+      if (state.platform === "youtube") return calcYouTube();
+      if (state.platform === "stripePaypal") return calcStripePaypal();
       return calcPatreon();
     }
 
@@ -2499,6 +3104,11 @@
           ["Gumroad", "10% + $0.50 Direct / 30% Discover", "2.9% + $0.30 (Direct)", "Discover 30% channel cut, refunds, cross-border FX"],
           ["Whop", "0% Direct / 3% Marketplace", "2.7% + $0.30", "+1.5% international cards, +0.5% tax add-on, affiliate %"],
           ["Patreon", "10% Standard (8% Legacy / 5% Founders)", "2.9% + $0.30", "Apple iOS 30% in-app purchase fee if enabled"],
+          ["TikTok Shop", "6% US (5% Jewelry/Pre-owned) / 9% UK", "Included in referral fee", "Optional Creator Affiliate % (5–30%), FBT shipping, Spark Ads, FX"],
+          ["Upwork", "0%–15% Variable (locked per contract)", "$0 ACH / $0.99 Local / $2 PayPal", "Most contracts ~10%; Connects ($0.15 each), cross-border FX"],
+          ["Fiverr", "20% Flat Seller Commission", "$0 PayPal / $1–$3 Bank", "Applies to gigs, extras & tips; buyers pay separate 5.5% fee"],
+          ["YouTube", "45% Long-Form / 55% Shorts Cut", "AdSense Bank / Wire", "Creator keeps 55% Watch Page or 45% Shorts Pool; US W-8BEN tax on US views"],
+          ["Stripe & PayPal", "0% Platform Fee (Payment Only)", "Stripe 2.9%+$0.30 / PayPal 3.49%+$0.49", "+1.5% international card, Stripe ACH 0.8% ($5 cap), FX conversion"],
         ],
         zh: [
           ["Steam", "30%（<$10M）/ 25% / 20%", "已包含在 Valve 分成内", "低价区定价差、税前含税 VAT、退款、W-8BEN 预提税（美国区 0–30%）、$100 上架押金"],
@@ -2507,6 +3117,11 @@
           ["Gumroad", "直销 10% + $0.50 / 发现页 30%", "2.9% + $0.30（直销）", "Discover 发现页 30% 渠道分成、退款、跨境汇损"],
           ["Whop", "直销 0% / 市场 3%", "2.7% + $0.30", "+1.5% 国际卡附加费、+0.5% 税务处理附加项、分销佣金比例"],
           ["Patreon", "标准 10%（旧版 8% / 创始 5%）", "2.9% + $0.30", "开启 iOS 应用内购时额外扣除苹果 30% 抽成"],
+          ["TikTok Shop", "美区 6%（二手/珠宝 5%）/ 英区 9%", "已包含在平台佣金内", "达人分销佣金（5–30%）、履约物流成本、广告投放、跨境汇损"],
+          ["Upwork", "0%–15% 浮动服务费（签合同时锁定）", "$0 ACH / $0.99 本地银行 / $2 PayPal", "多数合同约 10%；投标 Connects（$0.15/个）、跨境汇损"],
+          ["Fiverr", "固定 20% 卖家佣金", "$0 PayPal / $1–$3 银行提现", "含基础订单、加购与小费；买家另付 5.5% 平台服务费"],
+          ["YouTube", "长视频抽成 45% / Shorts 抽成 55%", "AdSense 银行电汇", "创作者拿长视频 55% 或 Shorts 45%；美国观众部分按 W-8BEN 预提税"],
+          ["Stripe & PayPal", "无平台抽成（纯支付通道）", "Stripe 2.9%+$0.30 / PayPal 3.49%+$0.49", "国际卡 +1.5%、Stripe ACH 0.8%（$5 封顶）、货币转换汇损"],
         ],
         ja: [
           ["Steam", "30%（$10M未満）/ 25% / 20%", "Valve 手数料に含む", "地域別価格差、控除前 VAT、返金、W-8BEN 源泉徴収（米国分 0–30%）、$100 登録料"],
@@ -3244,6 +3859,30 @@
         u.searchParams.set("mb", sub.members);
         u.searchParams.set("pl", sub.plan);
         u.searchParams.set("io", sub.ios ? "1" : "0");
+      } else if (state.platform === "tiktok") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("qt", sub.qty);
+        u.searchParams.set("rg", sub.region);
+        u.searchParams.set("co", sub.cogs);
+        u.searchParams.set("af", sub.affiliatePct);
+      } else if (state.platform === "upwork") {
+        u.searchParams.set("am", sub.amount);
+        u.searchParams.set("fe", sub.feePct);
+        u.searchParams.set("wd", sub.withdrawal);
+      } else if (state.platform === "fiverr") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("qt", sub.qty);
+        u.searchParams.set("ex", sub.extras);
+        u.searchParams.set("wd", sub.withdrawal);
+      } else if (state.platform === "youtube") {
+        u.searchParams.set("fm", sub.format);
+        u.searchParams.set("vw", sub.views);
+        u.searchParams.set("rm", sub.rpm);
+        u.searchParams.set("tr", sub.treaty);
+      } else if (state.platform === "stripePaypal") {
+        u.searchParams.set("am", sub.amount);
+        u.searchParams.set("qt", sub.qty);
+        u.searchParams.set("ps", sub.preset);
       }
       return u.toString();
     }
@@ -3291,6 +3930,30 @@
         if (q.has("mb")) state.patreon.members = Math.round(clampNum(q.get("mb"), 0, 500000, state.patreon.members));
         if (q.has("pl") && PLATFORM_CONFIG.patreon.plans[q.get("pl")]) state.patreon.plan = q.get("pl");
         if (q.has("io")) state.patreon.ios = q.get("io") === "1";
+      } else if (state.platform === "tiktok") {
+        if (q.has("pr")) state.tiktok.price = clampNum(q.get("pr"), 0, 50000, state.tiktok.price);
+        if (q.has("qt")) state.tiktok.qty = Math.round(clampNum(q.get("qt"), 1, 1000000, state.tiktok.qty));
+        if (q.has("rg") && PLATFORM_CONFIG.tiktok.regions[q.get("rg")]) state.tiktok.region = q.get("rg");
+        if (q.has("co")) state.tiktok.cogs = clampNum(q.get("co"), 0, 50000, state.tiktok.cogs);
+        if (q.has("af")) state.tiktok.affiliatePct = clampNum(q.get("af"), 0, 60, state.tiktok.affiliatePct);
+      } else if (state.platform === "upwork") {
+        if (q.has("am")) state.upwork.amount = clampNum(q.get("am"), 0, 500000, state.upwork.amount);
+        if (q.has("fe")) state.upwork.feePct = clampNum(q.get("fe"), 0, 15, state.upwork.feePct);
+        if (q.has("wd") && PLATFORM_CONFIG.upwork.withdrawals[q.get("wd")]) state.upwork.withdrawal = q.get("wd");
+      } else if (state.platform === "fiverr") {
+        if (q.has("pr")) state.fiverr.price = clampNum(q.get("pr"), 0, 20000, state.fiverr.price);
+        if (q.has("qt")) state.fiverr.qty = Math.round(clampNum(q.get("qt"), 1, 10000, state.fiverr.qty));
+        if (q.has("ex")) state.fiverr.extras = clampNum(q.get("ex"), 0, 10000, state.fiverr.extras);
+        if (q.has("wd") && PLATFORM_CONFIG.fiverr.withdrawals[q.get("wd")]) state.fiverr.withdrawal = q.get("wd");
+      } else if (state.platform === "youtube") {
+        if (q.has("fm") && ["long", "shorts"].includes(q.get("fm"))) state.youtube.format = q.get("fm");
+        if (q.has("vw")) state.youtube.views = Math.round(clampNum(q.get("vw"), 0, 500000000, state.youtube.views));
+        if (q.has("rm")) state.youtube.rpm = clampNum(q.get("rm"), 0, 100, state.youtube.rpm);
+        if (q.has("tr") && PLATFORM_CONFIG.steam.treaties.some(x => x.id === q.get("tr"))) state.youtube.treaty = q.get("tr");
+      } else if (state.platform === "stripePaypal") {
+        if (q.has("am")) state.stripePaypal.amount = clampNum(q.get("am"), 0, 500000, state.stripePaypal.amount);
+        if (q.has("qt")) state.stripePaypal.qty = Math.round(clampNum(q.get("qt"), 1, 1000000, state.stripePaypal.qty));
+        if (q.has("ps") && PLATFORM_CONFIG.stripePaypal.presets[q.get("ps")]) state.stripePaypal.preset = q.get("ps");
       }
     }
 
@@ -3356,6 +4019,41 @@
 
     hydrateFromUrl();
     renderAll();
+
+    // Header category dropdown toggles (touch/click support)
+    document.querySelectorAll(".nav-dropdown .nav-trigger").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const parent = btn.closest(".nav-dropdown");
+        const wasOpen = parent.classList.contains("open");
+        document.querySelectorAll(".nav-dropdown.open").forEach(d => d.classList.remove("open"));
+        if (!wasOpen) parent.classList.add("open");
+      });
+    });
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".nav-dropdown.open").forEach(d => d.classList.remove("open"));
+    });
+
+    // Live search filter for the categorized calculator directory
+    const dirSearch = document.getElementById("dir-search");
+    if (dirSearch) {
+      dirSearch.addEventListener("input", () => {
+        const q = dirSearch.value.trim().toLowerCase();
+        let totalVisible = 0;
+        document.querySelectorAll(".dir-group").forEach(grp => {
+          let grpVisible = 0;
+          grp.querySelectorAll(".calc-dir-link").forEach(card => {
+            const hay = (card.textContent || "").toLowerCase();
+            const show = !q || hay.includes(q);
+            card.style.display = show ? "" : "none";
+            if (show) { grpVisible++; totalVisible++; }
+          });
+          grp.style.display = grpVisible > 0 ? "" : "none";
+        });
+        const emptyEl = document.getElementById("dir-empty");
+        if (emptyEl) emptyEl.style.display = totalVisible === 0 ? "block" : "none";
+      });
+    }
 
     // Auto-detect visitor language from Cloudflare edge IP (/api/geo) when user has not explicitly chosen a language
     (function applyIpLanguageIfUnset() {

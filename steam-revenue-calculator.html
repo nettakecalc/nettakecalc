@@ -66,7 +66,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/app.css?v=20261229c">
+  <link rel="stylesheet" href="/assets/app.css?v=20261230a">
 </head>
 <body data-default-platform="steam" data-default-country="US" data-page-title="Steam Revenue & Net Payout Calculator (2027)" data-page-subtitle="Paste any Steam store URL or enter your own price and sales to calculate real bank take-home after regional pricing, VAT, refunds, Valve's 30%/25%/20% cut, and W-8BEN US withholding.">
   <header class="site-header">
@@ -82,6 +82,35 @@
         <span>NetTake</span>
         <span class="brand-badge" id="brand-badge">2027 Rates</span>
       </a>
+      <nav class="header-nav" aria-label="Calculator categories">
+        <div class="nav-dropdown">
+          <button type="button" class="nav-trigger">Gaming &amp; Creators <span class="nav-chevron" aria-hidden="true">&#9662;</span></button>
+          <div class="nav-menu">
+            <a href="/steam-revenue-calculator" class="nav-item">Steam Revenue <span class="nav-item-sub">URL estimator, 30% cut, VAT &amp; W-8BEN</span></a>
+            <a href="/roblox-devex-calculator" class="nav-item">Roblox DevEx <span class="nav-item-sub">$0.0038 rate &amp; team split</span></a>
+            <a href="/youtube-money-calculator" class="nav-item">YouTube Money &amp; RPM <span class="nav-item-sub">55% Long-Form, 45% Shorts &amp; W-8BEN</span></a>
+            <a href="/patreon-fee-calculator" class="nav-item">Patreon Fees <span class="nav-item-sub">10% Standard &amp; 30% Apple iOS</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-trigger">E-commerce <span class="nav-chevron" aria-hidden="true">&#9662;</span></button>
+          <div class="nav-menu">
+            <a href="/tiktok-shop-fee-calculator" class="nav-item">TikTok Shop Fees <span class="nav-item-sub">6% US / 9% UK, Affiliate &amp; ROAS</span></a>
+            <a href="/etsy-fee-calculator" class="nav-item">Etsy Fees (US &amp; Global) <span class="nav-item-sub">$0.20 listing, 6.5% cut &amp; Offsite Ads</span></a>
+            <a href="/etsy-fee-calculator-uk" class="nav-item">Etsy Fees UK <span class="nav-item-sub">0.48% UK regulatory fee &amp; 20% VAT</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-trigger">Freelance &amp; Payments <span class="nav-chevron" aria-hidden="true">&#9662;</span></button>
+          <div class="nav-menu">
+            <a href="/upwork-fee-calculator" class="nav-item">Upwork Fees <span class="nav-item-sub">0%–15% variable fee &amp; reverse quote</span></a>
+            <a href="/fiverr-fee-calculator" class="nav-item">Fiverr Fees <span class="nav-item-sub">20% seller cut &amp; buyer fee preview</span></a>
+            <a href="/stripe-paypal-fee-calculator" class="nav-item">Stripe &amp; PayPal Fees <span class="nav-item-sub">2.9%+$0.30 vs 3.49%+$0.49 &amp; ACH</span></a>
+            <a href="/gumroad-fee-calculator" class="nav-item">Gumroad Fees <span class="nav-item-sub">10%+$0.50 Direct vs 30% Discover</span></a>
+            <a href="/whop-fee-calculator" class="nav-item">Whop Fees <span class="nav-item-sub">0% Direct vs 3% Marketplace</span></a>
+          </div>
+        </div>
+      </nav>
       <div class="header-actions">
         <select id="lang-select" class="lang-select" aria-label="Language">
           <option value="en">English</option>
@@ -265,44 +294,76 @@
       </div>
     </section>
 
-    <!-- Dedicated Platform Calculators Directory -->
-    <section class="calc-directory" aria-label="Dedicated platform calculators">
-      <h2>Dedicated Platform &amp; Regional Calculators (2027)</h2>
-      <div class="calc-dir-grid">
-        <a href="/" class="calc-dir-link">
-          All-in-One Calculator
-          <span class="calc-dir-sub">Compare all 6 creator &amp; seller platforms</span>
-        </a>
-        
+    <!-- Categorized All-Tools Hub Directory -->
+    <section class="calc-directory" id="all-calculators" aria-label="Dedicated platform calculators">
+      <div class="dir-header">
+        <h2>All Platform &amp; Fee Calculators (2027)</h2>
+        <input type="search" id="dir-search" class="dir-search-input" placeholder="Search platforms (TikTok, Upwork, Stripe...)" aria-label="Search calculators">
+      </div>
+      <div class="dir-group">
+        <div class="dir-group-title">Gaming &amp; Creators</div>
+        <div class="calc-dir-grid">
         <a href="/steam-revenue-calculator" class="calc-dir-link active-page">
           Steam Revenue Calculator
-          <span class="calc-dir-sub">URL estimator, Boxleiter, VAT & W-8BEN</span>
-        </a>
-        <a href="/etsy-fee-calculator" class="calc-dir-link">
-          Etsy Fee Calculator (2027)
-          <span class="calc-dir-sub">Listing, 6.5% cut, Offsite Ads & FX</span>
-        </a>
-        <a href="/etsy-fee-calculator-uk" class="calc-dir-link">
-          Etsy Fee Calculator UK
-          <span class="calc-dir-sub">0.48% UK regulatory fee & 20% VAT</span>
+          <span class="calc-dir-sub">URL estimator, Boxleiter, VAT &amp; W-8BEN</span>
         </a>
         <a href="/roblox-devex-calculator" class="calc-dir-link">
           Roblox DevEx Calculator
-          <span class="calc-dir-sub">$0.0038 vs $0.0035 rate & team split</span>
+          <span class="calc-dir-sub">$0.0038 vs $0.0035 rate &amp; team split</span>
+        </a>
+        <a href="/youtube-money-calculator" class="calc-dir-link">
+          YouTube Money &amp; RPM Calculator
+          <span class="calc-dir-sub">55% Long-Form, 45% Shorts &amp; US W-8BEN</span>
+        </a>
+        <a href="/patreon-fee-calculator" class="calc-dir-link">
+          Patreon Fee Calculator
+          <span class="calc-dir-sub">10% Standard &amp; 30% Apple iOS fee</span>
+        </a>
+        </div>
+      </div>
+      <div class="dir-group">
+        <div class="dir-group-title">E-commerce &amp; Social Shops</div>
+        <div class="calc-dir-grid">
+        <a href="/tiktok-shop-fee-calculator" class="calc-dir-link">
+          TikTok Shop Fee Calculator
+          <span class="calc-dir-sub">6% US / 9% UK referral, affiliate &amp; ROAS</span>
+        </a>
+        <a href="/etsy-fee-calculator" class="calc-dir-link">
+          Etsy Fee Calculator (2027)
+          <span class="calc-dir-sub">Listing, 6.5% cut, Offsite Ads &amp; FX</span>
+        </a>
+        <a href="/etsy-fee-calculator-uk" class="calc-dir-link">
+          Etsy Fee Calculator UK
+          <span class="calc-dir-sub">0.48% UK regulatory fee &amp; 20% VAT</span>
+        </a>
+        </div>
+      </div>
+      <div class="dir-group">
+        <div class="dir-group-title">Freelance, Digital Products &amp; Payments</div>
+        <div class="calc-dir-grid">
+        <a href="/upwork-fee-calculator" class="calc-dir-link">
+          Upwork Fee Calculator
+          <span class="calc-dir-sub">0%–15% variable fee, Connects &amp; reverse quote</span>
+        </a>
+        <a href="/fiverr-fee-calculator" class="calc-dir-link">
+          Fiverr Fee Calculator
+          <span class="calc-dir-sub">20% flat seller cut &amp; 5.5% buyer fee reference</span>
+        </a>
+        <a href="/stripe-paypal-fee-calculator" class="calc-dir-link">
+          Stripe &amp; PayPal Fee Calculator
+          <span class="calc-dir-sub">2.9%+$0.30 vs 3.49%+$0.49, ACH &amp; reverse charge</span>
         </a>
         <a href="/gumroad-fee-calculator" class="calc-dir-link">
           Gumroad Fee Calculator
-          <span class="calc-dir-sub">10% Direct vs 30% Discover cut</span>
+          <span class="calc-dir-sub">10%+$0.50 Direct vs 30% Discover cut</span>
         </a>
         <a href="/whop-fee-calculator" class="calc-dir-link">
           Whop Fee Calculator
           <span class="calc-dir-sub">0% Direct vs 3% Marketplace fees</span>
         </a>
-        <a href="/patreon-fee-calculator" class="calc-dir-link">
-          Patreon Fee Calculator
-          <span class="calc-dir-sub">10% Standard & 30% Apple iOS fee</span>
-        </a>
+        </div>
       </div>
+      <div class="dir-empty" id="dir-empty">No matching calculators found. Try &ldquo;Steam&rdquo;, &ldquo;TikTok&rdquo;, &ldquo;Upwork&rdquo;, or &ldquo;Stripe&rdquo;.</div>
     </section>
   </main>
 
@@ -335,6 +396,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/app.js?v=20261229c" defer></script>
+  <script src="/assets/app.js?v=20261230a" defer></script>
 </body>
 </html>

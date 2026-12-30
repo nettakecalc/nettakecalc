@@ -1333,3 +1333,172 @@
         padding: 22px 20px;
       }
     }
+
+    /* =========================================================================
+       HEADER CATEGORY DROPDOWNS & CATEGORIZED HUB DIRECTORY (2027 MATRIX)
+       ========================================================================= */
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-dropdown {
+      position: relative;
+    }
+    .nav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-trigger:hover,
+    .nav-dropdown.open .nav-trigger {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .nav-chevron {
+      font-size: 10px;
+      opacity: 0.7;
+      transition: transform 0.15s ease;
+    }
+    .nav-dropdown.open .nav-chevron {
+      transform: rotate(180deg);
+    }
+    .nav-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 245px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.18);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 60;
+    }
+    .nav-dropdown:hover .nav-menu,
+    .nav-dropdown:focus-within .nav-menu,
+    .nav-dropdown.open .nav-menu {
+      display: flex;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.12s ease;
+    }
+    .nav-item:hover {
+      background: var(--surface-alt);
+      text-decoration: none;
+    }
+    .nav-item-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .platform-tab-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .platform-tab-more:hover {
+      border-color: var(--text);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .dir-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .dir-header h2 {
+      margin: 0 !important;
+    }
+    .dir-search-input {
+      width: 260px;
+      max-width: 100%;
+      padding: 8px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dir-search-input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+    .dir-group {
+      margin-bottom: 18px;
+    }
+    .dir-group:last-child {
+      margin-bottom: 0;
+    }
+    .dir-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+      margin: 0 0 9px;
+    }
+    .dir-empty {
+      padding: 16px;
+      text-align: center;
+      color: var(--subtle);
+      font-size: 13.5px;
+      display: none;
+    }
+    @media (max-width: 900px) {
+      .header-nav {
+        order: 3;
+        width: 100%;
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+        overflow-x: visible;
+        flex-wrap: wrap;
+      }
+      .nav-trigger {
+        font-size: 12.5px;
+        padding: 5px 9px;
+      }
+      .nav-menu {
+        min-width: 215px;
+      }
+    }

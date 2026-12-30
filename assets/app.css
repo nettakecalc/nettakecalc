@@ -1506,3 +1506,408 @@
         min-width: 215px;
       }
     }
+
+    /* =========================================================================
+       FORMATFUSE-INSPIRED DARK / LIGHT STUDIO THEME & BENTO HUB (2027)
+       ========================================================================= */
+    body.theme-dark {
+      --bg: #0B0F19;
+      --surface: #111827;
+      --surface-alt: #161F31;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --subtle: #94A3B8;
+      --emerald: #10B981;
+      --emerald-dark: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+      --rose-border: rgba(251, 113, 133, 0.35);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 16px 36px -18px rgba(0, 0, 0, 0.65);
+    }
+    body.theme-dark .site-header {
+      background: rgba(11, 15, 25, 0.86);
+      border-bottom-color: var(--border);
+    }
+    body.theme-dark .nav-menu {
+      background: #111827;
+      border-color: var(--border);
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72);
+    }
+    body.theme-dark .card,
+    body.theme-dark .workspace,
+    body.theme-dark .seo-deep-dive,
+    body.theme-dark .content-section,
+    body.theme-dark .calc-directory {
+      background: #111827;
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+    body.theme-dark .workspace > .card {
+      background: #111827;
+    }
+    body.theme-dark .workspace > .card.result-sticky {
+      background: #0F172A;
+      border-left-color: var(--border);
+    }
+    body.theme-dark .kpi-box.primary {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.9));
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    body.theme-dark .kpi-box.primary .kpi-val,
+    body.theme-dark .kpi-box.primary .kpi-sub strong,
+    body.theme-dark .kpi-box:not(.primary) .kpi-val,
+    body.theme-dark .waterfall tr.wf-final td {
+      color: #F8FAFC;
+    }
+    body.theme-dark .kpi-box:not(.primary) {
+      background: #161F31;
+      border-color: var(--border);
+    }
+    body.theme-dark input[type="number"],
+    body.theme-dark input[type="text"],
+    body.theme-dark input[type="search"],
+    body.theme-dark select {
+      background: #0B0F19;
+      border-color: var(--border-strong);
+      color: #F8FAFC;
+    }
+    body.theme-dark .platform-tab {
+      background: #111827;
+      border-color: var(--border);
+      color: #CBD5E1;
+    }
+    body.theme-dark .platform-tab:hover {
+      border-color: var(--emerald);
+      color: #F8FAFC;
+    }
+    body.theme-dark .platform-tab.active {
+      background: #10B981;
+      border-color: #10B981;
+      color: #052E16;
+    }
+    body.theme-dark .platform-tab.active .tab-tag {
+      background: rgba(5, 46, 22, 0.2);
+      color: #052E16;
+    }
+    body.theme-dark .mode-switch {
+      background: #0B0F19;
+      border-color: var(--border);
+    }
+    body.theme-dark .mode-btn.active {
+      background: #1E293B;
+      color: #F8FAFC;
+    }
+    body.theme-dark .steam-import-box,
+    body.theme-dark .advanced-panel,
+    body.theme-dark .formula-box,
+    body.theme-dark .guide-card,
+    body.theme-dark .faq-item,
+    body.theme-dark .range-strip,
+    body.theme-dark .range-cell {
+      background: #161F31;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    body.theme-dark .worked-example {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #D1FAE5;
+    }
+    body.theme-dark .alert-emerald {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #A7F3D0;
+    }
+    body.theme-dark .alert-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #FDE68A;
+    }
+    body.theme-dark .waterfall td,
+    body.theme-dark .ref-table td,
+    body.theme-dark .ref-table th {
+      border-color: var(--border);
+    }
+    body.theme-dark .ref-table thead th {
+      background: #161F31;
+      color: #94A3B8;
+    }
+    body.theme-dark .bar-track {
+      background: #1E293B;
+    }
+    body.theme-dark .seg-net { background: #10B981; }
+    body.theme-dark .seg-cost { background: #64748B; }
+    body.theme-dark .seg-fee { background: #F59E0B; }
+    body.theme-dark .seg-tax { background: #FB7185; }
+    body.theme-dark .site-footer {
+      background: #090D16;
+      border-top-color: var(--border);
+    }
+    body.theme-dark .mobile-bar {
+      background: rgba(17, 24, 39, 0.96);
+      border-top-color: var(--border);
+    }
+    body.theme-dark .verified-pill {
+      background: #111827;
+      border-color: var(--border);
+      color: #CBD5E1;
+    }
+    body.theme-dark #res-copy-share-btn {
+      background: #10B981;
+      border-color: #10B981;
+      color: #052E16;
+    }
+    body.theme-dark #res-copy-share-btn:hover {
+      background: #34D399;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .theme-toggle-btn:hover {
+      border-color: var(--emerald);
+    }
+
+    /* Architectural Grid Hero Banner (FormatFuse Style) */
+    .ff-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 40px 20px 26px;
+      margin: -18px -20px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ff-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 25%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 25%, #000 45%, transparent 100%);
+    }
+    .ff-hero-inner {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .ff-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--emerald-dark);
+      margin-bottom: 16px;
+    }
+    .ff-hero h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+    .ff-hero-accent {
+      background: linear-gradient(90deg, #10B981, #34D399, #38BDF8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .ff-hero-sub {
+      font-size: 15.5px;
+      color: var(--subtle);
+      max-width: 640px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+    .ff-search-wrap {
+      position: relative;
+      max-width: 540px;
+      margin: 0 auto 18px;
+    }
+    .ff-search-input {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ff-search-input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    .ff-search-ico {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--subtle);
+      pointer-events: none;
+    }
+    .ff-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+
+    /* Bento Tool Cards with Brand SVG Icons */
+    .hub-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hub-cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hub-cat-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--subtle);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hub-cat-pill:hover {
+      border-color: var(--emerald);
+      color: var(--text);
+    }
+    .hub-cat-pill.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+    body.theme-dark .hub-cat-pill.active {
+      color: #052E16;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 960px) {
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+    .bento-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+      box-shadow: 0 12px 28px -14px rgba(16, 185, 129, 0.25);
+      text-decoration: none;
+    }
+    .bento-card.active-page {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px var(--emerald);
+    }
+    .bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .bento-rate-pill {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--subtle);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .bento-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 5px;
+    }
+    .bento-desc {
+      font-size: 12.5px;
+      color: var(--subtle);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .bento-foot {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald-dark);
+    }

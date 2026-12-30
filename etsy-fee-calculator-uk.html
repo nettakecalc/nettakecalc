@@ -66,9 +66,9 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/app.css?v=20261230a">
+  <link rel="stylesheet" href="/assets/app.css?v=20261230c">
 </head>
-<body data-default-platform="etsy" data-default-country="UK" data-page-title="Etsy Fee Calculator UK (2027 Rules)" data-page-subtitle="Pre-configured for United Kingdom Etsy sellers: models 6.5% transaction fee, UK Etsy Payments (4% + fixed), 0.48% UK Regulatory Operating Fee, 20% VAT on seller fees, Offsite Ads, and USD/GBP FX loss.">
+<body class="theme-dark" data-default-platform="etsy" data-default-country="UK" data-page-title="Etsy Fee Calculator UK (2027 Rules)" data-page-subtitle="Pre-configured for United Kingdom Etsy sellers: models 6.5% transaction fee, UK Etsy Payments (4% + fixed), 0.48% UK Regulatory Operating Fee, 20% VAT on seller fees, Offsite Ads, and USD/GBP FX loss.">
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="brand" aria-label="NetTake Home">
@@ -90,14 +90,19 @@
             <a href="/roblox-devex-calculator" class="nav-item">Roblox DevEx <span class="nav-item-sub">$0.0038 rate &amp; team split</span></a>
             <a href="/youtube-money-calculator" class="nav-item">YouTube Money &amp; RPM <span class="nav-item-sub">55% Long-Form, 45% Shorts &amp; W-8BEN</span></a>
             <a href="/patreon-fee-calculator" class="nav-item">Patreon Fees <span class="nav-item-sub">10% Standard &amp; 30% Apple iOS</span></a>
+            <a href="/twitch-payout-calculator" class="nav-item">Twitch Payout <span class="nav-item-sub">50/50 vs 70/30 Plus split &amp; Bits</span></a>
+            <a href="/app-store-fee-calculator" class="nav-item">App Store &amp; Google Play <span class="nav-item-sub">15% Small Business vs 30% standard</span></a>
           </div>
         </div>
         <div class="nav-dropdown">
           <button type="button" class="nav-trigger">E-commerce <span class="nav-chevron" aria-hidden="true">&#9662;</span></button>
           <div class="nav-menu">
+            <a href="/amazon-fba-calculator" class="nav-item">Amazon FBA <span class="nav-item-sub">15% referral, FBA tiers &amp; ACOS</span></a>
             <a href="/tiktok-shop-fee-calculator" class="nav-item">TikTok Shop Fees <span class="nav-item-sub">6% US / 9% UK, Affiliate &amp; ROAS</span></a>
             <a href="/etsy-fee-calculator" class="nav-item">Etsy Fees (US &amp; Global) <span class="nav-item-sub">$0.20 listing, 6.5% cut &amp; Offsite Ads</span></a>
             <a href="/etsy-fee-calculator-uk" class="nav-item">Etsy Fees UK <span class="nav-item-sub">0.48% UK regulatory fee &amp; 20% VAT</span></a>
+            <a href="/ebay-fee-calculator" class="nav-item">eBay Fees <span class="nav-item-sub">13.6% FVF, $0.40 fixed &amp; Promoted</span></a>
+            <a href="/shopify-fee-calculator" class="nav-item">Shopify Fees <span class="nav-item-sub">Basic/Grow/Advanced &amp; card rates</span></a>
           </div>
         </div>
         <div class="nav-dropdown">
@@ -120,6 +125,7 @@
           <option value="es">Español</option>
           <option value="fr">Français</option>
         </select>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle theme">☀️ Light</button>
         <button type="button" id="share-btn" class="btn btn-primary"></button>
         <a href="/contact?subject=fee-update" id="report-rate-btn" class="btn btn-outline"></a>
       </div>
@@ -274,76 +280,46 @@
       </div>
     </section>
 
-    <!-- Categorized All-Tools Hub Directory -->
-    <section class="calc-directory" id="all-calculators" aria-label="Dedicated platform calculators">
+    <!-- FormatFuse-Style 17-Tool Bento Hub Directory -->
+    <section class="calc-directory" id="all-calculators" aria-label="All platform calculators">
       <div class="dir-header">
-        <h2>All Platform &amp; Fee Calculators (2027)</h2>
-        <input type="search" id="dir-search" class="dir-search-input" placeholder="Search platforms (TikTok, Upwork, Stripe...)" aria-label="Search calculators">
+        <div>
+          <h2>All Platform &amp; Fee Calculators (2027)</h2>
+          <p id="hub-sub" style="margin:4px 0 0; font-size:13.5px; color:var(--subtle);">17 dedicated fee &amp; net-payout calculators grouped into 3 clean verticals.</p>
+        </div>
+        <input type="search" id="dir-search" class="dir-search-input" placeholder="Search 17 calculators (Steam, Amazon FBA, TikTok...)" aria-label="Search calculators">
       </div>
-      <div class="dir-group">
-        <div class="dir-group-title">Gaming &amp; Creators</div>
-        <div class="calc-dir-grid">
-        <a href="/steam-revenue-calculator" class="calc-dir-link">
-          Steam Revenue Calculator
-          <span class="calc-dir-sub">URL estimator, Boxleiter, VAT &amp; W-8BEN</span>
-        </a>
-        <a href="/roblox-devex-calculator" class="calc-dir-link">
-          Roblox DevEx Calculator
-          <span class="calc-dir-sub">$0.0038 vs $0.0035 rate &amp; team split</span>
-        </a>
-        <a href="/youtube-money-calculator" class="calc-dir-link">
-          YouTube Money &amp; RPM Calculator
-          <span class="calc-dir-sub">55% Long-Form, 45% Shorts &amp; US W-8BEN</span>
-        </a>
-        <a href="/patreon-fee-calculator" class="calc-dir-link">
-          Patreon Fee Calculator
-          <span class="calc-dir-sub">10% Standard &amp; 30% Apple iOS fee</span>
-        </a>
+      <div class="hub-filter-bar">
+        <div class="hub-cat-pills" role="tablist" aria-label="Filter by category">
+          <button type="button" class="hub-cat-pill active" data-cat="all">All (17)</button>
+          <button type="button" class="hub-cat-pill" data-cat="gaming">Gaming &amp; Creators (6)</button>
+          <button type="button" class="hub-cat-pill" data-cat="ecom">E-commerce (6)</button>
+          <button type="button" class="hub-cat-pill" data-cat="freelance">Freelance &amp; Payments (5)</button>
         </div>
       </div>
-      <div class="dir-group">
-        <div class="dir-group-title">E-commerce &amp; Social Shops</div>
+      <div id="bento-hub-grid" class="bento-grid" data-cat="all"></div>
+      <div class="dir-empty" id="dir-empty">No matching calculators found.</div>
+      <noscript>
         <div class="calc-dir-grid">
-        <a href="/tiktok-shop-fee-calculator" class="calc-dir-link">
-          TikTok Shop Fee Calculator
-          <span class="calc-dir-sub">6% US / 9% UK referral, affiliate &amp; ROAS</span>
-        </a>
-        <a href="/etsy-fee-calculator" class="calc-dir-link">
-          Etsy Fee Calculator (2027)
-          <span class="calc-dir-sub">Listing, 6.5% cut, Offsite Ads &amp; FX</span>
-        </a>
-        <a href="/etsy-fee-calculator-uk" class="calc-dir-link active-page">
-          Etsy Fee Calculator UK
-          <span class="calc-dir-sub">0.48% UK regulatory fee &amp; 20% VAT</span>
-        </a>
+          <a href="/steam-revenue-calculator" class="calc-dir-link">Steam Revenue Calculator</a>
+          <a href="/roblox-devex-calculator" class="calc-dir-link">Roblox DevEx Calculator</a>
+          <a href="/youtube-money-calculator" class="calc-dir-link">YouTube Money Calculator</a>
+          <a href="/patreon-fee-calculator" class="calc-dir-link">Patreon Fee Calculator</a>
+          <a href="/twitch-payout-calculator" class="calc-dir-link">Twitch Payout Calculator</a>
+          <a href="/app-store-fee-calculator" class="calc-dir-link">App Store &amp; Google Play Calculator</a>
+          <a href="/amazon-fba-calculator" class="calc-dir-link">Amazon FBA Calculator</a>
+          <a href="/tiktok-shop-fee-calculator" class="calc-dir-link">TikTok Shop Calculator</a>
+          <a href="/etsy-fee-calculator" class="calc-dir-link">Etsy Fee Calculator</a>
+          <a href="/etsy-fee-calculator-uk" class="calc-dir-link">Etsy UK Fee Calculator</a>
+          <a href="/ebay-fee-calculator" class="calc-dir-link">eBay Fee Calculator</a>
+          <a href="/shopify-fee-calculator" class="calc-dir-link">Shopify Fee Calculator</a>
+          <a href="/upwork-fee-calculator" class="calc-dir-link">Upwork Fee Calculator</a>
+          <a href="/fiverr-fee-calculator" class="calc-dir-link">Fiverr Fee Calculator</a>
+          <a href="/stripe-paypal-fee-calculator" class="calc-dir-link">Stripe &amp; PayPal Calculator</a>
+          <a href="/gumroad-fee-calculator" class="calc-dir-link">Gumroad Fee Calculator</a>
+          <a href="/whop-fee-calculator" class="calc-dir-link">Whop Fee Calculator</a>
         </div>
-      </div>
-      <div class="dir-group">
-        <div class="dir-group-title">Freelance, Digital Products &amp; Payments</div>
-        <div class="calc-dir-grid">
-        <a href="/upwork-fee-calculator" class="calc-dir-link">
-          Upwork Fee Calculator
-          <span class="calc-dir-sub">0%–15% variable fee, Connects &amp; reverse quote</span>
-        </a>
-        <a href="/fiverr-fee-calculator" class="calc-dir-link">
-          Fiverr Fee Calculator
-          <span class="calc-dir-sub">20% flat seller cut &amp; 5.5% buyer fee reference</span>
-        </a>
-        <a href="/stripe-paypal-fee-calculator" class="calc-dir-link">
-          Stripe &amp; PayPal Fee Calculator
-          <span class="calc-dir-sub">2.9%+$0.30 vs 3.49%+$0.49, ACH &amp; reverse charge</span>
-        </a>
-        <a href="/gumroad-fee-calculator" class="calc-dir-link">
-          Gumroad Fee Calculator
-          <span class="calc-dir-sub">10%+$0.50 Direct vs 30% Discover cut</span>
-        </a>
-        <a href="/whop-fee-calculator" class="calc-dir-link">
-          Whop Fee Calculator
-          <span class="calc-dir-sub">0% Direct vs 3% Marketplace fees</span>
-        </a>
-        </div>
-      </div>
-      <div class="dir-empty" id="dir-empty">No matching calculators found. Try &ldquo;Steam&rdquo;, &ldquo;TikTok&rdquo;, &ldquo;Upwork&rdquo;, or &ldquo;Stripe&rdquo;.</div>
+      </noscript>
     </section>
   </main>
 
@@ -376,6 +352,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/app.js?v=20261230a" defer></script>
+  <script src="/assets/pro-data.js?v=20261230c" defer></script>
+  <script src="/assets/app.js?v=20261230c" defer></script>
 </body>
 </html>

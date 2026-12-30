@@ -1134,11 +1134,16 @@
 
     const PLATFORMS = [
       { id: "steam", label: "Steam", tag: "URL", featured: true },
+      { id: "amazon", label: "Amazon FBA", tag: "15%", featured: true },
       { id: "tiktok", label: "TikTok Shop", tag: "6%", featured: true },
       { id: "etsy", label: "Etsy", tag: "2027", featured: true },
       { id: "roblox", label: "Roblox DevEx", tag: "", featured: true },
       { id: "upwork", label: "Upwork", tag: "0-15%", featured: true },
-      { id: "stripePaypal", label: "Stripe / PayPal", tag: "", featured: true },
+      { id: "ebay", label: "eBay", tag: "13.6%", featured: false },
+      { id: "shopify", label: "Shopify", tag: "", featured: false },
+      { id: "twitch", label: "Twitch", tag: "50/70%", featured: false },
+      { id: "appstore", label: "App Store / Play", tag: "15%", featured: false },
+      { id: "stripePaypal", label: "Stripe / PayPal", tag: "", featured: false },
       { id: "fiverr", label: "Fiverr", tag: "20%", featured: false },
       { id: "youtube", label: "YouTube", tag: "RPM", featured: false },
       { id: "gumroad", label: "Gumroad", tag: "", featured: false },
@@ -1265,6 +1270,56 @@
           qty: 50,
           preset: "stripe_us",
           fx: 0,
+        },
+        amazon: {
+          price: 29.99,
+          qty: 500,
+          cat: "std15",
+          fbaTier: "large16",
+          cogs: 7.50,
+          storage: 0.50,
+          ads: 3.00,
+          fx: 1.0,
+        },
+        ebay: {
+          price: 60,
+          shipBuyer: 8,
+          cat: "std",
+          cogs: 22,
+          shipCost: 7.50,
+          promoPct: 0,
+          buyerTax: 7,
+          fx: 0,
+        },
+        shopify: {
+          aov: 65,
+          orders: 200,
+          plan: "basic_y",
+          gateway: "sp",
+          cogs: 24,
+          apps: 150,
+          fx: 0,
+        },
+        twitch: {
+          subs: 200,
+          subPrice: 5.99,
+          split: "std50",
+          bits: 10000,
+          ads: 120,
+          preTax: 8,
+          treaty: "us",
+          usShare: 45,
+          fx: 1.5,
+        },
+        appstore: {
+          price: 9.99,
+          units: 1000,
+          tier: "small15",
+          vat: 12,
+          refund: 2,
+          treaty: "us",
+          usShare: 40,
+          fx: 1.5,
         },
       };
     }
@@ -1854,6 +1909,7 @@
       },
     };
     function nt() { return NEW_I18N[state.lang] || NEW_I18N.en; }
+    function pt() { return (window.NT_PRO_I18N && (window.NT_PRO_I18N[state.lang] || window.NT_PRO_I18N.en)) || {}; }
     function pickLbl(lbl) { return typeof lbl === "string" ? lbl : (lbl[state.lang] || lbl.en || ""); }
 
     function calcTikTok() {
@@ -2103,6 +2159,184 @@
       };
     }
 
+    function calcAmazon() {
+      const a = state.amazon;
+      const L = t();
+      const P = pt();
+      const cfg = window.NT_PRO_CONFIG.amazon;
+      const catObj = cfg.categories[a.cat] || cfg.categories.std15;
+      const fbaObj = cfg.fbaTiers[a.fbaTier] || cfg.fbaTiers.large16;
+      const qty = Math.max(1, Math.round(a.qty));
+      const gross = Math.max(0, a.price) * qty;
+      const refUnit = a.price > 0 ? Math.max(cfg.minReferralUsd, a.price * catObj.pct) : 0;
+      const refTotal = refUnit * qty;
+      const fbaTotal = fbaObj.fee * qty;
+      const storTotal = Math.max(0, a.storage) * qty;
+      const cogsTotal = Math.max(0, a.cogs) * qty;
+      const adsTotal = Math.max(0, a.ads) * qty;
+      const preFx = Math.max(0, gross - refTotal - fbaTotal - storTotal);
+      const fxAmt = preFx * (a.fx / 100);
+      const net = gross - refTotal - fbaTotal - storTotal - cogsTotal - adsTotal - fxAmt;
+
+      const rows = [
+        { label: P.amzWfGross, note: `${qty} × $${a.price.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+        { label: `${P.amzWfRef} (${(catObj.pct * 100).toFixed(0)}%)`, amt: -refTotal, pct: gross ? -refTotal / gross : 0, cls: "wf-fee" },
+        { label: `${P.amzWfFba} ($${fbaObj.fee.toFixed(2)}/u)`, amt: -fbaTotal, pct: gross ? -fbaTotal / gross : 0, cls: "wf-fee" },
+      ];
+      if (storTotal > 0) rows.push({ label: P.amzWfStor, amt: -storTotal, pct: gross ? -storTotal / gross : 0, cls: "wf-neg" });
+      if (cogsTotal > 0) rows.push({ label: P.amzWfCogs, amt: -cogsTotal, pct: gross ? -cogsTotal / gross : 0, cls: "wf-neg" });
+      if (adsTotal > 0) rows.push({ label: P.amzWfAds, amt: -adsTotal, pct: gross ? -adsTotal / gross : 0, cls: "wf-neg" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${a.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: P.amzWfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      const preAdMargin = gross - refTotal - fbaTotal - storTotal - cogsTotal - fxAmt;
+      const beAcos = gross > 0 && preAdMargin > 0 ? (preAdMargin / gross) * 100 : 0;
+      const beRoas = preAdMargin > 0 ? gross / preAdMargin : 0;
+      const callouts = [];
+      if (beAcos > 0) {
+        callouts.push({ type: net < 0 ? "amber" : "emerald", text: P.amzCallout(beAcos.toFixed(1), beRoas.toFixed(2)) });
+      }
+      return { gross, net, costs: cogsTotal + storTotal + adsTotal, fees: refTotal + fbaTotal, taxes: fxAmt, perUnitText: `${fmtUsd(net / qty)} ${L.perUnit}`, rows, callouts };
+    }
+
+    function calcEbay() {
+      const e = state.ebay;
+      const L = t();
+      const P = pt();
+      const cfg = window.NT_PRO_CONFIG.ebay;
+      const catObj = cfg.categories[e.cat] || cfg.categories.std;
+      const orderGross = Math.max(0, e.price) + Math.max(0, e.shipBuyer);
+      const salesTaxAmt = orderGross * (e.buyerTax / 100);
+      const feeBase = orderGross + salesTaxAmt;
+      const fvf = feeBase <= cfg.thresholdUsd
+        ? feeBase * catObj.pct
+        : (cfg.thresholdUsd * catObj.pct + (feeBase - cfg.thresholdUsd) * cfg.aboveRate);
+      const fixedFee = orderGross > 0 ? (orderGross > 10 ? 0.40 : 0.30) : 0;
+      const promoFee = feeBase * (e.promoPct / 100);
+      const preFx = Math.max(0, orderGross - fvf - fixedFee - promoFee);
+      const fxAmt = preFx * (e.fx / 100);
+      const net = orderGross - fvf - fixedFee - promoFee - Math.max(0, e.cogs) - Math.max(0, e.shipCost) - fxAmt;
+
+      const rows = [
+        { label: P.ebWfGross, amt: orderGross, pct: 1, cls: "wf-sub" },
+        { label: `${P.ebWfFvf} (${(catObj.pct * 100).toFixed(1)}%)`, amt: -fvf, pct: orderGross ? -fvf / orderGross : 0, cls: "wf-fee" },
+        { label: `${P.ebWfFixed} ($${fixedFee.toFixed(2)})`, amt: -fixedFee, pct: orderGross ? -fixedFee / orderGross : 0, cls: "wf-fee" },
+      ];
+      if (promoFee > 0) rows.push({ label: `${P.ebWfPromo} (${e.promoPct}%)`, amt: -promoFee, pct: orderGross ? -promoFee / orderGross : 0, cls: "wf-fee" });
+      if (e.cogs > 0) rows.push({ label: P.ebWfCogs, amt: -e.cogs, pct: orderGross ? -e.cogs / orderGross : 0, cls: "wf-neg" });
+      if (e.shipCost > 0) rows.push({ label: P.ebWfLabel, amt: -e.shipCost, pct: orderGross ? -e.shipCost / orderGross : 0, cls: "wf-neg" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${e.fx}%)`, amt: -fxAmt, pct: orderGross ? -fxAmt / orderGross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: orderGross ? net / orderGross : 0, cls: "wf-final" });
+
+      const callouts = orderGross > 0 ? [{ type: "emerald", text: P.ebCallout(fmtUsd(feeBase)) }] : [];
+      return { gross: orderGross, net, costs: Math.max(0, e.cogs) + Math.max(0, e.shipCost), fees: fvf + fixedFee + promoFee, taxes: fxAmt, perUnitText: "", rows, callouts };
+    }
+
+    function calcShopify() {
+      const sh = state.shopify;
+      const L = t();
+      const P = pt();
+      const plans = window.NT_PRO_CONFIG.shopify.plans;
+      const pl = plans[sh.plan] || plans.basic_y;
+      const orders = Math.max(1, Math.round(sh.orders));
+      const gross = Math.max(0, sh.aov) * orders;
+      const procFee = sh.gateway === "sp" ? (gross * pl.spPct + orders * pl.spFlat) : (gross * 0.029 + orders * 0.30);
+      const thirdFee = sh.gateway === "3rd" ? (gross * pl.thirdPct) : 0;
+      const cogsTotal = Math.max(0, sh.cogs) * orders;
+      const appsTotal = Math.max(0, sh.apps);
+      const preFx = Math.max(0, gross - procFee - thirdFee);
+      const fxAmt = preFx * (sh.fx / 100);
+      const net = gross - pl.monthly - procFee - thirdFee - cogsTotal - appsTotal - fxAmt;
+
+      const rows = [
+        { label: P.shWfGross, note: `${orders} × $${sh.aov.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+        { label: P.shWfPlan, amt: -pl.monthly, pct: gross ? -pl.monthly / gross : 0, cls: "wf-fee" },
+        { label: `${P.shWfProc} (${((sh.gateway === "sp" ? pl.spPct : 0.029) * 100).toFixed(1)}% + $0.30)`, amt: -procFee, pct: gross ? -procFee / gross : 0, cls: "wf-fee" },
+      ];
+      if (thirdFee > 0) rows.push({ label: `${P.shWfThird} (${(pl.thirdPct * 100).toFixed(1)}%)`, amt: -thirdFee, pct: gross ? -thirdFee / gross : 0, cls: "wf-fee" });
+      if (cogsTotal > 0) rows.push({ label: P.shWfCogs, amt: -cogsTotal, pct: gross ? -cogsTotal / gross : 0, cls: "wf-neg" });
+      if (appsTotal > 0) rows.push({ label: P.shWfApps, amt: -appsTotal, pct: gross ? -appsTotal / gross : 0, cls: "wf-neg" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${sh.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      const cBasic = 29 + gross * 0.029;
+      const cGrow = 79 + gross * 0.027;
+      const cAdv = 299 + gross * 0.025;
+      const bestName = cAdv < cGrow && cAdv < cBasic ? "Advanced ($299/mo)" : (cGrow < cBasic ? "Grow ($79/mo)" : "Basic ($29/mo)");
+      const callouts = gross > 0 ? [{ type: "emerald", text: P.shCallout(bestName) }] : [];
+      return { gross, net, costs: cogsTotal + appsTotal, fees: pl.monthly + procFee + thirdFee, taxes: fxAmt, perUnitText: `${fmtUsd(net / orders)} ${L.perUnit}`, rows, callouts };
+    }
+
+    function calcTwitch() {
+      const tw = state.twitch;
+      const L = t();
+      const P = pt();
+      const cfg = window.NT_PRO_CONFIG.twitch;
+      const spObj = cfg.splits[tw.split] || cfg.splits.std50;
+      const subsGross = Math.max(0, tw.subs) * Math.max(0, tw.subPrice);
+      const preFee = subsGross * (tw.preTax / 100);
+      const subsNetPool = Math.max(0, subsGross - preFee);
+      const twitchCut = subsNetPool * (1 - spObj.share);
+      const subsCreator = subsNetPool * spObj.share;
+      const bitsRev = Math.max(0, tw.bits) * cfg.bitUsd;
+      const adsRev = Math.max(0, tw.ads);
+      const gross = subsGross + bitsRev + adsRev;
+      const creatorPreTax = subsCreator + bitsRev + adsRev;
+      const treatyObj = PLATFORM_CONFIG.steam.treaties.find(x => x.id === tw.treaty) || PLATFORM_CONFIG.steam.treaties[0];
+      const w8Amt = creatorPreTax * (clampNum(tw.usShare, 0, 100, 45) / 100) * treatyObj.rate;
+      const preFx = Math.max(0, creatorPreTax - w8Amt);
+      const fxAmt = preFx * (tw.fx / 100);
+      const net = Math.max(0, preFx - fxAmt);
+
+      const rows = [
+        { label: P.twWfSubs, note: `${tw.subs} × $${tw.subPrice.toFixed(2)}`, amt: subsGross, pct: gross ? subsGross / gross : 0, cls: "wf-sub" },
+      ];
+      if (preFee > 0) rows.push({ label: `${P.twWfPre} (${tw.preTax}%)`, amt: -preFee, pct: gross ? -preFee / gross : 0, cls: "wf-neg" });
+      rows.push({ label: `${P.twWfCut} (${((1 - spObj.share) * 100).toFixed(0)}%)`, amt: -twitchCut, pct: gross ? -twitchCut / gross : 0, cls: "wf-fee" });
+      if (bitsRev > 0) rows.push({ label: P.twWfBits, amt: bitsRev, pct: gross ? bitsRev / gross : 0, cls: "wf-sub" });
+      if (adsRev > 0) rows.push({ label: P.twWfAds, amt: adsRev, pct: gross ? adsRev / gross : 0, cls: "wf-sub" });
+      if (w8Amt > 0) rows.push({ label: `${P.twWfW8} (${(treatyObj.rate * 100).toFixed(0)}% × ${tw.usShare}%)`, amt: -w8Amt, pct: gross ? -w8Amt / gross : 0, cls: "wf-neg" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${tw.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      const callouts = [{ type: "emerald", text: P.twCallout(fmtUsd(net * 12)) }];
+      return { gross, net, costs: 0, fees: twitchCut, taxes: preFee + w8Amt + fxAmt, perUnitText: "", rows, callouts };
+    }
+
+    function calcAppStore() {
+      const a = state.appstore;
+      const L = t();
+      const P = pt();
+      const cfg = window.NT_PRO_CONFIG.appstore;
+      const tObj = cfg.tiers[a.tier] || cfg.tiers.small15;
+      const units = Math.max(0, Math.round(a.units));
+      const gross = Math.max(0, a.price) * units;
+      const vatAmt = a.vat > 0 ? gross * (a.vat / (100 + a.vat)) : 0;
+      const afterVat = gross - vatAmt;
+      const refAmt = afterVat * (a.refund / 100);
+      const netRevBase = Math.max(0, afterVat - refAmt);
+      const storeCut = netRevBase * tObj.pct;
+      const postStore = netRevBase - storeCut;
+      const treatyObj = PLATFORM_CONFIG.steam.treaties.find(x => x.id === a.treaty) || PLATFORM_CONFIG.steam.treaties[0];
+      const w8Amt = postStore * (clampNum(a.usShare, 0, 100, 40) / 100) * treatyObj.rate;
+      const preFx = Math.max(0, postStore - w8Amt);
+      const fxAmt = preFx * (a.fx / 100);
+      const net = Math.max(0, preFx - fxAmt);
+
+      const rows = [
+        { label: P.asWfGross, note: `${units.toLocaleString()} × $${a.price.toFixed(2)}`, amt: gross, pct: 1, cls: "wf-sub" },
+      ];
+      if (vatAmt > 0) rows.push({ label: `${P.asWfVat} (${a.vat}%)`, amt: -vatAmt, pct: gross ? -vatAmt / gross : 0, cls: "wf-neg" });
+      if (refAmt > 0) rows.push({ label: `${P.asWfRef} (${a.refund}%)`, amt: -refAmt, pct: gross ? -refAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: `${P.asWfCut} (${(tObj.pct * 100).toFixed(0)}%)`, amt: -storeCut, pct: gross ? -storeCut / gross : 0, cls: "wf-fee" });
+      if (w8Amt > 0) rows.push({ label: `${P.asWfW8} (${(treatyObj.rate * 100).toFixed(0)}% × ${a.usShare}%)`, amt: -w8Amt, pct: gross ? -w8Amt / gross : 0, cls: "wf-neg" });
+      if (fxAmt > 0) rows.push({ label: `${L.wfFx} (${a.fx}%)`, amt: -fxAmt, pct: gross ? -fxAmt / gross : 0, cls: "wf-neg" });
+      rows.push({ label: L.wfNet, amt: net, pct: gross ? net / gross : 0, cls: "wf-final" });
+
+      const callouts = [{ type: "emerald", text: P.asCallout(fmtUsd(gross * 12)) }];
+      return { gross, net, costs: 0, fees: storeCut, taxes: vatAmt + refAmt + w8Amt + fxAmt, perUnitText: units > 0 ? `${fmtUsd(net / units)} ${L.perUnit}` : "", rows, callouts };
+    }
+
     // =========================================================================
     // 7. STEAM STORE URL IMPORTER (LIVE /api/steam + BUILT-IN DEMOS)
     // =========================================================================
@@ -2280,7 +2514,7 @@
         const activePlat = PLATFORMS.find(p => p.id === state.platform);
         if (activePlat) visible = [...visible.slice(0, 5), activePlat];
       }
-      const moreLabel = nt().allTools;
+      const moreLabel = pt().allToolsBtn || nt().allTools;
       bar.innerHTML = visible.map(p => `
         <button type="button" class="platform-tab ${state.platform === p.id ? "active" : ""}" data-plat="${p.id}">
           <span>${escapeHtml(p.label)}</span>
@@ -2985,6 +3219,159 @@
         if (adv) {
           bindInput("inp-sp-fx", v => { state.stripePaypal.fx = clampNum(v, 0, 10, 0); });
         }
+      } else if (state.platform === "amazon") {
+        const a = state.amazon;
+        const P = pt();
+        const cfg = window.NT_PRO_CONFIG.amazon;
+        const catOpts = Object.entries(cfg.categories).map(([k, v]) => `<option value="${k}" ${a.cat === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`).join("");
+        const fbaOpts = Object.entries(cfg.fbaTiers).map(([k, v]) => `<option value="${k}" ${a.fbaTier === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-amz-price">${escapeHtml(P.amzPrice)}</label><input type="number" id="inp-amz-price" min="0" max="50000" step="0.5" value="${a.price}"></div>
+            <div class="form-field"><label class="field-label" for="inp-amz-qty">${escapeHtml(P.amzQty)}</label><input type="number" id="inp-amz-qty" min="1" max="1000000" step="10" value="${a.qty}"></div>
+            <div class="form-field full"><label class="field-label" for="inp-amz-cat">${escapeHtml(P.amzCat)}</label><select id="inp-amz-cat">${catOpts}</select></div>
+            <div class="form-field full"><label class="field-label" for="inp-amz-fba">${escapeHtml(P.amzFba)}</label><select id="inp-amz-fba">${fbaOpts}</select></div>
+            <div class="form-field"><label class="field-label" for="inp-amz-cogs">${escapeHtml(P.amzCogs)}</label><input type="number" id="inp-amz-cogs" min="0" max="50000" step="0.5" value="${a.cogs}"></div>
+            <div class="form-field"><label class="field-label" for="inp-amz-ads">${escapeHtml(P.amzAds)}</label><input type="number" id="inp-amz-ads" min="0" max="5000" step="0.5" value="${a.ads}"></div>
+          </div>
+          ${adv ? `<div class="advanced-panel"><div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-amz-stor">${escapeHtml(P.amzStorage)}</label><input type="number" id="inp-amz-stor" min="0" max="500" step="0.1" value="${a.storage}"></div>
+            <div class="form-field"><label class="field-label" for="inp-amz-fx">${escapeHtml(L.fxSpread)}</label><input type="number" id="inp-amz-fx" min="0" max="10" step="0.1" value="${a.fx}"></div>
+          </div></div>` : ""}
+        `;
+        bindInput("inp-amz-price", v => { state.amazon.price = clampNum(v, 0, 50000, 29.99); });
+        bindInput("inp-amz-qty", v => { state.amazon.qty = Math.round(clampNum(v, 1, 1000000, 1)); });
+        bindInput("inp-amz-cat", v => { state.amazon.cat = v; }, "change");
+        bindInput("inp-amz-fba", v => { state.amazon.fbaTier = v; }, "change");
+        bindInput("inp-amz-cogs", v => { state.amazon.cogs = clampNum(v, 0, 50000, 0); });
+        bindInput("inp-amz-ads", v => { state.amazon.ads = clampNum(v, 0, 5000, 0); });
+        if (adv) {
+          bindInput("inp-amz-stor", v => { state.amazon.storage = clampNum(v, 0, 500, 0); });
+          bindInput("inp-amz-fx", v => { state.amazon.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "ebay") {
+        const e = state.ebay;
+        const P = pt();
+        const cfg = window.NT_PRO_CONFIG.ebay;
+        const catOpts = Object.entries(cfg.categories).map(([k, v]) => `<option value="${k}" ${e.cat === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-eb-price">${escapeHtml(P.ebPrice)}</label><input type="number" id="inp-eb-price" min="0" max="100000" step="1" value="${e.price}"></div>
+            <div class="form-field"><label class="field-label" for="inp-eb-shipb">${escapeHtml(P.ebShipBuyer)}</label><input type="number" id="inp-eb-shipb" min="0" max="5000" step="0.5" value="${e.shipBuyer}"></div>
+            <div class="form-field full"><label class="field-label" for="inp-eb-cat">${escapeHtml(P.ebCat)}</label><select id="inp-eb-cat">${catOpts}</select></div>
+            <div class="form-field"><label class="field-label" for="inp-eb-cogs">${escapeHtml(P.ebCogs)}</label><input type="number" id="inp-eb-cogs" min="0" max="100000" step="1" value="${e.cogs}"></div>
+            <div class="form-field"><label class="field-label" for="inp-eb-shipc">${escapeHtml(P.ebShipCost)}</label><input type="number" id="inp-eb-shipc" min="0" max="5000" step="0.5" value="${e.shipCost}"></div>
+          </div>
+          ${adv ? `<div class="advanced-panel"><div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-eb-promo">${escapeHtml(P.ebPromo)}</label><input type="number" id="inp-eb-promo" min="0" max="50" step="0.5" value="${e.promoPct}"></div>
+            <div class="form-field"><label class="field-label" for="inp-eb-tax">${escapeHtml(P.ebTax)}</label><input type="number" id="inp-eb-tax" min="0" max="25" step="0.5" value="${e.buyerTax}"></div>
+            <div class="form-field"><label class="field-label" for="inp-eb-fx">${escapeHtml(L.fxSpread)}</label><input type="number" id="inp-eb-fx" min="0" max="10" step="0.1" value="${e.fx}"></div>
+          </div></div>` : ""}
+        `;
+        bindInput("inp-eb-price", v => { state.ebay.price = clampNum(v, 0, 100000, 60); });
+        bindInput("inp-eb-shipb", v => { state.ebay.shipBuyer = clampNum(v, 0, 5000, 0); });
+        bindInput("inp-eb-cat", v => { state.ebay.cat = v; }, "change");
+        bindInput("inp-eb-cogs", v => { state.ebay.cogs = clampNum(v, 0, 100000, 0); });
+        bindInput("inp-eb-shipc", v => { state.ebay.shipCost = clampNum(v, 0, 5000, 0); });
+        if (adv) {
+          bindInput("inp-eb-promo", v => { state.ebay.promoPct = clampNum(v, 0, 50, 0); });
+          bindInput("inp-eb-tax", v => { state.ebay.buyerTax = clampNum(v, 0, 25, 0); });
+          bindInput("inp-eb-fx", v => { state.ebay.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "shopify") {
+        const sh = state.shopify;
+        const P = pt();
+        const plans = window.NT_PRO_CONFIG.shopify.plans;
+        const plOpts = Object.entries(plans).map(([k, v]) => `<option value="${k}" ${sh.plan === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-sh-aov">${escapeHtml(P.shAov)}</label><input type="number" id="inp-sh-aov" min="0" max="50000" step="1" value="${sh.aov}"></div>
+            <div class="form-field"><label class="field-label" for="inp-sh-ord">${escapeHtml(P.shOrders)}</label><input type="number" id="inp-sh-ord" min="1" max="1000000" step="10" value="${sh.orders}"></div>
+            <div class="form-field full"><label class="field-label" for="inp-sh-plan">${escapeHtml(P.shPlan)}</label><select id="inp-sh-plan">${plOpts}</select></div>
+            <div class="form-field full"><label class="field-label" for="inp-sh-gw">${escapeHtml(P.shGateway)}</label>
+              <select id="inp-sh-gw">
+                <option value="sp" ${sh.gateway === "sp" ? "selected" : ""}>${escapeHtml(P.shGwSp)}</option>
+                <option value="3rd" ${sh.gateway === "3rd" ? "selected" : ""}>${escapeHtml(P.shGw3rd)}</option>
+              </select>
+            </div>
+          </div>
+          ${adv ? `<div class="advanced-panel"><div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-sh-cogs">${escapeHtml(P.shCogs)}</label><input type="number" id="inp-sh-cogs" min="0" max="50000" step="1" value="${sh.cogs}"></div>
+            <div class="form-field"><label class="field-label" for="inp-sh-apps">${escapeHtml(P.shApps)}</label><input type="number" id="inp-sh-apps" min="0" max="500000" step="10" value="${sh.apps}"></div>
+            <div class="form-field"><label class="field-label" for="inp-sh-fx">${escapeHtml(L.fxSpread)}</label><input type="number" id="inp-sh-fx" min="0" max="10" step="0.1" value="${sh.fx}"></div>
+          </div></div>` : ""}
+        `;
+        bindInput("inp-sh-aov", v => { state.shopify.aov = clampNum(v, 0, 50000, 65); });
+        bindInput("inp-sh-ord", v => { state.shopify.orders = Math.round(clampNum(v, 1, 1000000, 1)); });
+        bindInput("inp-sh-plan", v => { state.shopify.plan = v; }, "change");
+        bindInput("inp-sh-gw", v => { state.shopify.gateway = v; }, "change");
+        if (adv) {
+          bindInput("inp-sh-cogs", v => { state.shopify.cogs = clampNum(v, 0, 50000, 0); });
+          bindInput("inp-sh-apps", v => { state.shopify.apps = clampNum(v, 0, 500000, 0); });
+          bindInput("inp-sh-fx", v => { state.shopify.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "twitch") {
+        const tw = state.twitch;
+        const P = pt();
+        const cfg = window.NT_PRO_CONFIG.twitch;
+        const spOpts = Object.entries(cfg.splits).map(([k, v]) => `<option value="${k}" ${tw.split === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`).join("");
+        const treatyOpts = PLATFORM_CONFIG.steam.treaties.map(tr => `<option value="${tr.id}" ${tw.treaty === tr.id ? "selected" : ""}>${escapeHtml(tr.label[state.lang] || tr.label.en)}</option>`).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-tw-subs">${escapeHtml(P.twSubs)}</label><input type="number" id="inp-tw-subs" min="0" max="500000" step="10" value="${tw.subs}"></div>
+            <div class="form-field"><label class="field-label" for="inp-tw-price">${escapeHtml(P.twSubPrice)}</label><input type="number" id="inp-tw-price" min="1" max="50" step="0.5" value="${tw.subPrice}"></div>
+            <div class="form-field full"><label class="field-label" for="inp-tw-split">${escapeHtml(P.twSplit)}</label><select id="inp-tw-split">${spOpts}</select></div>
+            <div class="form-field"><label class="field-label" for="inp-tw-bits">${escapeHtml(P.twBits)}</label><input type="number" id="inp-tw-bits" min="0" max="10000000" step="1000" value="${tw.bits}"></div>
+            <div class="form-field"><label class="field-label" for="inp-tw-ads">${escapeHtml(P.twAds)}</label><input type="number" id="inp-tw-ads" min="0" max="500000" step="10" value="${tw.ads}"></div>
+          </div>
+          ${adv ? `<div class="advanced-panel"><div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-tw-pre">${escapeHtml(P.twPreTax)}</label><input type="number" id="inp-tw-pre" min="0" max="30" step="1" value="${tw.preTax}"></div>
+            <div class="form-field"><label class="field-label" for="inp-tw-us">${escapeHtml(P.twUsShare)}</label><input type="number" id="inp-tw-us" min="0" max="100" step="5" value="${tw.usShare}"></div>
+            <div class="form-field full"><label class="field-label" for="inp-tw-treaty">${escapeHtml(P.twTreaty)}</label><select id="inp-tw-treaty">${treatyOpts}</select></div>
+            <div class="form-field"><label class="field-label" for="inp-tw-fx">${escapeHtml(L.fxSpread)}</label><input type="number" id="inp-tw-fx" min="0" max="10" step="0.1" value="${tw.fx}"></div>
+          </div></div>` : ""}
+        `;
+        bindInput("inp-tw-subs", v => { state.twitch.subs = Math.round(clampNum(v, 0, 500000, 0)); });
+        bindInput("inp-tw-price", v => { state.twitch.subPrice = clampNum(v, 1, 50, 5.99); });
+        bindInput("inp-tw-split", v => { state.twitch.split = v; }, "change");
+        bindInput("inp-tw-bits", v => { state.twitch.bits = Math.round(clampNum(v, 0, 10000000, 0)); });
+        bindInput("inp-tw-ads", v => { state.twitch.ads = clampNum(v, 0, 500000, 0); });
+        if (adv) {
+          bindInput("inp-tw-pre", v => { state.twitch.preTax = clampNum(v, 0, 30, 8); });
+          bindInput("inp-tw-us", v => { state.twitch.usShare = clampNum(v, 0, 100, 45); });
+          bindInput("inp-tw-treaty", v => { state.twitch.treaty = v; }, "change");
+          bindInput("inp-tw-fx", v => { state.twitch.fx = clampNum(v, 0, 10, 0); });
+        }
+      } else if (state.platform === "appstore") {
+        const a = state.appstore;
+        const P = pt();
+        const cfg = window.NT_PRO_CONFIG.appstore;
+        const tOpts = Object.entries(cfg.tiers).map(([k, v]) => `<option value="${k}" ${a.tier === k ? "selected" : ""}>${escapeHtml(pickLbl(v.label))}</option>`).join("");
+        const treatyOpts = PLATFORM_CONFIG.steam.treaties.map(tr => `<option value="${tr.id}" ${a.treaty === tr.id ? "selected" : ""}>${escapeHtml(tr.label[state.lang] || tr.label.en)}</option>`).join("");
+        box.innerHTML = `
+          <div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-as-price">${escapeHtml(P.asPrice)}</label><input type="number" id="inp-as-price" min="0" max="5000" step="0.5" value="${a.price}"></div>
+            <div class="form-field"><label class="field-label" for="inp-as-units">${escapeHtml(P.asUnits)}</label><input type="number" id="inp-as-units" min="0" max="50000000" step="50" value="${a.units}"></div>
+            <div class="form-field full"><label class="field-label" for="inp-as-tier">${escapeHtml(P.asTier)}</label><select id="inp-as-tier">${tOpts}</select></div>
+          </div>
+          ${adv ? `<div class="advanced-panel"><div class="form-grid">
+            <div class="form-field"><label class="field-label" for="inp-as-vat">${escapeHtml(P.asVat)}</label><input type="number" id="inp-as-vat" min="0" max="30" step="1" value="${a.vat}"></div>
+            <div class="form-field"><label class="field-label" for="inp-as-ref">${escapeHtml(P.asRefund)}</label><input type="number" id="inp-as-ref" min="0" max="30" step="0.5" value="${a.refund}"></div>
+            <div class="form-field"><label class="field-label" for="inp-as-us">${escapeHtml(P.asUsShare)}</label><input type="number" id="inp-as-us" min="0" max="100" step="5" value="${a.usShare}"></div>
+            <div class="form-field"><label class="field-label" for="inp-as-fx">${escapeHtml(L.fxSpread)}</label><input type="number" id="inp-as-fx" min="0" max="10" step="0.1" value="${a.fx}"></div>
+            <div class="form-field full"><label class="field-label" for="inp-as-treaty">${escapeHtml(P.asTreaty)}</label><select id="inp-as-treaty">${treatyOpts}</select></div>
+          </div></div>` : ""}
+        `;
+        bindInput("inp-as-price", v => { state.appstore.price = clampNum(v, 0, 5000, 9.99); });
+        bindInput("inp-as-units", v => { state.appstore.units = Math.round(clampNum(v, 0, 50000000, 0)); });
+        bindInput("inp-as-tier", v => { state.appstore.tier = v; }, "change");
+        if (adv) {
+          bindInput("inp-as-vat", v => { state.appstore.vat = clampNum(v, 0, 30, 12); });
+          bindInput("inp-as-ref", v => { state.appstore.refund = clampNum(v, 0, 30, 2); });
+          bindInput("inp-as-us", v => { state.appstore.usShare = clampNum(v, 0, 100, 40); });
+          bindInput("inp-as-treaty", v => { state.appstore.treaty = v; }, "change");
+          bindInput("inp-as-fx", v => { state.appstore.fx = clampNum(v, 0, 10, 0); });
+        }
       }
     }
 
@@ -3017,6 +3404,11 @@
       if (state.platform === "fiverr") return calcFiverr();
       if (state.platform === "youtube") return calcYouTube();
       if (state.platform === "stripePaypal") return calcStripePaypal();
+      if (state.platform === "amazon") return calcAmazon();
+      if (state.platform === "ebay") return calcEbay();
+      if (state.platform === "shopify") return calcShopify();
+      if (state.platform === "twitch") return calcTwitch();
+      if (state.platform === "appstore") return calcAppStore();
       return calcPatreon();
     }
 
@@ -3335,7 +3727,8 @@
           ["Stripe & PayPal", "0% frais de plateforme", "Stripe 2,9%+0,30 $ / PayPal 3,49%+0,49 $", "+1,5% carte internationale, ACH 0,8% (plafond 5 $), FX"],
         ],
       };
-      const refRows = refRowsByLang[state.lang] || refRowsByLang.en;
+      const extraRef = (window.NT_EXTRA_REF_ROWS && (window.NT_EXTRA_REF_ROWS[state.lang] || window.NT_EXTRA_REF_ROWS.en)) || [];
+      const refRows = [...(refRowsByLang[state.lang] || refRowsByLang.en), ...extraRef];
       document.getElementById("ref-table-body").innerHTML = refRows.map(r =>
         `<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td><td>${escapeHtml(r[3])}</td></tr>`
       ).join("");
@@ -3422,6 +3815,11 @@
           fiverr: "/fiverr-fee-calculator",
           youtube: "/youtube-money-calculator",
           stripePaypal: "/stripe-paypal-fee-calculator",
+          amazon: "/amazon-fba-calculator",
+          ebay: "/ebay-fee-calculator",
+          shopify: "/shopify-fee-calculator",
+          twitch: "/twitch-payout-calculator",
+          appstore: "/app-store-fee-calculator",
         };
         const pageSlug = (window.location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
         const slug = platToSlug[state.platform] || pageSlug;
@@ -3901,6 +4299,12 @@
             ex: "Worked Example (50 × $100 = $5,000): Stripe US Card nets $4,840.00 vs. PayPal Checkout $4,801.00 — Stripe saves $39.00.",
           },
         };
+        if (window.NT_EXTRA_DEEP) {
+          Object.entries(window.NT_EXTRA_DEEP).forEach(([k, langs]) => {
+            if (langs.en) deepEn[k] = langs.en;
+            deepI18n[k] = langs;
+          });
+        }
         Object.assign(deepI18n, {
           "/tiktok-shop-fee-calculator": {
             zh: {
@@ -4167,7 +4571,7 @@
             "/youtube-money-calculator": "真实算例（10 万长视频播放，$4.00 RPM）：创作者 AdSense 分成 $400.00（占总广告收入 $727.27 的 55%）；35% 美国观众按 10% 协定预扣 -$14.00、1.5% 汇损 -$5.79，月到手 $380.21（年约 $4,562）。",
             "/stripe-paypal-fee-calculator": "真实算例（50 笔 × $100 = $5,000）：Stripe 美区卡扣 $160.00（实收 $4,840.00），PayPal Checkout 扣 $199.00（实收 $4,801.00）——同流水 Stripe 直接多省 $39.00。",
           };
-          const exHtml = (state.lang === "zh" && exZh[slug]) ? `<div class="worked-example">${escapeHtml(exZh[slug])}</div>` : "";
+          const exHtml = (state.lang === "zh" && (exZh[slug] || (d && d.ex))) ? `<div class="worked-example">${escapeHtml(exZh[slug] || d.ex)}</div>` : "";
           deepEl.innerHTML = `
             <h2>${escapeHtml(d.h2)}</h2>
             <p>${escapeHtml(d.p)}</p>
@@ -4310,36 +4714,81 @@
         },
       };
       const dPack = dirI18n[state.lang] || dirI18n.en;
+      const P = pt();
+      const extraCards = (window.NT_EXTRA_CARDS && (window.NT_EXTRA_CARDS[state.lang] || window.NT_EXTRA_CARDS.en)) || {};
+      const allCardItems = Object.assign({}, dPack.items, extraCards);
+
+      // Localize theme toggle button & FormatFuse Hero elements (if present on homepage)
+      const themeBtn = document.getElementById("theme-toggle-btn");
+      if (themeBtn) {
+        const isDark = document.body.classList.contains("theme-dark");
+        themeBtn.textContent = isDark ? `☀️ ${P.themeToLight || "Light"}` : `🌙 ${P.themeToDark || "Dark"}`;
+      }
+      const ffBadge = document.getElementById("ff-hero-badge-txt");
+      if (ffBadge && P.heroBadge) ffBadge.textContent = P.heroBadge;
+      const ffSearch = document.getElementById("ff-hero-search");
+      if (ffSearch && P.searchPh) ffSearch.placeholder = P.searchPh;
+      const ffTrust = document.getElementById("ff-trust-row");
+      if (ffTrust && P.heroTrust) {
+        ffTrust.innerHTML = P.heroTrust.map(s => `<span>${escapeHtml(s)}</span>`).join("");
+      }
+
       const navTriggers = document.querySelectorAll(".header-nav .nav-trigger");
       navTriggers.forEach((btn, idx) => {
-        if (dPack.navTriggers[idx]) {
-          btn.innerHTML = `${escapeHtml(dPack.navTriggers[idx])} <span class="nav-chevron" aria-hidden="true">&#9662;</span>`;
+        const lbl = (P.navTriggers && P.navTriggers[idx]) || dPack.navTriggers[idx];
+        if (lbl) {
+          btn.innerHTML = `${escapeHtml(lbl)} <span class="nav-chevron" aria-hidden="true">&#9662;</span>`;
         }
       });
       document.querySelectorAll(".header-nav .nav-item").forEach(a => {
         const href = a.getAttribute("href");
-        const pair = dPack.items[href];
+        const pair = allCardItems[href];
         if (pair) {
           a.innerHTML = `${escapeHtml(pair[0])} <span class="nav-item-sub">${escapeHtml(pair[1])}</span>`;
         }
       });
       if (dirEl) {
         const h2 = dirEl.querySelector("h2");
-        if (h2) h2.textContent = dPack.heading;
+        if (h2) h2.textContent = P.hubHeading || dPack.heading;
+        const sub = document.getElementById("hub-sub");
+        if (sub && P.hubSub) sub.textContent = P.hubSub;
         const sInp = document.getElementById("dir-search");
-        if (sInp) sInp.placeholder = dPack.searchPh;
+        if (sInp) sInp.placeholder = P.searchPh || dPack.searchPh;
         const eEl = document.getElementById("dir-empty");
-        if (eEl) eEl.textContent = dPack.empty;
-        dirEl.querySelectorAll(".dir-group-title").forEach((el, idx) => {
-          if (dPack.groups[idx]) el.textContent = dPack.groups[idx];
+        if (eEl) eEl.textContent = P.emptySearch || dPack.empty;
+        const catMap = { all: P.catAll, gaming: P.catGaming, ecom: P.catEcom, freelance: P.catFreelance };
+        dirEl.querySelectorAll(".hub-cat-pill").forEach(b => {
+          const c = b.getAttribute("data-cat");
+          if (catMap[c]) b.textContent = catMap[c];
         });
-        dirEl.querySelectorAll(".calc-dir-link").forEach(a => {
-          const href = a.getAttribute("href");
-          const pair = dPack.items[href];
-          if (pair) {
-            a.innerHTML = `${escapeHtml(pair[0])}<span class="calc-dir-sub">${escapeHtml(pair[1])}</span>`;
-          }
-        });
+        // Render 17 Bento Cards with Bespoke Brand SVG Icons
+        const bentoGrid = document.getElementById("bento-hub-grid");
+        if (bentoGrid && window.NT_HUB_CATALOG && window.NT_BRAND_ICONS) {
+          const curPath = (window.location.pathname || "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+          const activeCat = bentoGrid.dataset.cat || "all";
+          const q = ((sInp && sInp.value) || (ffSearch && ffSearch.value) || "").trim().toLowerCase();
+          let visCount = 0;
+          bentoGrid.innerHTML = window.NT_HUB_CATALOG.map(item => {
+            const pair = allCardItems[item.href] || [item.href, ""];
+            const hay = (pair[0] + " " + pair[1] + " " + item.rate + " " + item.href).toLowerCase();
+            const show = (activeCat === "all" || item.cat === activeCat) && (!q || hay.includes(q));
+            if (show) visCount++;
+            const ico = window.NT_BRAND_ICONS[item.href] || "";
+            const isActive = item.href === curPath ? " active-page" : "";
+            return `<a href="${item.href}" class="bento-card${isActive}" style="${show ? "" : "display:none"}">
+              <div>
+                <div class="bento-top">
+                  <span class="brand-icon-box">${ico}</span>
+                  <span class="bento-rate-pill">${escapeHtml(item.rate)}</span>
+                </div>
+                <div class="bento-name">${escapeHtml(pair[0])}</div>
+                <p class="bento-desc">${escapeHtml(pair[1])}</p>
+              </div>
+              <div class="bento-foot"><span>${escapeHtml(P.openCalc || "Open Calculator")}</span><span>&rarr;</span></div>
+            </a>`;
+          }).join("");
+          if (eEl) eEl.style.display = visCount === 0 ? "block" : "none";
+        }
       }
 
       // Footer
@@ -4561,6 +5010,53 @@
       }
     });
 
+    // Dark / Light Studio Theme Init (Defaults to sleek FormatFuse Dark Studio)
+    (function initTheme() {
+      let saved = "dark";
+      try { saved = localStorage.getItem("nt_theme") || "dark"; } catch {}
+      document.body.classList.toggle("theme-dark", saved !== "light");
+      const btn = document.getElementById("theme-toggle-btn");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const nowDark = document.body.classList.toggle("theme-dark");
+          try { localStorage.setItem("nt_theme", nowDark ? "dark" : "light"); } catch {}
+          renderStaticContent();
+        });
+      }
+    })();
+
+    // Category Filter Pills & Synced Spotlight Search for 17-Tool Bento Hub
+    document.querySelectorAll(".hub-cat-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".hub-cat-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const grid = document.getElementById("bento-hub-grid");
+        if (grid) grid.dataset.cat = btn.getAttribute("data-cat") || "all";
+        renderStaticContent();
+      });
+    });
+
+    const ffSearch = document.getElementById("ff-hero-search");
+    const dirSearch = document.getElementById("dir-search");
+    if (ffSearch) {
+      ffSearch.addEventListener("input", () => {
+        if (dirSearch) dirSearch.value = ffSearch.value;
+        renderStaticContent();
+      });
+      ffSearch.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const hub = document.getElementById("all-calculators");
+          if (hub) hub.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+    if (dirSearch) {
+      dirSearch.addEventListener("input", () => {
+        if (ffSearch) ffSearch.value = dirSearch.value;
+        renderStaticContent();
+      });
+    }
+
     hydrateFromUrl();
     renderAll();
 
@@ -4577,27 +5073,6 @@
     document.addEventListener("click", () => {
       document.querySelectorAll(".nav-dropdown.open").forEach(d => d.classList.remove("open"));
     });
-
-    // Live search filter for the categorized calculator directory
-    const dirSearch = document.getElementById("dir-search");
-    if (dirSearch) {
-      dirSearch.addEventListener("input", () => {
-        const q = dirSearch.value.trim().toLowerCase();
-        let totalVisible = 0;
-        document.querySelectorAll(".dir-group").forEach(grp => {
-          let grpVisible = 0;
-          grp.querySelectorAll(".calc-dir-link").forEach(card => {
-            const hay = (card.textContent || "").toLowerCase();
-            const show = !q || hay.includes(q);
-            card.style.display = show ? "" : "none";
-            if (show) { grpVisible++; totalVisible++; }
-          });
-          grp.style.display = grpVisible > 0 ? "" : "none";
-        });
-        const emptyEl = document.getElementById("dir-empty");
-        if (emptyEl) emptyEl.style.display = totalVisible === 0 ? "block" : "none";
-      });
-    }
 
     // Auto-detect visitor language from Cloudflare edge IP (/api/geo) when user has not explicitly chosen a language
     (function applyIpLanguageIfUnset() {

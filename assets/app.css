@@ -26,6 +26,7 @@
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
+      overflow-x: clip;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -1511,6 +1512,7 @@
        FORMATFUSE-INSPIRED DARK / LIGHT STUDIO THEME & BENTO HUB (2027)
        ========================================================================= */
     body.theme-dark {
+      color-scheme: dark;
       background: #0B0F19;
       color: #F8FAFC;
       --bg: #0B0F19;
@@ -1567,10 +1569,20 @@
     body.theme-dark .workspace > .card.result-sticky {
       background: #0F172A;
       border-left-color: var(--border);
+      border-top-color: var(--border);
+      scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+    }
+    body.theme-dark .card-head {
+      border-bottom-color: var(--border);
     }
     body.theme-dark .kpi-box.primary {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.9));
-      border-color: rgba(16, 185, 129, 0.35);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.11), rgba(15, 23, 42, 0.55));
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    body.theme-dark .kpi-box.primary .kpi-sub {
+      color: #94A3B8;
     }
     body.theme-dark .kpi-box.primary .kpi-val,
     body.theme-dark .kpi-box.primary .kpi-sub strong,

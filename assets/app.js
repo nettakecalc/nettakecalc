@@ -230,7 +230,7 @@
     const I18N = {
       en: {
         heroTitle: "See what you actually keep after platform fees & taxes.",
-        heroSubtitle: "Real net payout waterfalls for Steam, Etsy, Roblox DevEx, Gumroad, Whop & Patreon — including regional pricing, VAT, W-8BEN withholding, regulatory fees, and FX spread.",
+        heroSubtitle: "Real net payout waterfalls across 17 creator, e-commerce & freelance platforms — Steam, Amazon FBA, TikTok Shop, Etsy, Upwork, Stripe & more.",
         verifiedLabel: "Rates verified " + LAST_VERIFIED,
         shareBtn: "Share Link",
         shareCopied: "Shareable calculation link copied!",
@@ -4876,6 +4876,31 @@
         u.searchParams.set("am", sub.amount);
         u.searchParams.set("qt", sub.qty);
         u.searchParams.set("ps", sub.preset);
+      } else if (state.platform === "amazon") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("qt", sub.qty);
+        u.searchParams.set("ct", sub.cat);
+        u.searchParams.set("fb", sub.fbaTier);
+        u.searchParams.set("co", sub.cogs);
+      } else if (state.platform === "ebay") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("sh", sub.shipBuyer);
+        u.searchParams.set("ct", sub.cat);
+        u.searchParams.set("co", sub.cogs);
+      } else if (state.platform === "shopify") {
+        u.searchParams.set("ao", sub.aov);
+        u.searchParams.set("or", sub.orders);
+        u.searchParams.set("pl", sub.plan);
+        u.searchParams.set("gw", sub.gateway);
+      } else if (state.platform === "twitch") {
+        u.searchParams.set("sb", sub.subs);
+        u.searchParams.set("sp", sub.split);
+        u.searchParams.set("bt", sub.bits);
+        u.searchParams.set("ad", sub.ads);
+      } else if (state.platform === "appstore") {
+        u.searchParams.set("pr", sub.price);
+        u.searchParams.set("un", sub.units);
+        u.searchParams.set("ti", sub.tier);
       }
       return u.toString();
     }
@@ -4947,6 +4972,31 @@
         if (q.has("am")) state.stripePaypal.amount = clampNum(q.get("am"), 0, 500000, state.stripePaypal.amount);
         if (q.has("qt")) state.stripePaypal.qty = Math.round(clampNum(q.get("qt"), 1, 1000000, state.stripePaypal.qty));
         if (q.has("ps") && PLATFORM_CONFIG.stripePaypal.presets[q.get("ps")]) state.stripePaypal.preset = q.get("ps");
+      } else if (state.platform === "amazon" && window.NT_PRO_CONFIG) {
+        if (q.has("pr")) state.amazon.price = clampNum(q.get("pr"), 0, 50000, state.amazon.price);
+        if (q.has("qt")) state.amazon.qty = Math.round(clampNum(q.get("qt"), 1, 1000000, state.amazon.qty));
+        if (q.has("ct") && window.NT_PRO_CONFIG.amazon.categories[q.get("ct")]) state.amazon.cat = q.get("ct");
+        if (q.has("fb") && window.NT_PRO_CONFIG.amazon.fbaTiers[q.get("fb")]) state.amazon.fbaTier = q.get("fb");
+        if (q.has("co")) state.amazon.cogs = clampNum(q.get("co"), 0, 50000, state.amazon.cogs);
+      } else if (state.platform === "ebay" && window.NT_PRO_CONFIG) {
+        if (q.has("pr")) state.ebay.price = clampNum(q.get("pr"), 0, 100000, state.ebay.price);
+        if (q.has("sh")) state.ebay.shipBuyer = clampNum(q.get("sh"), 0, 5000, state.ebay.shipBuyer);
+        if (q.has("ct") && window.NT_PRO_CONFIG.ebay.categories[q.get("ct")]) state.ebay.cat = q.get("ct");
+        if (q.has("co")) state.ebay.cogs = clampNum(q.get("co"), 0, 100000, state.ebay.cogs);
+      } else if (state.platform === "shopify" && window.NT_PRO_CONFIG) {
+        if (q.has("ao")) state.shopify.aov = clampNum(q.get("ao"), 0, 50000, state.shopify.aov);
+        if (q.has("or")) state.shopify.orders = Math.round(clampNum(q.get("or"), 1, 1000000, state.shopify.orders));
+        if (q.has("pl") && window.NT_PRO_CONFIG.shopify.plans[q.get("pl")]) state.shopify.plan = q.get("pl");
+        if (q.has("gw") && ["sp", "3rd"].includes(q.get("gw"))) state.shopify.gateway = q.get("gw");
+      } else if (state.platform === "twitch" && window.NT_PRO_CONFIG) {
+        if (q.has("sb")) state.twitch.subs = Math.round(clampNum(q.get("sb"), 0, 500000, state.twitch.subs));
+        if (q.has("sp") && window.NT_PRO_CONFIG.twitch.splits[q.get("sp")]) state.twitch.split = q.get("sp");
+        if (q.has("bt")) state.twitch.bits = Math.round(clampNum(q.get("bt"), 0, 10000000, state.twitch.bits));
+        if (q.has("ad")) state.twitch.ads = clampNum(q.get("ad"), 0, 500000, state.twitch.ads);
+      } else if (state.platform === "appstore" && window.NT_PRO_CONFIG) {
+        if (q.has("pr")) state.appstore.price = clampNum(q.get("pr"), 0, 5000, state.appstore.price);
+        if (q.has("un")) state.appstore.units = Math.round(clampNum(q.get("un"), 0, 50000000, state.appstore.units));
+        if (q.has("ti") && window.NT_PRO_CONFIG.appstore.tiers[q.get("ti")]) state.appstore.tier = q.get("ti");
       }
     }
 

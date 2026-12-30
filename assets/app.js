@@ -5123,6 +5123,11 @@
     document.addEventListener("click", () => {
       document.querySelectorAll(".nav-dropdown.open").forEach(d => d.classList.remove("open"));
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".nav-dropdown.open").forEach(d => d.classList.remove("open"));
+      }
+    });
 
     // Auto-detect visitor language from Cloudflare edge IP (/api/geo) when user has not explicitly chosen a language
     (function applyIpLanguageIfUnset() {

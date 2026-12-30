@@ -1652,7 +1652,35 @@
       border-color: rgba(245, 158, 11, 0.35);
       color: #FDE68A;
     }
-    body.theme-dark .waterfall td,
+    body.theme-dark .waterfall {
+      border-collapse: separate;
+      border-spacing: 0 2px;
+    }
+    body.theme-dark .waterfall td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+    }
+    body.theme-dark .waterfall tr.wf-sub td {
+      background: rgba(148, 163, 184, 0.07);
+      border-bottom: none;
+      padding: 10px 10px;
+      color: #F8FAFC;
+    }
+    body.theme-dark .waterfall tr.wf-sub td:first-child { border-radius: 8px 0 0 8px; }
+    body.theme-dark .waterfall tr.wf-sub td:last-child { border-radius: 0 8px 8px 0; }
+    body.theme-dark .waterfall tr.wf-final td {
+      background: rgba(16, 185, 129, 0.12);
+      border-top: none;
+      border-bottom: none;
+      padding: 13px 10px;
+      color: #F8FAFC;
+    }
+    body.theme-dark .waterfall tr.wf-final td:first-child { border-radius: 10px 0 0 10px; }
+    body.theme-dark .waterfall tr.wf-final td:last-child { border-radius: 0 10px 10px 0; }
+    body.theme-dark .waterfall tr.wf-final td.wf-pos { color: #34D399; }
+    body.theme-dark .wf-neg { color: #FB7185; }
+    body.theme-dark .wf-fee { color: #FBBF24; }
+    body.theme-dark .wf-pos { color: #34D399; }
     body.theme-dark .ref-table td,
     body.theme-dark .ref-table th {
       border-color: var(--border);
